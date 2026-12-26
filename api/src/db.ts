@@ -8,7 +8,7 @@ export function creerPool(url: string): pg.Pool {
     max: 5,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 15_000, // le réveil de Neon peut prendre quelques secondes
-    statement_timeout: 10_000,
+    query_timeout: 10_000, // côté client : le « pooler » de Neon refuse les paramètres de session au démarrage
   });
   pool.on('error', () => {}); // une connexion inactive coupée par Neon ne doit pas tuer le processus
   return pool;

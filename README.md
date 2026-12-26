@@ -92,11 +92,5 @@ GitHub s'authentifie auprès de Google Cloud par fédération d'identité, sans 
 ### Mise en place (une seule fois)
 
 1. Lancer `sh infra/bootstrap-gcp.sh`. Il crée les services, le dépôt d'images, les comptes de service, les droits et la fédération GitHub.
-2. Créer les deux secrets de connexion Neon. L'URL de connexion est lue directement par la commande et ne passe par aucun fichier :
-   ```sh
-   neonctl connection-string --role-name clemaths_app --pooled \
-     | gcloud secrets create database-url-app --data-file=- --project=clemaths-prod
-   neonctl connection-string --role-name neondb_owner \
-     | gcloud secrets create database-url-migration --data-file=- --project=clemaths-prod
-   ```
+2. Lancer `bash infra/creer-secrets-neon.sh`, après `npx neonctl auth`. Le script crée en SQL le rôle `clemaths_app`, sans les droits d'administration qu'aurait un rôle créé dans la console Neon. Il range ensuite les deux URL de connexion dans Secret Manager, sans jamais afficher ni écrire de mot de passe. Base : projet Neon `misty-scene-26166976`, à Francfort, sous PostgreSQL 18.
 3. Relancer `sh infra/bootstrap-gcp.sh` pour donner à chaque compte de service l'accès à son secret.
