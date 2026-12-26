@@ -1,0 +1,109 @@
+name: CI/CD
+
+# Sur une pull request : vérifications seules.
+# Sur un push sur main : vérifications, puis déploiement complet
+# (image de l'API → migrations de la base → API sur Cloud Run → site sur Firebase Hosting).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJET: clemaths-prod
+  REGION: europe-west1
+
+jobs:
+  verifier:
+    name: Vérifier (tests API, base, contenu)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: proprio
+          POSTGRES_PASSWORD: proprio
+          POSTGRES_DB: clemaths
+        ports: ['54329:5432']
+        options: --health-cmd "pg_isready -U proprio -d clemaths" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Rôle applicatif de test
+        run: PGPASSWORD=proprio psql -h localhost -p 54329 -U proprio -d clemaths -c "create role clemaths_app login password 'app'"
+      - name: Tests de l'API (migrations, droits, isolation, RGPD)
+        working-directory: api
+        run: |
+          npm ci
+          npm test
+      - name: Contenu des cours (validation et assemblage à jour)
+        run: sh contenu/assembler.sh --verifier
+      - name: Syntaxe JavaScript de l'appli
+        run: |
+          python3 - <<'PY'
+          import re
+          html = open('web/index.html', encoding='utf-8').read()
+          js = '\n'.join(re.findall(r'<script>(.*?)</script>', html, re.S))
+          open('/tmp/app.js', 'w', encoding='utf-8').write(js)
+          PY
+          node --check /tmp/app.js
+
+  deployer:
+    name: Déployer
+    needs: verifier
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploiement-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://clemaths.fr
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/946201774031/locations/global/workloadIdentityPools/github/providers/github-clemaths
+          service_account: github-deployer@clemaths-prod.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Image de l'API
+        run: |
+          IMAGE=$REGION-docker.pkg.dev/$PROJET/clemaths/api:${GITHUB_SHA::12}
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          gcloud auth configure-docker $REGION-docker.pkg.dev --quiet
+          docker build -f api/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Migrations de la base
+        run: |
+          gcloud run jobs deploy clemaths-migrate --image="$IMAGE" --region=$REGION --project=$PROJET --quiet \
+            --service-account=clemaths-migrate@$PROJET.iam.gserviceaccount.com \
+            --command=node --args=dist/src/migrate.js \
+            --set-secrets=MIGRATION_DATABASE_URL=database-url-migration:latest \
+            --max-retries=0 --task-timeout=300s --memory=512Mi
+          gcloud run jobs execute clemaths-migrate --region=$REGION --project=$PROJET --wait
+      - name: API sur Cloud Run
+        run: |
+          gcloud run deploy clemaths-api --image="$IMAGE" --region=$REGION --project=$PROJET --quiet \
+            --service-account=clemaths-api@$PROJET.iam.gserviceaccount.com \
+            --set-secrets=DATABASE_URL=database-url-app:latest \
+            --set-env-vars="^|^FIREBASE_PROJECT_ID=$PROJET|ALLOWED_ORIGINS=https://clemaths.fr,https://www.clemaths.fr,https://clemaths-prod.web.app" \
+            --allow-unauthenticated --min-instances=0 --max-instances=3 \
+            --cpu=1 --memory=512Mi --concurrency=80 --cpu-boost --timeout=30s
+      - name: Site sur Firebase Hosting
+        run: npx --yes firebase-tools@16 deploy --only hosting --project $PROJET --non-interactive -m "${GITHUB_SHA::12}"
+      - name: Vérification en ligne
+        run: |
+          sleep 5
+          curl -fsS https://clemaths-prod.web.app/api/healthz
+          curl -fsS https://clemaths-prod.web.app/ | grep -q "Clemaths"
