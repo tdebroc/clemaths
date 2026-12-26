@@ -1285,8 +1285,10 @@ const passed=id=>lv(id).best>=PASS;
 const inP=p=>L.filter(l=>l.p===p);
 const isBoss=k=>/^b\d+$/.test(String(k));
 const bossP=k=>+String(k).slice(1);
-const unlocked=i=>{if(S.admin)return true;const l=L[i];if(i>0&&L[i-1].p===l.p)return passed(L[i-1].id);const pp=prevP(l.p);return pp<0?yearOpen(P[l.p].y):passed(P[pp].boss.id)};
-const bossOpen=p=>S.admin||inP(p).every(l=>passed(l.id));
+// tout le contenu est ouvert : on peut commencer où l'on veut (par la géométrie, par la 2e année…)
+const unlocked=i=>true;
+const bossOpen=p=>true;
+const pDone=p=>inP(p).every(l=>passed(l.id));
 const stars=b=>b>=1?3:b>=.9?2:b>=PASS?1:0;
 const streakNow=()=>(S.today===day()||S.last===day(new Date(Date.now()-864e5)))?S.streak:0;
 function addXp(n,el){
@@ -6612,7 +6614,7 @@ const pLab=p=>YN[P[p].y]+' · '+TN[P[p].tr]+' · '+P[p].k;
 const prevP=p=>P.findIndex(q=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n-1);
 const nextP=p=>P.findIndex((q,k)=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n+1);
 const yearDone=y=>P.every(q=>q.y!==y||passed(q.boss.id));
-const yearOpen=y=>S.admin||y===0||yearDone(y-1);
+const yearOpen=y=>true;
 const YEARS=[...new Set(P.map(q=>q.y))].sort();
 const skLv=(p,gi,si)=>[].concat(P[p].skills[gi][1][si][1]).map(id=>L.find(l=>l.id===id));
 const skDone=(p,gi,si)=>skLv(p,gi,si).every(l=>mast(l)>=1);
@@ -6747,8 +6749,8 @@ let R=null;
 function hello(cur){
  const vl=L.filter(l=>P[l.p].y===S.yr&&P[l.p].tr===S.tr),vp=P.filter(q=>q.y===S.yr&&q.tr===S.tr),all=vl.length+vp.length,done=vl.filter(l=>passed(l.id)).length+vp.filter(p=>passed(p.boss.id)).length;
  if(!done)return S.yr===0&&S.tr==='n'?'Bienvenue ! On commence par l\'histoire des nombres : c\'est la base de tout.':'Bienvenue ! On commence par « '+(vl[0]?vl[0].t:'')+' ».';
- if(done===all)return S.yr===0&&!yearDone(0)?'Ce parcours est validé. Bravo ! Terminez l\'autre parcours de la 1re année pour ouvrir la 2e année.':'Tout le parcours est validé. Bravo, quelle régularité !';
- const bp=P.findIndex((p,k)=>p.y===S.yr&&p.tr===S.tr&&!S.admin&&bossOpen(k)&&!passed(p.boss.id));
+ if(done===all)return 'Tout le parcours est validé. Bravo, quelle régularité ! Envie de changer ? Essayez l\'autre parcours ou l\'autre année.';
+ const bp=P.findIndex((p,k)=>p.y===S.yr&&p.tr===S.tr&&!S.admin&&pDone(k)&&!passed(p.boss.id));
  if(bp>=0){const m=missing(bp).length;return m?'Avant le bilan de la '+P[bp].k.toLowerCase()+' : '+m+' exercice'+(m>1?'s':'')+' à réussir pour cocher toutes les notions.':'Le bilan de la '+P[bp].k.toLowerCase()+' vous attend : 15 questions, 80 % pour la valider.'}
  return (cur>=0?'Prochaine étape : « '+L[cur].t+' ». ':'')+tips[done%tips.length];
 }
@@ -6784,7 +6786,7 @@ function home(){
  tabsHtml(1)+secs+
  '<section class="how"><h3>Comment ça marche</h3><div class="steps">'+
  '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape (+5 points par bonne réponse). Le bouton Écouter lit la fiche à voix haute.</span></div>'+
- '<div><b>2. L\'atelier</b><span>12 à 15 exercices. 80 % de bonnes réponses pour débloquer le niveau suivant.</span></div>'+
+ '<div><b>2. L\'atelier</b><span>12 à 15 exercices. 80 % de bonnes réponses pour le réussir. Tout est ouvert : commencez où vous voulez.</span></div>'+
  '<div><b>3. Avec votre enfant</b><span>Chaque cours se termine par les phrases qui l\'aident, les pièges à surveiller et des idées de jeux pour la maison.</span></div>'+
  '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div></section></main>';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.unit .pbar i,.beltcard .pbar i').forEach(b=>b.style.width=(+b.dataset.w*100)+'%')));
@@ -6801,12 +6803,12 @@ function sheet(i){
   '<div class="row" style="align-items:flex-start">'+I.list+'<div><b>Conseils avant de commencer</b><span>Lisez bien chaque question. '+P[p].tip+'</span></div></div>'+
   (()=>{const mis=missing(p),nL=new Set(mis.map(x=>x.split(':')[0])).size;
   return '<div class="skills"><b style="font-weight:700">Je sais…</b> <span style="font-size:14px;color:var(--soft)">(coché automatiquement quand tous les exercices de la notion sont réussis)</span>'+P[p].skills.map(([g,list],gi)=>'<h3>'+esc(g)+'</h3>'+list.map(([t],si)=>{const ok=skDone(p,gi,si),ls=skLv(p,gi,si),a=ls.reduce((n,l)=>n+okOf(l).length,0),b=ls.reduce((n,l)=>n+l.quiz.length,0);return '<div class="sk'+(ok?' on':'')+'"><i>'+(ok?'✓':'')+'</i><span>'+esc(t)+(ok?'':'<small>'+a+'/'+b+' exercices réussis · '+ls.map(l=>esc(l.t)).join(', ')+'</small>')+'</span></div>'}).join('')).join('')+'</div>'+
-  (mis.length?'<div class="consol"><b>Avant le bilan : '+mis.length+' exercice'+(mis.length>1?'s':'')+' à réussir</b>Toutes les notions doivent être cochées. On refait seulement les exercices pas encore réussis'+(nL>1?' dans '+nL+' ateliers':'')+', jusqu\'à ce qu\'ils soient tous justes.</div><button class="btn wide gold" data-a="quiz" data-i="c'+p+'">Refaire mes '+mis.length+' exercice'+(mis.length>1?'s':'')+'</button>'+(S.admin?'<button class="btn wide ghost" style="margin-top:8px" data-a="quiz" data-i="'+i+'">Lancer le bilan quand même (mode test)</button>':''):'<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>')})()+
+  (mis.length?'<div class="consol"><b>Avant le bilan : '+mis.length+' exercice'+(mis.length>1?'s':'')+' à réussir</b>Conseillé pour réussir le bilan : cocher toutes les notions. On refait seulement les exercices pas encore réussis'+(nL>1?' dans '+nL+' ateliers':'')+', jusqu\'à ce qu\'ils soient tous justes.</div><button class="btn wide gold" data-a="quiz" data-i="c'+p+'">Refaire mes '+mis.length+' exercice'+(mis.length>1?'s':'')+'</button>'+'<button class="btn wide ghost" style="margin-top:8px" data-a="quiz" data-i="'+i+'">Passer le bilan directement</button>':'<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>')})()+
   (feat('bx')&&P[p].gen!=null&&(!missing(p).length||S.admin)?  '<h3 style="font-size:16px;font-weight:700;margin:18px 0 8px">Envie de plus dur ? Choisissez le niveau</h3>'+
   [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join(''):'')}
  else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
-  '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · 80 % pour réussir'+(o.best?' · Meilleur : '+Math.round(o.best*100)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(o.best?'Refaire':'Go')+'</button></div>'+
-  (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Faites d\'abord le cours : l\'atelier se débloque juste après.</p>')}
+  '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · 80 % pour réussir'+(o.best?' · Meilleur : '+Math.round(o.best*100)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'">'+(o.best?'Refaire':'Go')+'</button></div>'+
+  (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Conseil : commencez par le cours, l\'atelier sera bien plus facile.</p>')}
  $('#layer').innerHTML=h+'</div></div>';
  $('#layer .btn:not([disabled])')?.focus();
 }
@@ -6959,7 +6961,7 @@ function result(o){
  $('#foot')?.remove();
  let h='<div class="play res">';
  if(o.lesson){
-  h+='<div class="hero">'+mascot('wow')+'</div><h1>Cours terminé !</h1><p>'+(o.first?'+'+(15+(R.lg||0))+' points gagnés ('+(R.lg||0)+' pour les bonnes réponses, 15 pour le cours terminé). ':'')+'Maintenant, place à l\'atelier : il faut 80 % de bonnes réponses pour débloquer la suite.</p>'+(PP[L[R.i].id]?'<div class="week"><b>À essayer avec votre enfant cette semaine</b>'+PP[L[R.i].id].d[0]+'</div>':'')+
+  h+='<div class="hero">'+mascot('wow')+'</div><h1>Cours terminé !</h1><p>'+(o.first?'+'+(15+(R.lg||0))+' points gagnés ('+(R.lg||0)+' pour les bonnes réponses, 15 pour le cours terminé). ':'')+'Maintenant, place à l\'atelier : il faut 80 % de bonnes réponses pour le réussir.</p>'+(PP[L[R.i].id]?'<div class="week"><b>À essayer avec votre enfant cette semaine</b>'+PP[L[R.i].id].d[0]+'</div>':'')+
   '<div class="acts"><button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Commencer l\'atelier</button><button class="btn ghost wide" data-a="home">Retour au parcours</button></div>';
   sfx('win');confetti(50);
  }else{
@@ -6968,7 +6970,7 @@ function result(o){
   h+='<div class="hero">'+mascot(ok?'wow':'sad')+'</div>'+
   '<h1>'+(cons?(left?'Encore un effort':'Toutes les notions sont cochées !'):review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':bx?'Bilan '+BX[+String(R.i)[3]].n.toLowerCase()+' réussi !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
   (!review&&!daily?'<div class="rstars">'+[1,2,3].map(k=>I.star(st>=k).replace('<svg','<svg style="animation-delay:'+(.3+k*.35)+'s"')).join('')+'</div>':'')+
-  '<p>'+(cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(nextP(bossP(R.i))>=0?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite est ouverte : '+P[nextP(bossP(R.i))].k.toLowerCase()+', « '+P[nextP(bossP(R.i))].t.toLowerCase()+' ».':P[bossP(R.i)].y===0&&yearDone(0)?'Bravo, la 1re année est terminée : la 2e année est ouverte !':'Bravo, ce parcours est validé.'):'Le niveau suivant est débloqué. On continue !'):'Encore mieux maîtrisé !'):'Il faut 80 % pour passer. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
+  '<p>'+(cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(nextP(bossP(R.i))>=0?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite vous attend : '+P[nextP(bossP(R.i))].k.toLowerCase()+', « '+P[nextP(bossP(R.i))].t.toLowerCase()+' ».':P[bossP(R.i)].y===0&&yearDone(0)?'Bravo, la 1re année est terminée : place à la 2e année !':'Bravo, ce parcours est validé.'):'Niveau réussi. On continue !'):'Encore mieux maîtrisé !'):'Il faut 80 % pour passer. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
   (R.keys&&feat('chest')?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
   (R.miss.length&&!cons?'<div class="miss"><h3>'+(R.leit?'Ratées du premier coup (elles reviendront au prochain essai)':'À retravailler')+'</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
   '<div class="acts">'+(cons?(left?'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Refaire les '+left+' restants</button>':'<button class="btn gold wide" data-a="open" data-i="b'+cp+'">Ouvrir le bilan</button>')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>':ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
