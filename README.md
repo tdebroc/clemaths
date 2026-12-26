@@ -30,7 +30,18 @@ Le site et l'API sont servis depuis la même adresse : il n'y a donc pas de CORS
 
 Sans visiteur, l'ensemble ne coûte rien. Une alerte budget prévient à 50 %, 90 % et 100 % de 10 € par mois.
 
-L'appli fonctionne sans compte : la progression est alors gardée dans le navigateur. Avec un compte, elle est synchronisée par l'API.
+## Comptes
+
+1. **Sans compte**, on peut découvrir l'appli. La progression est alors gardée dans le navigateur, et des incitations douces proposent de la sauvegarder.
+2. **Après 3 niveaux réussis**, il faut un compte, gratuit, pour commencer une nouvelle activité. Le seuil se règle avec la constante `FREE` dans `web/index.html`, et le mode `#admin` lève le blocage.
+3. **Connexion** : avec Google, ou par lien e-mail sans mot de passe (Firebase Authentication). Firebase n'est chargé que lorsqu'on en a besoin.
+4. **Synchronisation** : à la fin de chaque activité, et quand l'appli passe en arrière-plan.
+   - L'état est envoyé avec un verrou optimiste.
+   - En cas de conflit entre deux appareils, on fusionne en gardant le meilleur de chacun.
+   - Les réglages propres à l'appareil (son, mode test, année affichée) restent locaux.
+   - Les activités terminées et leurs réponses partent par lots, dans `tentatives` et `reponses`.
+5. **Mon compte** : télécharger ses données, se déconnecter (l'appareil est alors remis à zéro), supprimer son compte (effacement immédiat, sur le serveur et sur l'appareil).
+6. **Ancienne adresse** : `tdebroc.github.io/clefmath` redirige vers clemaths.fr en emportant la progression dans le lien (`#import=`), sans jamais la faire passer par un serveur.
 
 ## Base de données
 
