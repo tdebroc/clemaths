@@ -1,0 +1,123 @@
+# Clemaths : contexte pour les agents (ChatGPT/Codex, Claude, Cursor…)
+
+Lis ce fichier en entier avant toute modification. Il décrit le produit, les règles validées par l'équipe et la façon de travailler. Le `README.md` complète la partie technique.
+
+## Le produit
+
+Clemaths (https://clemaths.fr) est une appli web gamifiée qui aide les **parents** à revoir les maths de l'école pour **aider leur enfant** : 1re et 2e année du collège-lycée d'origine, en numération et en géométrie et mesures.
+
+- **Public** : adultes français. Ton chaleureux, simple, vouvoiement pour le parent.
+- **Éditeur** : GROOPTOWN SAS, qui détient les droits du contenu pédagogique, créé par l'équipe.
+- **Langue** : français partout, accents compris, dans l'interface, les commentaires et les messages de commit.
+
+Identité :
+- Le nom s'écrit **Clemaths**, sans accent, avec un s. Le logo est une clé.
+- La progression se fait par ceintures de judo, avec une mascotte.
+- Le style doit rester **éloigné de Duolingo** : pas de chemin sinueux à ronds 3D, pas de flamme, pas de « XP » affiché.
+- **Aucune référence à Haïti** : on utilise des euros, des prénoms et des lieux français.
+
+## Règles pédagogiques validées (ne pas changer sans accord)
+
+Ces règles ont été décidées par l'équipe, en partie par le conseil d'administration.
+
+**Accès au contenu**
+- Tout est ouvert : on peut commencer par n'importe quelle période, par la géométrie ou par la 2e année.
+
+**Cours**
+- Le cours est fait de fiches courtes. Presque chaque fiche porte une question de vérification.
+- Une question de cours ratée doit être refaite. La réponse ne s'affiche qu'au deuxième échec.
+- La dernière fiche, « Avec votre enfant », donne des idées pour la maison.
+- Chaque niveau a des conseils aux parents : `pp` contient les phrases qui aident et les pièges à surveiller.
+- Les conseils aux parents sont au cœur du produit : ne pas les retirer.
+
+**Atelier**
+- Il ne s'ouvre **qu'après le cours**.
+- Il se réussit à **100 %** (`PASS_AT`).
+
+**Bilan partiel**
+- Le parent coche **au moins 4 notions** (`PART_MIN`) d'une période.
+- Les questions portent seulement sur ces notions, de 12 à 20 questions.
+- C'est un entraînement : il ne valide rien.
+
+**Bilan final**
+- Il pose **toutes** les questions de bilan de la période, au moins 30 (`BILAN_N` pour les périodes 1 à 3, dont les questions sont générées).
+- Il se valide à **85 %** (`PASS_B`).
+- Il ne s'ouvre que quand **tous les ateliers de la période** sont réussis.
+- Une question ratée revient plus tard dans le même bilan, selon la méthode Leitner.
+
+**Questions**
+- Ce sont toujours des **phrases complètes avec un verbe**, terminées par « ? », « . » ou « : ».
+- Un exemple d'opération montre toujours son résultat.
+- Une question de bilan n'est **jamais identique** à une question de cours ou d'atelier.
+- Pas de virgule juste après un nombre décimal dans une phrase : ça crée une confusion.
+
+**Points, ceintures et fonctions**
+- Les points et les ceintures se comptent **par année**.
+- Les fonctions se débloquent avec les ceintures : défi du jour et dojo à la jaune, coffre et trophées à l'orange, chrono à la noire.
+- L'accueil doit rester épuré.
+
+**Comptes**
+- On découvre l'appli sans compte.
+- Après **3 niveaux réussis** (`FREE`), un compte gratuit est obligatoire pour commencer une nouvelle activité. On se connecte avec Google ou par lien e-mail.
+- Le mode `#admin` dans l'URL lève tous les blocages, pour tester.
+
+**Erreurs dans les supports d'origine**
+- Toute erreur trouvée dans les supports d'origine (calcul faux, corrigé incohérent…) est corrigée dans le contenu.
+- Elle est notée dans `contenu/erreurs-supports-originaux.md`.
+
+## Où est quoi
+
+| Chemin | Contenu |
+|---|---|
+| `web/index.html` | **Toute l'appli** en un seul fichier (HTML, CSS et JS d'environ 1,5 Mo) : interface, logique, contenu des périodes 1 à 3, module de compte. |
+| `web/sw.js`, `web/manifest.webmanifest`, `web/icons/` | L'appli installable (PWA). Augmenter `CACHE` dans `sw.js` quand on change le comportement hors ligne. |
+| `contenu/periodes/<clé>.js` | Les 13 autres périodes : `y1n4`, `y1g1`…`y1g4`, `y2n1`…`y2n4`, `y2g1`…`y2g4` (y = année, n = numération, g = géométrie). |
+| `contenu/BRIEF.md` | **Le guide de rédaction d'une période** : format, classes HTML, types d'exercices, règles. |
+| `contenu/validate.js`, `contenu/assembler.sh`, `contenu/preview.js` | Validation, injection dans `web/index.html`, aperçu. |
+| `api/` | API Fastify/TypeScript (Cloud Run) : sauvegarde de la progression, historique, export et suppression (RGPD). |
+| `db/migrations/` | Schéma PostgreSQL (Neon), en migrations numérotées. |
+| `infra/` | Mise en place unique de Google Cloud. Inutile pour modifier le contenu ou l'appli. |
+| `.github/workflows/ci-cd.yml` | La CI : vérifications sur chaque pull request, puis déploiement en production à chaque push sur `main`. |
+
+## Modifier le contenu des cours (cas le plus fréquent)
+
+### Périodes 4 et suivantes (fichiers dans `contenu/periodes/`)
+
+1. Modifie `contenu/periodes/<clé>.js`, en suivant `contenu/BRIEF.md`. Chaque question de `bilan` doit avoir `l:'<id du niveau>'`. Il faut au moins max(32, 5 × nombre de niveaux) questions de bilan, et au moins 5 par niveau.
+2. Lance `node contenu/validate.js <clé>` jusqu'à obtenir `OK`.
+3. Lance `sh contenu/assembler.sh`. Cette commande réinjecte toutes les périodes dans `web/index.html`, entre les marqueurs `@@PERIODS-START@@` et `@@PERIODS-END@@`.
+4. Ne modifie **jamais à la main** le texte entre ces marqueurs dans `web/index.html`. La CI échoue si `web/index.html` n'est pas à jour avec `contenu/periodes`.
+
+### Périodes 1 à 3 (1re année, numération)
+
+Elles sont directement dans `web/index.html` :
+- les niveaux sont dans les tableaux `L` (L1–L5), `L2` (M1–M5) et `L3` (N1–N6) ;
+- les notions sont dans `SKILLS`, `SKILLS2` et `SKILLS3`, et leur rattachement aux niveaux dans `SKMAP` ;
+- les conseils aux parents sont dans `PP` ;
+- leurs bilans sont **générés** : `GEN` contient les générateurs, `PG` les associe à chaque période, et `GL` rattache chaque générateur à un niveau pour les bilans partiels.
+
+Les identifiants de niveaux et de bilans (`L1`, `y2n1-3`, `B-y2n1`…) sont enregistrés dans la progression des utilisateurs : **ne les renomme jamais**.
+
+## Modifier l'appli (`web/index.html`)
+
+- Le JavaScript est un seul bloc `<script>`. Les constantes de règles sont groupées près de `const PASS=` : `PASS_AT`, `PASS_B`, `BILAN_N`, `PART_MIN`. `FREE` est dans le module de compte.
+- **Module de compte** : il commence au commentaire `/* ---------- compte`. L'état local du compte est dans la variable `CPT`. Le nom `AC` est déjà pris par le son (AudioContext) : ne le réutilise pas. `save()` marque la progression « à synchroniser ».
+- **Vérification de syntaxe** :
+  ```
+  python3 -c "import re;h=open('web/index.html',encoding='utf-8').read();open('/tmp/app.js','w').write('\n'.join(re.findall(r'<script>(.*?)</script>',h,re.S)))" && node --check /tmp/app.js
+  ```
+- **Essai en local** : lance `cd web && python3 -m http.server 8765`, puis ouvre http://localhost:8765/#admin. La connexion et la sauvegarde en ligne ne marchent que sur clemaths.fr.
+
+## API et base de données
+
+- Une migration appliquée n'est **jamais modifiée**. Pour changer la base, ajoute `db/migrations/NNN_nom.sql`.
+- L'API se connecte avec un rôle limité (`clemaths_app`). Une nouvelle table doit donc recevoir ses droits dans sa migration (voir `001`).
+- Tests : `cd api && npm ci && npm run db:test && npm test`. Il faut Docker. La CI les lance de toute façon.
+
+## Façon de travailler
+
+- Travaille sur **une branche** et ouvre une **pull request** vers `main`. Ne pousse jamais directement sur `main` : chaque push sur `main` part **en production** sur clemaths.fr.
+- La CI vérifie la pull request : tests de l'API, validation des 13 périodes, `web/index.html` à jour, syntaxe JavaScript. Elle doit être verte avant la fusion.
+- Messages de commit en français, qui décrivent ce qui change et pourquoi.
+- Ne commite **aucun secret** : mots de passe, URL de base de données, clés de service. La clé API Firebase présente dans `web/index.html` est publique par nature.
+- Si une demande contredit une règle validée ci-dessus, signale-le avant de modifier.

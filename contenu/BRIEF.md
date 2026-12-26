@@ -1,15 +1,15 @@
-# Rédiger une période de CléMath
+# Rédiger une période de Clemaths
 
-CléMath est une appli web gamifiée qui aide les **parents** (adultes, public français) à revoir les maths de l'école pour **aider leur enfant**. Chaque niveau se compose d'un **cours** en fiches courtes, chacune avec une question de vérification, puis d'un **atelier** d'exercices (80 % pour réussir). Chaque période se termine par un **bilan**.
+Clemaths est une appli web gamifiée qui aide les **parents** (adultes, public français) à revoir les maths de l'école pour **aider leur enfant**. Chaque niveau se compose d'un **cours** en fiches courtes, chacune avec une question de vérification, puis d'un **atelier** d'exercices (ouvert après le cours, réussi à 100 %). Chaque période se termine par des **bilans partiels** (notions choisies) et un **bilan final** (toutes les questions, 85 %).
 
-Tu rédiges **une période** à partir des supports d'origine, déjà convertis en texte. Tu écris un seul fichier, `periods/<clé>.js`, qui doit passer le validateur.
+Tu rédiges **une période** à partir des supports d'origine, déjà convertis en texte. Tu écris un seul fichier, `contenu/periodes/<clé>.js`, qui doit passer le validateur.
 
-Dossier de travail : `/private/tmp/claude-501/s/608212557406/scratchpad/periods/`
+Dossier de travail : `contenu/` (à la racine du dépôt).
 
 ## Ce qu'il faut lire d'abord
-- Les supports de ta période : `/private/tmp/claude-501/s/608212557406/scratchpad/srcxt/<clé>/`. Ce sont des fichiers `.txt` (cours Word, diaporamas, ateliers, corrigés, réserves, évaluations), chacun nommé d'après son chemin d'origine.
-- Un exemple de niveau déjà réalisé (le style à imiter) : dans `/Users/thibautdebroca/Documents/perso/MathHaitiNexus/numeration-quest.html`, le niveau `{id:'L3'` (« Notion de fraction », vers la ligne 689) et le niveau `{id:'M1'`. Lis-les avec `grep -n` puis `sed -n`, sans lire tout le fichier (il fait 250 Ko).
-- Les fonctions de dessin disponibles : `periods/_helpers.js`.
+- Les supports d'origine (cours Word, diaporamas, ateliers, corrigés) ne sont pas dans le dépôt : demande-les si tu en as besoin.
+- Un exemple de période déjà réalisée : n'importe quel fichier de `contenu/periodes/`, par exemple `y2n1.js`.
+- Les fonctions de dessin disponibles : `contenu/_helpers.js`.
 
 ## Règles de contenu
 1. **Fidèle aux sources, et complet.** Couvre toutes les notions des cours de la période, y compris celles des fichiers « réserve ». Fais **un niveau par leçon** d'origine (un dossier `…NUM3…` ou `…GGM2…`), en regroupant les toutes petites leçons. Vise 5 à 7 niveaux par période.
@@ -19,10 +19,10 @@ Dossier de travail : `/private/tmp/claude-501/s/608212557406/scratchpad/periods/
    - Au moins 70 % des fiches ont une question de vérification `k`.
    - La **dernière fiche** est `{h:\`Avec votre enfant\`,tip:true,b:\`<ul><li>…</li></ul>\`}` : 3 à 5 activités concrètes à faire à la maison.
 4. **Atelier** : 12 à 15 exercices par niveau, adaptés des ateliers et corrigés d'origine, avec au moins 3 types d'exercices différents. Chaque exercice a une explication `x` qui donne la démarche.
-5. **Bilan** : au moins **20 questions nouvelles** sur toute la période. Une question de bilan n'est jamais identique à une question du cours ou d'un atelier : change les nombres, la figure ou la formulation. Inspire-toi des évaluations, révisions et réserves. Le bilan en tire 15 au hasard.
+5. **Bilan** : au moins max(32, 5 × nombre de niveaux) questions nouvelles, et au moins 5 par niveau. Chaque question porte `l:'<id du niveau>'` : c'est ce qui permet les bilans partiels. Le bilan final pose toutes les questions. Une question de bilan n'est jamais identique à une question du cours ou d'un atelier : change les nombres, la figure ou la formulation.
 6. **Conseils aux parents** : chaque niveau a `pp:{d:[2 « phrases qui aident » à dire à l'enfant, entre « »], p:[2 « pièges » fréquents chez l'enfant]}`.
 7. **Notions du bilan** (`skills`) : 2 à 4 groupes de notions « Je sais… ». Chaque notion est reliée au niveau, ou aux niveaux, qui la travaillent : `['Tracer la médiatrice d\'un segment','y1g1-5']` ou `['…',['y1g1-2','y1g1-3']]`. Chaque niveau doit être relié à au moins une notion.
-8. **Erreurs dans les supports** : chaque erreur repérée dans les supports d'origine (calcul faux, corrigé incohérent, faute de vocabulaire, consigne ambiguë) est notée dans `periods/<clé>_erreurs.md`, sous la forme : fichier source, ce qui est écrit, la correction. Corrige-la dans ton contenu.
+8. **Erreurs dans les supports** : chaque erreur repérée dans les supports d'origine (calcul faux, corrigé incohérent, faute de vocabulaire, consigne ambiguë) est notée dans `contenu/erreurs-supports-originaux.md`, dans la section de la période, sous la forme : fichier source, ce qui est écrit, la correction. Corrige-la dans ton contenu.
 
 ## Règles d'écriture des questions
 - Chaque question est une **phrase complète avec un verbe**, qui finit par `?`, `:` ou `.` : « Quelle est la mesure de l'angle ? » plutôt que « Mesure : ? ».
@@ -67,13 +67,7 @@ Couleurs des niveaux, dans l'ordre et en boucle : `#4a5bd4/#3846b0`, `#ff8a3d/#e
 Utilise des gabarits `` ` `` pour `b` (on peut y mettre `${fx('[1/2]')}`, `${mascot()}`, `${<clé>_fig(…)}`). Dans les chaînes entre `'…'`, échappe les apostrophes (`l\'angle`) ou utilise des gabarits.
 
 ## Vérifier
-1. `cd /private/tmp/claude-501/s/608212557406/scratchpad/periods && node validate.js <clé>` : recommence jusqu'à obtenir `OK`. Lis aussi les avertissements.
-2. `node preview.js <clé>`, puis fais des captures pour contrôler les figures et la mise en page :
-   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars --user-data-dir=/private/tmp/claude-501/s/608212557406/scratchpad/periods/chrome_<clé> --window-size=700,6000 --screenshot=/private/tmp/claude-501/s/608212557406/scratchpad/periods/shot_<clé>.png file:///private/tmp/claude-501/s/608212557406/scratchpad/periods/preview_<clé>.html`
-   Regarde l'image avec l'outil Read. Elle est longue : fais plusieurs captures avec `--window-size` et une ancre ou un découpage si besoin. Corrige toute figure fausse, illisible ou qui déborde.
+1. `node contenu/validate.js <clé>` : recommence jusqu'à obtenir `OK`. Lis aussi les avertissements.
+2. `node contenu/preview.js <clé>` écrit `contenu/preview_<clé>.html` (ignoré par git) : ouvre-le dans un navigateur pour contrôler les figures et la mise en page.
 3. Relis les réponses : chaque bonne réponse doit être juste. Recalcule-les.
-
-Ne modifie aucun autre fichier que `periods/<clé>.js` et `periods/<clé>_erreurs.md` (plus tes captures et ton dossier Chrome).
-
-## Ton compte rendu final (court)
-Liste des niveaux (id, titre, nombre de fiches et d'exercices), nombre de questions de bilan, notions des supports que tu n'as pas pu couvrir, et nombre d'erreurs notées dans les supports.
+4. `sh contenu/assembler.sh` pour injecter les périodes dans `web/index.html`, puis commite les deux.

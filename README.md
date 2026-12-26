@@ -1,5 +1,7 @@
 # Clemaths
 
+> Agents (ChatGPT/Codex, Claude, Cursor…) : lire d'abord [`AGENTS.md`](AGENTS.md).
+
 Clemaths est l'appli qui aide les parents à accompagner leurs enfants en maths. Elle propose des cours, des ateliers et des bilans pour la 1re et la 2e année, en numération comme en géométrie et mesures. On progresse en gagnant des ceintures de judo.
 
 Adresse : https://clemaths.fr
