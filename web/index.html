@@ -143,6 +143,14 @@ main{max-width:760px;margin:0 auto;padding:0 16px 120px}
 .steps li>span:last-child b{display:inline;font-weight:700}
 .pointdown{display:flex;justify-content:center;color:var(--blue);margin-top:4px;animation:bump 1s infinite}
 .pointdown svg{width:30px;height:30px}
+.acsheet{text-align:center}.acsheet .acico{display:block;margin:2px auto 6px;color:var(--blue)}.acsheet h2{margin-bottom:6px}.acsheet form{margin:0}.acsheet .acts{display:grid;gap:8px;margin-top:12px}
+.btn.gbtn{background:#fff;color:#1f1f1f;border:1.5px solid var(--line);margin-top:6px}.btn.gbtn:hover{border-color:#9aa0b8;filter:none}
+.acor{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--soft);font-size:13.5px}.acor:before,.acor:after{content:"";flex:1;height:1px;background:var(--line)}
+.acmsg{min-height:1.2em;margin:10px 0 0;font-size:14.5px;line-height:1.45}.acmsg.bad{color:var(--bad)}.acmsg.ok{color:var(--okD)}
+.acfine{font-size:13px;color:var(--soft);margin:12px 0 10px;line-height:1.45}.lnk{background:none;border:0;padding:0;color:var(--blueD);text-decoration:underline;font:inherit}
+.acsync{display:inline-block;margin:0 0 4px;padding:6px 12px;border-radius:99px;background:var(--tint);color:var(--okD);font-size:14px;font-weight:600}.acsync.wait{color:#b45309;background:#fff4e0}
+.acnudge{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#e8f8ef,#eef0fd);border:1.5px solid #cfe9db;text-align:left;animation:rise .4s .2s backwards}
+.acnudge>svg{width:34px;height:34px;flex:none;color:var(--okD)}.acnudge .in{flex:1;min-width:0}.acnudge b{display:block;font-weight:700;font-size:15.5px}.acnudge span{display:block;font-size:13.5px;color:var(--soft);line-height:1.35}.acnudge .btn{flex:none}
 .legal{font-size:14.5px;line-height:1.55}.legal h3{font-size:15.5px;font-weight:700;margin:14px 0 4px}.legal p{margin:0 0 6px}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin-top:8px}
 .foot-links button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;min-height:40px}
@@ -1267,7 +1275,9 @@ try{const r=localStorage.getItem(KEY);localOk=true;if(r)S=Object.assign(fresh(),
 if(S.yr==null){S.yr=0;S.tr='n';S.xpY={}}
 // changer d'année : chaque année a ses propres points et sa ceinture
 const setYear=y=>{S.xpY[S.yr]=S.xp;S.yr=y;S.xp=S.xpY[y]||0;S.xpY[y]=S.xp;save()};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// avec un compte, chaque enregistrement marque la progression « à envoyer » (voir le module compte)
+const save=()=>{saveLocal();if(CPT&&CPT.uid&&!CPT.dirty){CPT.dirty=true;acSave()}};
 const lv=id=>S.lv[id]||(S.lv[id]={cours:false,best:0});
 const qid=(l,i)=>l.id+':'+i;
 const getQ=id=>{const[a,b]=id.split(':');const l=L.find(x=>x.id===a);return l&&l.quiz[+b]?{...l.quiz[+b],id,lid:a}:null};
@@ -6669,7 +6679,7 @@ function checkC(){const i=$('#cans');if(!i||!i.value.trim()||!R||R.mode!=='chron
  if(ok){R.good++;$('#cgood').textContent=R.good;sfx('ok');f.className='hint right';f.textContent=pick(['Exact !','Bien vu !','Oui !'])}else{R.bad++;sfx('bad');f.className='hint wrong';f.innerHTML='Non : '+fq(R.cur.q)+' → <b>'+esc(R.cur.a[0])+'</b>'}nextC()}
 function tickC(){if(!R||R.mode!=='chrono')return;const left=R.end-Date.now();if(left<=0){endC();return}const sec=Math.ceil(left/1000);$('#tbar').style.width=(left/600)+'%';$('#ctime').textContent=sec;
  if(sec<=10)$('#chr').classList.add('hurry');if(sec!==R.lastSec){R.lastSec=sec;if(sec<=5)sfx('tick')}}
-function endC(){stopT();const g=R.good,rec=g>(S.chrono||0),pts=g*3;if(rec)S.chrono=g;save();if(pts)addXp(pts);checkBadges();
+function endC(){stopT();const g=R.good,rec=g>(S.chrono||0),pts=g*3;if(rec)S.chrono=g;save();if(pts)addXp(pts);checkBadges();acTent('chrono','chrono',{nb_questions:Math.min(500,g+R.bad),score:g+R.bad?Math.round(g/(g+R.bad)*1000)/1000:null,xp_gagne:pts});acSoon();
  $('#app').innerHTML='<div class="play res"><div class="hero">'+mascot(g?'wow':'sad')+'</div><h1>'+(rec&&g?'Nouveau record !':'Temps écoulé !')+'</h1><p>'+g+' bonne'+(g>1?'s':'')+' réponse'+(g>1?'s':'')+' en 60 secondes'+(R.bad?' ('+R.bad+' erreur'+(R.bad>1?'s':'')+')':'')+'.</p>'+
  '<div class="tiles"><div class="tile" style="--c:#2bb673"><small>Score</small><b>'+g+'</b></div><div class="tile" style="--c:#8b5cf6"><small>Record</small><b>'+S.chrono+'</b></div><div class="tile" style="--c:#ffb703"><small>Points</small><b>+'+pts+'</b></div></div>'+
  '<div class="acts"><button class="btn wide" data-a="chrono">Rejouer</button><button class="btn ghost wide" data-a="home">Retour</button></div></div>';
@@ -6684,7 +6694,7 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(UA),isMobile=isIOS||isAndroid;
 function installHtml(){
  if(isStandalone()||S.installed||S.installHide)return'';
- return '<div class="instcard">'+I.phone+'<div class="in"><b>'+(isMobile?'Installer Clemaths sur ce téléphone':'Installer Clemaths')+'</b><span>Une icône sur l\'écran d\'accueil, en plein écran et même sans réseau. Gratuit, sans compte.</span></div><button class="btn sm" data-a="install">Installer</button><button class="xs" data-a="installhide" aria-label="Masquer">'+I.close+'</button></div>';
+ return '<div class="instcard">'+I.phone+'<div class="in"><b>'+(isMobile?'Installer Clemaths sur ce téléphone':'Installer Clemaths')+'</b><span>Une icône sur l\'écran d\'accueil, en plein écran et même sans réseau. Gratuit.</span></div><button class="btn sm" data-a="install">Installer</button><button class="xs" data-a="installhide" aria-label="Masquer">'+I.close+'</button></div>';
 }
 function installFlow(){
  if(instPrompt){const p=instPrompt;instPrompt=null;p.prompt();p.userChoice?.then(c=>{if(c.outcome==='accepted'){S.installed=true;save();$('.instcard')?.remove()}});return}
@@ -6694,7 +6704,7 @@ function installFlow(){
  }else if(isAndroid){
   h+='<p>Dans votre navigateur :</p><ol class="steps"><li><span class="ico">'+I.dots+'</span><span>Touchez le <b>menu ⋮</b> en haut à droite.</span></li><li><span class="ico">'+I.addhome+'</span><span>Choisissez <b>Installer l\'application</b> (ou <b>Ajouter à l\'écran d\'accueil</b>).</span></li><li><span class="ico" style="color:var(--okD);font-weight:700;font-size:13px">OK</span><span>Confirmez : l\'icône clé apparaît avec vos applis.</span></li></ol>';
  }else{
-  h+='<p>Clemaths est surtout pensée pour le téléphone : ouvrez <b>tdebroc.github.io/clefmath</b> sur votre mobile, puis touchez « Installer ».</p><p>Sur ordinateur, dans Chrome ou Edge, cliquez sur l\'icône d\'installation à droite de la barre d\'adresse.</p>';
+  h+='<p>Clemaths est surtout pensée pour le téléphone : ouvrez <b>clemaths.fr</b> sur votre mobile, puis touchez « Installer ».</p><p>Sur ordinateur, dans Chrome ou Edge, cliquez sur l\'icône d\'installation à droite de la barre d\'adresse.</p>';
  }
  $('#layer').innerHTML=sheetWrap('Installer l\'appli',h+'<button class="btn wide" data-a="close">J\'ai compris</button>');sfx('page');
 }
@@ -6709,8 +6719,13 @@ function installPopup(){
 function legalSheet(){
  $('#layer').innerHTML=sheetWrap('Mentions légales','<span class="tag">Informations</span><h2>Mentions légales</h2><div class="legal">'+
  '<h3>Éditeur</h3><p>GROOPTOWN, société par actions simplifiée (SAS)<br>Siège : 6 villa Poirier, 75015 Paris<br>SIREN 538 815 465 · RCS Paris</p><p>Directeur de la publication : Thibault de Broca, président</p>'+
- '<h3>Hébergement</h3><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p>'+
- '<h3>Données personnelles</h3><p>Clemaths ne demande aucun compte et ne collecte aucune donnée personnelle. Votre progression (points, niveaux, réglages) est enregistrée uniquement sur votre appareil, dans le navigateur. Aucun cookie publicitaire ni outil de suivi.</p>'+
+ '<h3>Hébergement</h3><p>Site et serveur : Google Cloud (Firebase Hosting et Cloud Run, centre de données en Belgique), Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande.<br>Base de données : Neon (Databricks), centre de données de Francfort, Allemagne.</p>'+
+ '<h3>Confidentialité</h3>'+
+ '<p><b>Sans compte</b>, votre progression (points, niveaux, réglages) reste uniquement sur votre appareil, dans le navigateur.</p>'+
+ '<p><b>Avec un compte</b>, nous enregistrons votre adresse e-mail (et votre nom de compte Google si vous l\'utilisez), votre progression et le résultat de vos exercices (réponses justes ou fausses, dates). Ces données servent à sauvegarder votre progression, à la retrouver sur vos appareils et à améliorer les cours. Elles ne sont ni vendues, ni utilisées pour de la publicité. Base légale : la fourniture du service que vous demandez en créant un compte.</p>'+
+ '<p>Prestataires : Google (Firebase Authentication, pour la connexion : votre e-mail peut être traité aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis), Google Cloud (Belgique) et Neon (Allemagne).</p>'+
+ '<p>Conservation : tant que votre compte existe. Vous pouvez à tout moment, dans « Mon compte », <b>télécharger toutes vos données</b> ou <b>supprimer votre compte</b> : l\'effacement est immédiat et définitif. Vous disposez des droits d\'accès, de rectification, d\'effacement et de portabilité, et pouvez saisir la CNIL (cnil.fr).</p>'+
+ '<p>Clemaths s\'adresse aux parents : le compte est créé par un adulte. Aucun cookie publicitaire ni outil de mesure d\'audience : seul le stockage nécessaire à la connexion est utilisé.</p>'+
  '<h3>Propriété intellectuelle</h3><p>Les contenus pédagogiques, textes, illustrations et le nom Clemaths appartiennent à leurs auteurs et à GROOPTOWN. Toute reproduction sans autorisation est interdite.</p></div><button class="btn wide ghost" data-a="close" style="margin-top:12px">Fermer</button>');
 }
 
@@ -6718,7 +6733,7 @@ function legalSheet(){
 function drawTop(prevXp){
  MB=BELTS[beltIdx(S.xp)];
  const p=Math.min(1,(S.today===day()?S.todayXp:0)/S.goal),C=2*Math.PI*10,d=streakNow();
- $('#top').innerHTML='<button class="brand" data-a="home" aria-label="Accueil Clemaths">'+I.logo+'<span>Clé<em>Math</em></span></button>'+
+ $('#top').innerHTML='<button class="brand" data-a="home" aria-label="Accueil Clemaths">'+I.logo+'<span>Cle<em>maths</em></span></button>'+
  '<div class="chip days" title="Jours d\'affilée">'+I.cal+d+'<small>j</small></div>'+
  '<button class="chip pts" id="xpchip" data-a="belts" title="'+beltName(beltInfo(S.xp))+' : voir les ceintures">'+beltSvg(BELTS[beltIdx(S.xp)])+'<span id="xpn">'+S.xp+'</span><small>pts</small></button>'+
  '<div class="chip goal" title="Objectif du jour : '+S.goal+' points"><svg class="ring" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#e3e6f0" stroke-width="5"/><circle cx="13" cy="13" r="10" fill="none" stroke="#4a5bd4" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 13 13)"/></svg>'+Math.round(p*100)+'%</div>'+
@@ -6764,14 +6779,14 @@ function home(){
  const wr=S.wrong.filter(getQ).length;
  $('#app').innerHTML='<main>'+
  (S.admin?'<div class="admin"><b>Mode test actif</b><span>Tout est déverrouillé. Un bouton « Bonne réponse » remplit chaque exercice.</span><button class="btn sm ghost" data-a="admin">Désactiver</button><div class="adq"><small>Tester le plus dur :</small>'+P.filter(pp=>pp.gen!=null).map((pp,k)=>'<button class="btn sm" data-a="quiz" data-i="b'+k+'x3">Expert P'+(k+1)+'</button>').join('')+'<button class="btn sm" data-a="quiz" data-i="d6">Dojo noir</button><button class="btn sm" data-a="chrono">Chrono</button><button class="btn sm ghost" data-a="quiz" data-i="daily">Défi du jour</button></div></div>':'')+
- '<div class="hello"><div class="mascot-bob">'+mascot(anyDone?'wow':'')+'</div><div class="bubble">'+esc(hello(cur))+'</div></div>'+tabsHtml(0)+gamiHtml()+installHtml()+
+ '<div class="hello"><div class="mascot-bob">'+mascot(anyDone?'wow':'')+'</div><div class="bubble">'+esc(hello(cur))+'</div></div>'+tabsHtml(0)+gamiHtml()+(!acOn()&&!S.admin&&nPassed()>=1?'<div class="acnudge home">'+I_USER+'<div class="in"><b>'+(mustSign()?'Créez votre compte pour continuer':'Sauvegardez votre progression')+'</b><span>'+(mustSign()?'Gratuit : votre progression est sauvegardée et le parcours continue.':'Compte gratuit, pour tout retrouver sur vos autres appareils. Encore '+(FREE-nPassed())+' niveau'+(FREE-nPassed()>1?'x':'')+' sans compte.')+'</span></div><button class="btn sm" data-a="compte">'+'Créer'+'</button></div>':'')+installHtml()+
  (wr?'<button class="revise" data-a="review">'+I.redo+'<div>Réviser mes erreurs<span>'+wr+' question'+(wr>1?'s':'')+' à retravailler · +5 points par bonne réponse</span></div></button>':'')+
  tabsHtml(1)+secs+
  '<section class="how"><h3>Comment ça marche</h3><div class="steps">'+
  '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape (+5 points par bonne réponse). Le bouton Écouter lit la fiche à voix haute.</span></div>'+
  '<div><b>2. L\'atelier</b><span>12 à 15 exercices. 80 % de bonnes réponses pour débloquer le niveau suivant.</span></div>'+
  '<div><b>3. Avec votre enfant</b><span>Chaque cours se termine par les phrases qui l\'aident, les pièges à surveiller et des idées de jeux pour la maison.</span></div>'+
- '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links">'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div></section></main>';
+ '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div></section></main>';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.unit .pbar i,.beltcard .pbar i').forEach(b=>b.style.width=(+b.dataset.w*100)+'%')));
  if(nu!=null){S.unlock=null;save();setTimeout(()=>sfx('unlock'),700);setTimeout(()=>{const x=document.querySelector('.lvl.new');x&&x.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},300)}
  else window.scrollTo(0,0);
@@ -6897,12 +6912,12 @@ function go0(){
    foot(ok?(R.step===l.lesson.length-1?'Terminer le cours':'Continuer'):'Refaire la question',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On la refait',null);
    $('#kf').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return}
   if(R.step<l.lesson.length-1){R.step++;sfx('page');drawLesson();return}
-  const o=lv(l.id),first=!o.cours;o.cours=true;save();
+  const o=lv(l.id),first=!o.cours;o.cours=true;save();acTent('cours',l.id,{...acPer(l.p),reussi:true,nb_questions:l.lesson.filter(c=>c.k).length,xp_gagne:first?15+(R.lg||0):0});
   if(first)addXp(15,g);
   result({lesson:true,first});return}
  const q=R.cur;
  if(!R.checked){
-  const ok=verdict(q);R.checked=true;mark(q,ok);
+  const ok=verdict(q);R.checked=true;mark(q,ok);acRep(q,ok);
   if(ok&&q.id)markOk(q.id);
   // à revoir plus loin : bilan (méthode Leitner : juste 2 fois de suite) et consolidation (jusqu'à juste)
   const e=R.qs[R.at],ins=(o,d)=>R.qs.splice(Math.min(R.qs.length,R.at+d),0,o);
@@ -6935,7 +6950,8 @@ function finish(){
  if(pass&&(id||dojo)&&new Date().getHours()>=22)S.night=true;
  S.keys=(S.keys||0)+keys;save();
  if(bonus)addXp(bonus);R.gain+=bonus;R.keys=keys;
- result({quiz:true,sc,pass,id,first,kind:boss?'boss':lvl?'level':dojo?'dojo':daily?'daily':isBx(i)?'bossx':isCons(i)?'cons':'review'});
+ const kind=boss?'boss':lvl?'level':dojo?'dojo':daily?'daily':isBx(i)?'bossx':isCons(i)?'cons':'review';acQuizDone(i,sc,pass,kind);
+ result({quiz:true,sc,pass,id,first,kind});
 }
 
 /* ---------- écrans de fin ---------- */
@@ -6959,13 +6975,22 @@ function result(o){
   if(ok){sfx('win');if(!review&&!daily)[1,2,3].forEach(k=>{if(st>=k)setTimeout(()=>sfx('star',k),(300+k*350))});confetti(o.first?140:60)}else sfx('fail');
   const gn=R.gain;setTimeout(()=>{countUp($('#rxp'),0,gn,900);countUp($('#rsc'),0,Math.round(o.sc*100),900)},300);
  }
- $('#app').innerHTML=h+'</div>';R={...R,mode:'done'};window.scrollTo(0,0);showPending();
+ if(o.quiz&&o.pass&&o.first&&o.kind==='level'&&!acOn()&&!S.admin){const n=nPassed(),r=FREE-n;h+='<div class="acnudge">'+I_USER+'<div class="in"><b>'+(r>0?'Sauvegardez vos progrès':'Créez votre compte pour continuer')+'</b><span>'+(r>0?'Compte gratuit : vous retrouvez tout sur vos autres appareils. Encore '+r+' niveau'+(r>1?'x':'')+' sans compte.':'Gratuit, en dix secondes : votre progression est sauvegardée et vous continuez le parcours.')+'</span></div><button class="btn sm" data-a="compte">Créer</button></div>'}
+ $('#app').innerHTML=h+'</div>';R={...R,mode:'done'};window.scrollTo(0,0);showPending();acSoon();
 }
 
 /* ---------- interactions ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
  if(a==='close'){if(e.target===t||t.tagName==='BUTTON'){sfx('tap');closeSheet()}return}
+ if(['lesson','quiz','review','daily','chrono'].includes(a)&&mustSign()){sfx('bad');signSheet('gate');return}
+ if(a==='compte'){sfx('tap');acSheet();return}
+ if(a==='acgoogle'){acGoogle();return}
+ if(a==='acexport'){acExport();return}
+ if(a==='aclogout'){acLogout(false);return}
+ if(a==='aclogoutforce'){acLogout(true);return}
+ if(a==='acdelask'){sfx('tap');acDelAsk();return}
+ if(a==='acdel'){acDelete();return}
  if(a==='home'){stopT();sfx('tap');try{speechSynthesis.cancel()}catch(e){}closeSheet();home()}
  else if(a==='open'){sfx(t.classList.contains('lock')?'bad':'tap');if(t.classList.contains('lock')){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}sheet(t.dataset.i)}
  else if(a==='lesson'){sfx('page');lesson(+t.dataset.i)}
@@ -6992,7 +7017,7 @@ document.addEventListener('click',e=>{
  else if(a==='say'){if(!say(t.dataset.t,t)){$('#wtxt')&&($('#wtxt').textContent=t.dataset.t)}}
  else if(a==='reveal'){const w=$('#wtxt');if(w)w.textContent='« '+t.dataset.w+' »';sfx('tap')}
  else if(a==='reset'){sfx('tap');resetAsk()}
- else if(a==='resetyes'){const snd=S.sound;S=fresh();S.sound=snd;save();closeSheet();drawTop();home()}
+ else if(a==='resetyes'){const snd=S.sound;S=fresh();S.sound=snd;save();if(acOn()){CPT.reset=true;CPT.dirty=true;acSave();acSoon(200)}closeSheet();drawTop();home()}
  else if(a==='pick'&&!R.checked){R.pick=+t.dataset.v;sfx('sel');document.querySelectorAll('.ch[data-a=pick]').forEach(b=>b.classList.toggle('sel',b===t));ready()}
  else if(a==='sort'&&!R.checked){const j=+t.dataset.j;R.sorted[j]=+t.dataset.k;sfx('sel');t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===t));if(Object.keys(R.sorted).length===R.cur.items.length)ready()}
  else if(a==='pair'&&!R.checked)pair(t);
@@ -7039,7 +7064,225 @@ document.addEventListener('keydown',e=>{
 });
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
-const H=window.claude?.hot,start=d=>{if(d&&d.S&&!localOk)S=Object.assign(fresh(),d.S);if(location.hash==='#admin'){S.admin=true;save()}drawTop();home();setTimeout(installPopup,1500)};
+/* ---------- compte : connexion, sauvegarde en ligne, inscription obligatoire après quelques niveaux ---------- */
+// Sans compte, on peut découvrir l'appli : FREE niveaux réussis. Ensuite, il faut un compte (gratuit) pour continuer.
+// La progression reste dans le navigateur et, une fois connecté, elle est synchronisée par l'API (/api).
+const FREE=3,FB_V='13.5.1',FB_HOST=/^(www\.)?clemaths\.fr$|^clemaths-prod\.(web\.app|firebaseapp\.com)$/.test(location.hostname);
+const FB_CFG={apiKey:'AIzaSyCMRm7Yf_z77U4GKb2eJIXuLmy8aLw8Qp0',authDomain:FB_HOST?location.hostname:'clemaths-prod.firebaseapp.com',projectId:'clemaths-prod',appId:'1:946201774031:web:1900e37e0e5874956df4ba'};
+const API=(FB_HOST?location.origin:'https://clemaths.fr')+'/api',AKEY='clemaths-compte';
+// champs propres à cet appareil : jamais envoyés, jamais écrasés par une fusion
+const AC_DEV=['admin','sound','installed','installHide','instSnooze','unlock','beltUp','yr','tr','goal'];
+const acBlank=()=>({uid:null,email:null,profil:null,version:0,queue:[],dirty:false,reset:false,at:0});
+var CPT=acBlank();try{Object.assign(CPT,JSON.parse(localStorage.getItem(AKEY)||'{}'))}catch(e){}
+const acSave=()=>{try{localStorage.setItem(AKEY,JSON.stringify(CPT))}catch(e){}};
+const acOn=()=>!!(CPT&&CPT.uid);
+const nPassed=()=>L.filter(l=>passed(l.id)).length;
+const mustSign=()=>!S.admin&&!acOn()&&nPassed()>=FREE;
+const acUuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+
+// fusion de deux états (deux appareils) : on garde le meilleur de chacun, rien ne se perd
+function acMergeV(x,y){
+ if(x==null)return y;if(y==null)return x;
+ if(typeof x==='number'&&typeof y==='number')return Math.max(x,y);
+ if(typeof x==='boolean'&&typeof y==='boolean')return x||y;
+ if(typeof x==='string'&&typeof y==='string')return x>y?x:y;
+ if(Array.isArray(x)&&Array.isArray(y)){const seen=new Set(),out=[];for(const v of x.concat(y)){const k=JSON.stringify(v);if(!seen.has(k)){seen.add(k);out.push(v)}}return out}
+ if(typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){const o={...x};for(const k in y)o[k]=acMergeV(x[k],y[k]);return o}
+ return x;
+}
+const acNorm=s=>{const c=JSON.parse(JSON.stringify(s||{}));c.xpY=c.xpY||{};if(c.yr!=null)c.xpY[c.yr]=Math.max(c.xpY[c.yr]||0,c.xp||0);return c};
+function mergeS(loc,srv){
+ const a=acNorm(loc),b=acNorm(srv),m=acMergeV(a,b);
+ if(a.today!==b.today){const w=(a.today||'')>(b.today||'')?a:b;m.today=w.today;m.todayXp=w.todayXp||0}
+ m.lbox=a.lbox||b.lbox;
+ for(const k of AC_DEV)if(k in a)m[k]=a[k];else delete m[k];
+ if(m.yr==null){m.yr=0;m.tr='n'}
+ m.xp=m.xpY[m.yr]||0;
+ return Object.assign(fresh(),m);
+}
+const acSnap=()=>{const c=acNorm(S);for(const k of AC_DEV)if(k!=='yr'&&k!=='tr')delete c[k];return c};
+
+// Firebase n'est chargé que si besoin (compte existant, connexion demandée, retour d'un lien e-mail)
+let FB=null,FBp=null;
+function fbLoad(){
+ if(FBp)return FBp;
+ FBp=Promise.all([import('https://www.gstatic.com/firebasejs/'+FB_V+'/firebase-app.js'),import('https://www.gstatic.com/firebasejs/'+FB_V+'/firebase-auth.js')]).then(([a,m])=>{
+  const app=a.initializeApp(FB_CFG),auth=m.getAuth(app);auth.languageCode='fr';FB={auth,m};
+  m.onAuthStateChanged(auth,u=>acUser(u));
+  if(m.isSignInWithEmailLink(auth,location.href))acLinkReturn();
+  return FB}).catch(e=>{FBp=null;throw e});
+ return FBp;
+}
+async function api(meth,path,body,raw){
+ const u=FB&&FB.auth.currentUser;if(!u)throw new Error('non connecté');
+ const tok=await u.getIdToken();
+ const r=await fetch(API+path,{method:meth,headers:{Authorization:'Bearer '+tok,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,keepalive:document.visibilityState==='hidden'&&meth!=='GET'});
+ if(raw)return r;
+ if(!r.ok)throw new Error('API '+r.status);
+ return r.status===204?null:r.json();
+}
+const acIdle=()=>!R||R.mode==='done';
+const acRedraw=()=>{if(acIdle()&&!$('#layer').innerHTML){drawTop();home()}};
+
+async function acUser(u){
+ if(!u){if(acOn()&&!acBusy){CPT=acBlank();acSave();acRedraw()}return}
+ const nouveau=CPT.uid!==u.uid;
+ if(nouveau){const q=CPT.uid?[]:CPT.queue;CPT=acBlank();CPT.queue=q}
+ CPT.uid=u.uid;CPT.email=u.email||null;acSave();
+ if(nouveau){
+  try{
+   const moi=await api('GET','/v1/moi'),p=moi.profils[0];CPT.profil=p.id;
+   if(p.version>0&&p.etat){S=mergeS(S,p.etat);CPT.version=p.version}else CPT.version=0;
+   CPT.dirty=true;acSave();saveLocal();await acSync();
+   const sh=$('#layer .acsheet');if(sh)closeSheet();
+   toast(I.check+'<div><small>Compte connecté</small><b>Votre progression est sauvegardée</b></div>');sfx('win');
+   acRedraw();
+  }catch(e){toast('<div><small>Connexion</small><b>Le serveur ne répond pas : on réessaiera plus tard.</b></div>')}
+ }else acSync();
+}
+
+let acBusy=false,acAgain=false,acT=null;
+const acSoon=(ms=1500)=>{if(!acOn())return;clearTimeout(acT);acT=setTimeout(acSync,ms)};
+async function acSync(){
+ if(!acOn()||!CPT.profil||!navigator.onLine)return;
+ if(acBusy){acAgain=true;return}
+ acBusy=true;
+ try{
+  await fbLoad();if(!FB.auth.currentUser)return;
+  while(CPT.queue.length){const lot=CPT.queue.slice(0,50);await api('POST','/v1/profils/'+CPT.profil+'/tentatives',{tentatives:lot});CPT.queue=CPT.queue.slice(lot.length);acSave()}
+  for(let k=0;CPT.dirty&&k<4;k++){
+   const r=await api('PUT','/v1/profils/'+CPT.profil+'/etat',{version:CPT.version,etat:acSnap()},true);
+   if(r.ok){CPT.version=(await r.json()).version;CPT.dirty=false;CPT.reset=false}
+   else if(r.status===409){const d=await r.json();CPT.version=d.version||0;if(!CPT.reset&&d.etat){S=mergeS(S,d.etat);saveLocal();acRedraw()}}
+   else throw new Error('API '+r.status);
+  }
+  CPT.at=Date.now();acSave();
+ }catch(e){}
+ finally{acBusy=false;if(acAgain){acAgain=false;acSoon(1000)}}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&acOn()&&(CPT.dirty||CPT.queue.length))acSync()});
+window.addEventListener('online',()=>acSoon(500));
+
+// historique des activités terminées (pour savoir quelles notions font trébucher)
+const acPer=p=>p!=null&&P[p]?{annee:P[p].y+1,parcours:P[p].tr==='g'?'geometrie':'numeration'}:{};
+function acTent(type,activite,o){
+ if(!acOn())return;
+ CPT.queue.push({client_id:acUuid(),type,activite:String(activite).replace(/[^A-Za-z0-9_:-]/g,'_').slice(0,40),terminee_le:new Date().toISOString(),...o});
+ if(CPT.queue.length>500)CPT.queue=CPT.queue.slice(-500);acSave();
+}
+function acRep(q,ok){
+ if(!acOn()||!R)return;
+ const ref=q.id?q.id:q.bi!=null&&isBoss(R.i)?P[bossP(R.i)].boss.id+':b'+q.bi:null;
+ (R.log=R.log||[]).push({question:ref?String(ref).replace(/[^A-Za-z0-9_:.-]/g,'_').slice(0,60):null,correcte:!!ok,repetition:!!R.isRep});
+}
+function acQuizDone(i,sc,pass,kind){
+ if(!acOn())return;
+ const T={level:'atelier',boss:'bilan',cons:'consolidation',review:'revision',dojo:'dojo',daily:'defi',bossx:'bilan_expert'};
+ const p=isBoss(i)?bossP(i):/^\d+$/.test(String(i))?L[+i].p:isCons(i)?+String(i).slice(1):isBx(i)?+String(i)[1]:null;
+ const act=isBoss(i)?P[p].boss.id:/^\d+$/.test(String(i))?L[+i].id:String(i);
+ acTent(T[kind]||'revision',act,{...acPer(p),score:Math.round(sc*1000)/1000,reussi:pass,nb_questions:Math.min(500,R.n0||R.qs.length),xp_gagne:Math.max(0,Math.round(R.gain||0)),reponses:(R.log||[]).filter(x=>x.question).slice(0,200)});
+}
+
+// connexion
+const G_ICON='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const I_USER='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+function signSheet(why){
+ fbLoad().catch(()=>{});
+ const gate=why==='gate',n=nPassed();
+ $('#layer').innerHTML=sheetWrap('Créer mon compte','<div class="acsheet">'+I_USER.replace('width="22" height="22"','width="54" height="54" class="acico"')+
+ '<h2>'+(gate?'Bravo, '+n+' niveaux réussis !':'Sauvegardez votre progression')+'</h2>'+
+ '<p>'+(gate?'Pour continuer, créez votre compte gratuit. Votre progression est sauvegardée et vous la retrouvez sur tous vos appareils.':'Créez votre compte gratuit : vos points, ceintures et bilans sont sauvegardés, et vous les retrouvez sur tous vos appareils.'+(n<FREE?' Il deviendra nécessaire après '+FREE+' niveaux réussis.':''))+'</p>'+
+ '<button class="btn wide gbtn" data-a="acgoogle">'+G_ICON+'Continuer avec Google</button>'+
+ '<div class="acor"><span>ou par e-mail, sans mot de passe</span></div>'+
+ '<form id="acform" autocomplete="on"><input class="inp" id="acmail" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" placeholder="votre@email.fr" aria-label="Votre adresse e-mail" required><button class="btn wide ok" style="margin-top:10px">Recevoir mon lien de connexion</button></form>'+
+ '<p class="acmsg" id="acmsg" role="status"></p>'+
+ '<p class="acfine">Gratuit. Nous gardons seulement votre e-mail et votre progression, jamais revendus. <button class="lnk" data-a="legal">Confidentialité</button></p>'+
+ (gate?'':'<button class="btn wide ghost" data-a="close">Plus tard</button>')+'</div>');
+ sfx('page');
+}
+const acMsg=(t,bad)=>{const m=$('#acmsg');if(m){m.className='acmsg'+(bad?' bad':' ok');m.innerHTML=t}};
+const acErr=e=>{const c=e&&e.code||'';return c==='auth/invalid-email'?'Cette adresse e-mail ne semble pas valide.':c==='auth/network-request-failed'?'Pas de réseau : vérifiez votre connexion.':c==='auth/too-many-requests'?'Trop d\'essais : patientez quelques minutes.':c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'Connexion annulée.':c==='auth/invalid-action-code'||c==='auth/expired-action-code'?'Ce lien a expiré ou a déjà servi : demandez-en un nouveau.':'La connexion n\'a pas abouti. Réessayez.'};
+async function acGoogle(){
+ try{
+  acMsg('Connexion…');await fbLoad();const {auth,m}=FB,prov=new m.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+  if(isStandalone()){sessionStorage.setItem('cm-redirect','1');await m.signInWithRedirect(auth,prov);return}
+  try{await m.signInWithPopup(auth,prov)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){sessionStorage.setItem('cm-redirect','1');await m.signInWithRedirect(auth,prov)}else throw e}
+ }catch(e){acMsg(acErr(e),true)}
+}
+async function acMail(){
+ const i=$('#acmail'),mail=(i&&i.value||'').trim();if(!mail)return;
+ try{
+  acMsg('Envoi du lien…');await fbLoad();
+  await FB.m.sendSignInLinkToEmail(FB.auth,mail,{url:location.origin+location.pathname,handleCodeInApp:true});
+  localStorage.setItem('cm-email',mail);
+  acMsg('<b>Lien envoyé à '+esc(mail)+'.</b> Ouvrez l\'e-mail sur cet appareil et touchez le lien pour vous connecter. Pensez à regarder dans les indésirables.');sfx('ok');
+ }catch(e){acMsg(acErr(e),true);sfx('bad')}
+}
+async function acLinkReturn(mail){
+ const {auth,m}=FB;mail=mail||localStorage.getItem('cm-email');
+ if(!mail){
+  $('#layer').innerHTML=sheetWrap('Confirmer mon e-mail','<div class="acsheet"><h2>Confirmez votre e-mail</h2><p>Vous avez ouvert le lien sur un autre appareil ou un autre navigateur : retapez l\'adresse à laquelle vous l\'avez reçu.</p><form id="aclinkform"><input class="inp" id="aclinkmail" type="email" autocomplete="email" placeholder="votre@email.fr" aria-label="Votre adresse e-mail" required><button class="btn wide ok" style="margin-top:10px">Me connecter</button></form><p class="acmsg" id="acmsg" role="status"></p></div>');
+  return}
+ try{await m.signInWithEmailLink(auth,mail,location.href);localStorage.removeItem('cm-email')}
+ catch(e){toast('<div><small>Connexion</small><b>'+acErr(e)+'</b></div>')}
+ finally{history.replaceState(null,'',location.pathname+(location.hash||''))}
+}
+
+// mon compte
+const acAgo=t=>{if(!t)return'pas encore';const s=(Date.now()-t)/1000;return s<60?'à l\'instant':s<3600?'il y a '+Math.round(s/60)+' min':s<86400?'il y a '+Math.round(s/3600)+' h':'il y a '+Math.round(s/86400)+' j'};
+function acSheet(){
+ if(!acOn()){signSheet();return}
+ const wait=CPT.dirty||CPT.queue.length;
+ $('#layer').innerHTML=sheetWrap('Mon compte','<div class="acsheet"><span class="tag">Mon compte</span><h2>'+esc(CPT.email||'Mon compte')+'</h2>'+
+ '<p class="acsync'+(wait?' wait':'')+'">'+(wait?'Sauvegarde en attente'+(navigator.onLine?'…':' : pas de réseau pour le moment'):'Progression sauvegardée '+acAgo(CPT.at))+'</p>'+
+ '<div class="acts" style="max-width:none"><button class="btn wide ghost" data-a="acexport">Télécharger mes données</button><button class="btn wide ghost" data-a="aclogout">Me déconnecter</button><button class="btn wide bad" data-a="acdelask">Supprimer mon compte</button></div>'+
+ '<p class="acfine">Votre progression suit votre compte : connectez-vous avec la même adresse sur un autre appareil pour la retrouver. <button class="lnk" data-a="legal">Confidentialité</button></p></div>');
+ if(wait)acSync().then(()=>{if($('#layer .acsync'))acSheet()});
+}
+async function acExport(){
+ try{const r=await api('GET','/v1/moi/export',null,true);if(!r.ok)throw 0;const b=await r.blob(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='clemaths-mes-donnees.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+ catch(e){toast('<div><small>Export</small><b>Impossible pour le moment : vérifiez votre réseau.</b></div>')}
+}
+function acWipe(){CPT=acBlank();acSave();const snd=S.sound;S=fresh();S.sound=snd;saveLocal()}
+async function acLogout(force){
+ await acSync();
+ if(!force&&(CPT.dirty||CPT.queue.length)){
+  $('#layer').innerHTML=sheetWrap('Me déconnecter','<div class="acsheet"><h2>Sauvegarde pas terminée</h2><p>Vos derniers progrès n\'ont pas pu être envoyés (pas de réseau ?). Si vous vous déconnectez maintenant, ils seront perdus.</p><div class="acts" style="max-width:none"><button class="btn wide" data-a="close">Rester connecté</button><button class="btn wide bad" data-a="aclogoutforce">Me déconnecter quand même</button></div></div>');return}
+ try{acBusy=true;await fbLoad();await FB.m.signOut(FB.auth)}catch(e){}finally{acBusy=false}
+ acWipe();closeSheet();drawTop();home();
+ toast(I_USER+'<div><small>Déconnecté</small><b>Votre progression vous attend dans votre compte.</b></div>');
+}
+function acDelAsk(){
+ $('#layer').innerHTML=sheetWrap('Supprimer mon compte','<div class="acsheet"><h2>Supprimer définitivement ?</h2><p>Votre compte, votre progression et l\'historique de vos exercices seront effacés de nos serveurs et de cet appareil. C\'est immédiat et irréversible.</p><div class="acts" style="max-width:none"><button class="btn wide ghost" data-a="close">Annuler</button><button class="btn wide bad" data-a="acdel">Oui, tout supprimer</button></div><p class="acmsg" id="acmsg" role="status"></p></div>');
+}
+async function acDelete(){
+ try{
+  acMsg('Suppression…');acBusy=true;
+  const r=await api('DELETE','/v1/moi',null,true);if(!r.ok)throw 0;
+  try{await FB.m.signOut(FB.auth)}catch(e){}
+  acWipe();closeSheet();drawTop();home();
+  toast(I.check+'<div><small>Compte supprimé</small><b>Toutes vos données ont été effacées.</b></div>');
+ }catch(e){acMsg('La suppression n\'a pas abouti : vérifiez votre réseau et réessayez.',true)}
+ finally{acBusy=false}
+}
+
+// progression rapportée de l'ancienne adresse (tdebroc.github.io/clefmath)
+function acImport(){
+ const h=location.hash;if(!h.startsWith('#import='))return;
+ try{const d=JSON.parse(decodeURIComponent(escape(atob(h.slice(8).replace(/-/g,'+').replace(/_/g,'/')))));if(d&&typeof d==='object'&&!Array.isArray(d)){S=mergeS(S,d);saveLocal();setTimeout(()=>toast(I.check+'<div><small>Bienvenue sur clemaths.fr</small><b>Votre progression a été récupérée.</b></div>'),900)}}catch(e){}
+ history.replaceState(null,'',location.pathname);
+}
+
+document.addEventListener('submit',e=>{
+ if(e.target.id==='acform'){e.preventDefault();acMail()}
+ else if(e.target.id==='aclinkform'){e.preventDefault();const v=($('#aclinkmail')?.value||'').trim();if(v){closeSheet();acLinkReturn(v)}}
+});
+function acStart(){
+ acImport();
+ if(acOn()||sessionStorage.getItem('cm-redirect')||/[?&]oobCode=/.test(location.search)){sessionStorage.removeItem('cm-redirect');fbLoad().then(()=>{if(acOn())acSync()}).catch(()=>{})}
+}
+
+const H=window.claude?.hot,start=d=>{if(d&&d.S&&!localOk)S=Object.assign(fresh(),d.S);if(location.hash==='#admin'){S.admin=true;save()}acStart();drawTop();home();setTimeout(installPopup,1500)};
 H?.snapshot?.(()=>({S}));
 H?.ready?H.ready(start):start(H?.data??{});
 // appli installable : hors ligne + dernière version dès que le réseau est là
