@@ -116,8 +116,10 @@ Les identifiants de niveaux et de bilans (`L1`, `y2n1-3`, `B-y2n1`…) sont enre
 
 ## Façon de travailler
 
-- Travaille sur **une branche** et ouvre une **pull request** vers `main`. Ne pousse jamais directement sur `main` : chaque push sur `main` part **en production** sur clemaths.fr.
-- La CI vérifie la pull request : tests de l'API, validation des 13 périodes, `web/index.html` à jour, syntaxe JavaScript. Elle doit être verte avant la fusion.
+- On pousse **directement sur `main`** : chaque push part **en production** sur clemaths.fr en 2 à 3 minutes. La CI vérifie d'abord (tests de l'API, validation des 13 périodes, `web/index.html` à jour, syntaxe JavaScript) et ne déploie rien si une vérification échoue.
+- Avant de pousser, vérifie donc toi-même : `node contenu/validate.js <clé>` pour chaque période touchée, `sh contenu/assembler.sh`, puis la syntaxe JavaScript (voir plus haut).
+- Recalcule chaque bonne réponse que tu écris ou modifies.
 - Messages de commit en français, qui décrivent ce qui change et pourquoi.
 - Ne commite **aucun secret** : mots de passe, URL de base de données, clés de service. La clé API Firebase présente dans `web/index.html` est publique par nature.
 - Si une demande contredit une règle validée ci-dessus, signale-le avant de modifier.
+- À la fin, résume ce qui a changé et ce que tu as vérifié.
