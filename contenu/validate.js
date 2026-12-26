@@ -47,7 +47,11 @@ const used=new Set();
 if(!Array.isArray(P.skills)||!P.skills.length)E('skills manquant');
 (P.skills||[]).forEach(([g,items],gi)=>{if(!g||!Array.isArray(items))E('skills['+gi+'] : [titre, [[texte, id ou [ids]]...]]');else items.forEach((it,si)=>{if(!Array.isArray(it)||typeof it[0]!=='string')E('skills['+gi+']['+si+'] format');else[].concat(it[1]).forEach(id=>{if(!ids.has(id))E('skills : id inconnu '+id);used.add(id)})})});
 ids.forEach(id=>{if(!used.has(id))E('skills : le niveau '+id+' n\'est relié à aucune notion')});
-if(!Array.isArray(P.bilan)||P.bilan.length<20)E('bilan : au moins 20 questions (actuellement '+(P.bilan||[]).length+')');
+// bilan final : toutes les questions (au moins 32, et 5 par niveau) ; chaque question est rattachée à son niveau (l) pour les bilans partiels
+{const ids=(P.levels||[]).map(l=>l.id),nb=(P.bilan||[]).length,min=Math.max(32,5*ids.length);
+ if(!Array.isArray(P.bilan)||nb<min)E('bilan : au moins '+min+' questions (actuellement '+nb+')');
+ (P.bilan||[]).forEach((q,i)=>{if(!ids.includes(q.l))E('bilan '+i+' : champ l (niveau de la question) manquant ou inconnu : '+q.l)});
+ ids.forEach(id=>{const n=(P.bilan||[]).filter(q=>q.l===id).length;if(n<5)E('bilan : au moins 5 questions pour le niveau '+id+' (actuellement '+n+')')});}
 const bt=new Set();(P.bilan||[]).forEach((q,i)=>{chkQ(q,'bilan '+i);const t=norm(q.q);if(bt.has(t+norm(JSON.stringify(q.c||q.a||''))))E('bilan '+i+' : en double');bt.add(t+norm(JSON.stringify(q.c||q.a||'')));if([...texts].some(x=>x===t||x.split('|')[0]===t&&x.split('|')[1]===norm(JSON.stringify(q.c||q.a||q.items||q.p||''))))E('bilan '+i+' : identique à une question du cours ou d\'un atelier : '+q.q)});
 console.log(key+' : '+(P.levels||[]).length+' niveaux, '+nLess+' fiches, '+nQ+' exercices, '+(P.bilan||[]).length+' questions de bilan');
 warns.forEach(w=>console.log('  avertissement : '+w));errs.forEach(e=>console.log('  ERREUR : '+e));
