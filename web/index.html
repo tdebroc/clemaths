@@ -154,6 +154,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 120px}
 .legal{font-size:14.5px;line-height:1.55}.legal h3{font-size:15.5px;font-weight:700;margin:14px 0 4px}.legal p{margin:0 0 6px}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin-top:8px}
 .foot-links button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;min-height:40px}
+.app-version{color:var(--soft);font-size:12px;text-align:center;margin:8px 0 0}
 .reset{margin-top:20px;background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14.5px;min-height:44px}
 
 /* fenêtre */
@@ -6952,7 +6953,7 @@ function home(){
  '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape (+5 points par bonne réponse). Le bouton Écouter lit la fiche à voix haute.</span></div>'+
  '<div><b>2. L\'atelier</b><span>12 à 15 exercices, juste après le cours. Il faut 100 % de bonnes réponses : on recommence jusqu\'à ce que tout soit juste. Puis bilans partiels et bilan final (85 %).</span></div>'+
  '<div><b>3. Avec votre enfant</b><span>Chaque cours se termine par les phrases qui l\'aident, les pièges à surveiller et des idées de jeux pour la maison.</span></div>'+
- '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div></section></main>';
+ '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div><p class="app-version">Version 1.0.0</p></section></main>';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.unit .pbar i,.beltcard .pbar i').forEach(b=>b.style.width=(+b.dataset.w*100)+'%')));
  if(nu!=null){S.unlock=null;save();setTimeout(()=>sfx('unlock'),700);setTimeout(()=>{const x=document.querySelector('.lvl.new');x&&x.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},300)}
  else window.scrollTo(0,0);
