@@ -17,6 +17,7 @@ Dossier de travail : `contenu/` (à la racine du dépôt).
 3. **Cours** : 7 à 12 fiches par niveau, une idée par fiche, environ 60 à 150 mots chacune.
    - Classes HTML disponibles : `<div class="key">` (règle à retenir), `<div class="warn">` (piège), `<div class="tip">${mascot()}<div>astuce</div></div>`, `<div class="vis">` (zone de dessin centrée ; `<div class="cap">dessin<b>légende</b></div>` pour légender), `<div class="trio"><div><small>titre</small><b>texte</b></div>×3</div>`, `<div class="scroll"><table class="voc">…</table></div>` (tableau).
    - Au moins 70 % des fiches ont une question de vérification `k`.
+   - La question de vérification doit porter sur un exemple différent de ceux expliqués dans la fiche : changer les nombres, la figure ou le contexte pour vérifier la compréhension, pas la simple mémorisation de la réponse.
    - La **dernière fiche** est `{h:\`Avec votre enfant\`,tip:true,b:\`<ul><li>…</li></ul>\`}` : 3 à 5 activités concrètes à faire à la maison.
 4. **Atelier** : 12 à 15 exercices par niveau, adaptés des ateliers et corrigés d'origine, avec au moins 3 types d'exercices différents. Chaque exercice a une explication `x` qui donne la démarche.
 5. **Bilan** : au moins max(32, 5 × nombre de niveaux) questions nouvelles, et au moins 5 par niveau. Chaque question porte `l:'<id du niveau>'` : c'est ce qui permet les bilans partiels. Le bilan final pose toutes les questions. Une question de bilan n'est jamais identique à une question du cours ou d'un atelier : change les nombres, la figure ou la formulation.

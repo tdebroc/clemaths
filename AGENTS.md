@@ -25,6 +25,7 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 
 **Cours**
 - Le cours est fait de fiches courtes. Presque chaque fiche porte une question de vérification.
+- Toute question de vérification doit tester la compréhension de la notion sur un **exemple différent** de ceux expliqués dans la fiche : changer les nombres, la figure ou la situation, et ne pas donner directement la réponse dans le cours.
 - Une question de cours ratée doit être refaite. La réponse ne s'affiche qu'au deuxième échec.
 - La dernière fiche, « Avec votre enfant », donne des idées pour la maison.
 - Chaque niveau a des conseils aux parents : `pp` contient les phrases qui aident et les pièges à surveiller.
