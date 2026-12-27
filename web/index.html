@@ -72,6 +72,7 @@ body.intro-active .brand span{display:inline}
 .intro-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
 .intro-level{border:1.5px solid var(--line);border-radius:14px;background:var(--tint);padding:14px;color:var(--blueD);font-weight:700;font-size:clamp(13px,3.5vw,16px);text-align:center;overflow-wrap:anywhere}
 .intro-level:hover{border-color:var(--blue)}
+.intro-school{display:block;color:var(--soft);font-size:13px;font-weight:500;line-height:1.4;margin-top:5px}
 @media(max-width:480px){.yrs button{flex-wrap:wrap;gap:2px 6px;padding:8px 4px;line-height:1.3;font-size:clamp(12px,3.7vw,15.5px);overflow-wrap:anywhere}}
 .intro-end{text-align:center;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
 @media(max-width:520px){.intro-hero{grid-template-columns:minmax(0,1fr);gap:10px}.intro-mascot{grid-row:1;justify-self:start}.intro-mascot svg{width:76px}.intro-hero .btn{width:100%}.intro-steps{grid-template-columns:1fr}.intro-step{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}.intro-step svg{grid-row:span 2;margin:0}.intro-step h3{margin:0 0 5px}}
@@ -87,6 +88,8 @@ body.intro-active .brand span{display:inline}
 .yrs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px #22284a55}
 .yrs button svg{width:16px;height:16px}
 .yrs small{font-weight:600;font-size:12.5px;color:var(--soft)}
+.yrs .year-name{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.25;overflow-wrap:anywhere}
+.yrs .year-school{font-size:11.5px;font-weight:500}
 .trs{display:flex;gap:8px;margin-top:12px;overflow-x:auto}
 .trs button{flex:1;border:2px solid var(--line);border-radius:999px;background:#fff;min-height:44px;padding:0 14px;font-weight:700;font-size:14.5px;color:var(--soft);white-space:nowrap}
 .trs button.on{border-color:var(--blue);color:var(--blueD);background:#eef0fd}
@@ -6790,7 +6793,7 @@ PERIODS.push({key:'y2g4',y:1,tr:'g',n:4,t:'Solides et volumes',
 P.forEach((pp,i)=>{pp.y=0;pp.tr='n';pp.n=i+1;pp.gen=i;pp.skills=pp.skills.map(([g,list],gi)=>[g,list.map((t,si)=>[t,SKMAP[i][gi][si]])])});
 PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{const p=P.length;P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills:x.skills,sk:x.key,bank:x.bilan,boss:{id:'B-'+x.key,t:'Bilan de la période '+x.n,s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'}});x.levels.forEach(l=>{l.p=p;L.push(l);if(l.pp)PP[l.id]=l.pp})});
 P.forEach(pp=>{pp.boss.s='Bilan partiel ou bilan final · '+(pp.bank?pp.bank.length:BILAN_N)+' questions'});
-const YN=['Initiation','Approfondissement'],TN={n:'Numération',g:'Géométrie et mesures'};
+const YN=['Initiation','Approfondissement'],YS=['CM1–CM2','6e–5e'],TN={n:'Numération',g:'Géométrie et mesures'};
 const pLab=p=>YN[P[p].y]+' · '+TN[P[p].tr]+' · '+P[p].k;
 const prevP=p=>P.findIndex(q=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n-1);
 const nextP=p=>P.findIndex((q,k)=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n+1);
@@ -6948,12 +6951,12 @@ function hello(cur){
 function tabsHtml(tr){
  const yp=y=>{const ls=L.filter(l=>P[l.p].y===y),ps=P.filter(q=>q.y===y);return Math.round((ls.filter(l=>passed(l.id)).length+ps.filter(q=>passed(q.boss.id)).length)/(ls.length+ps.length)*100)};
  const trs=[...new Set(P.filter(q=>q.y===S.yr).map(q=>q.tr))];
- return (tr?'':YEARS.length>1?'<div class="yrs" role="tablist">'+YEARS.map(y=>'<button role="tab" data-a="year" data-y="'+y+'" class="'+(y===S.yr?'on':'')+'" aria-selected="'+(y===S.yr)+'">'+(yearOpen(y)?'':I.lock)+YN[y]+' <small>'+(yearOpen(y)?yp(y)+' %':'')+'</small></button>').join('')+'</div>':'')+
+ return (tr?'':YEARS.length>1?'<div class="yrs" role="tablist">'+YEARS.map(y=>'<button role="tab" data-a="year" data-y="'+y+'" class="'+(y===S.yr?'on':'')+'" aria-selected="'+(y===S.yr)+'">'+(yearOpen(y)?'':I.lock)+ '<span class="year-name">'+YN[y]+'<small class="year-school">'+YS[y]+'</small></span><small>'+(yearOpen(y)?yp(y)+' %':'')+'</small></button>').join('')+'</div>':'')+
  (!tr?'':trs.length>1?'<div class="trs">'+trs.map(t=>'<button data-a="track" data-t="'+t+'" class="'+(t===S.tr?'on':'')+'">'+TN[t]+'</button>').join('')+'</div>':'');
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.1.0',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.1.1',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -6972,7 +6975,7 @@ function intro(){
    <article class="intro-step">${I.pencil}<h3>Les ateliers</h3><p>Des questions pour vous entraîner et vérifier que les notions sont bien assimilées.</p></article>
    <article class="intro-step">${I.trophy}<h3>Pour aller plus loin</h3><p>Des bilans pour faire le point et des conseils concrets pour accompagner votre enfant.</p></article>
   </div></section>
-  <section class="intro-block"><h2>Choisissez votre niveau</h2><div class="intro-levels"><button class="intro-level" data-a="introyear" data-y="0">${YN[0]}</button><button class="intro-level" data-a="introyear" data-y="1">${YN[1]}</button></div>
+  <section class="intro-block"><h2>Choisissez votre niveau</h2><div class="intro-levels"><button class="intro-level" data-a="introyear" data-y="0">${YN[0]}<span class="intro-school">Notions enseignées en ${YS[0]}</span></button><button class="intro-level" data-a="introyear" data-y="1">${YN[1]}<span class="intro-school">Notions enseignées en ${YS[1]}</span></button></div>
   <p>Les notions sont regroupées par thème : numération, géométrie et mesures. Vous pouvez choisir librement votre parcours et avancer à votre rythme.</p></section>
   <div class="intro-end"><button class="btn" data-a="home">Accéder au parcours</button><p>Découvrez Clemaths sans créer de compte.</p>
    <div class="foot-links"><button data-a="compte">${acOn()?'Mon compte':'Se connecter'}</button><button data-a="legal">Mentions légales</button></div><p class="app-version">Version ${APP_VERSION}</p></div>
