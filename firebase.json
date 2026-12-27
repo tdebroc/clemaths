@@ -26,6 +26,13 @@
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
       {
+        "source": "/@(admin|admin.html|admin.js)",
+        "headers": [
+          { "key": "Cache-Control", "value": "private, no-store" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        ]
+      },
+      {
         "source": "/version.json",
         "headers": [{ "key": "Cache-Control", "value": "no-store" }]
       },

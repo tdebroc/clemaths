@@ -5,6 +5,7 @@ import type pg from 'pg';
 import { z } from 'zod';
 import type { Authentification, Identite } from './auth.js';
 import { enTransaction } from './db.js';
+import { estAdmin, progression } from './admin.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -17,6 +18,7 @@ export interface Dependances {
   auth: Authentification;
   originesAutorisees: string[];
   niveauLog?: string;
+  empreintesAdmins?: ReadonlySet<string>;
 }
 
 const TAILLE_MAX_CORPS = 256 * 1024;
@@ -127,12 +129,14 @@ export async function construireApp(d: Dependances): Promise<FastifyInstance> {
   });
 
   app.decorateRequest('identite', null);
-  app.addHook('onRequest', async (req) => {
+  app.addHook('onRequest', async (req, rep) => {
+    const administration = req.routeOptions.url?.startsWith('/api/v1/admin/') || req.url.split('?')[0]!.startsWith('/api/v1/admin/');
+    if (administration) rep.header('Cache-Control', 'private, no-store');
     const h = req.headers.authorization;
     if (!h?.startsWith('Bearer ')) return;
     let id: Identite;
     try {
-      id = await d.auth.verifier(h.slice(7));
+      id = await d.auth.verifier(h.slice(7), administration);
     } catch {
       throw new ErreurHttp(401, 'jeton_invalide', 'Session expirée, reconnectez-vous');
     }
@@ -150,6 +154,60 @@ export async function construireApp(d: Dependances): Promise<FastifyInstance> {
   });
 
   app.get('/api/healthz', async () => ({ ok: true }));
+
+  // Administration en lecture seule : contrôle des droits avant toute requête de données.
+  app.get('/api/v1/admin/tableau', async (req, rep) => {
+    rep.header('Cache-Control', 'private, no-store');
+    const id = identite(req);
+    if (!estAdmin(id, d.empreintesAdmins)) {
+      throw new ErreurHttp(403, 'administration_interdite', 'Accès réservé aux administrateurs');
+    }
+    const { page } = valider(z.object({ page: z.coerce.number().int().min(1).max(100000).default(1) }), req.query);
+    const limite = 30;
+    const [stats, liste] = await Promise.all([
+      d.pool.query(
+        `select (select count(*)::int from app.parents) as inscrits,
+                (select count(*)::int from app.profils) as profils,
+                (select count(*)::int from app.tentatives) as activites`,
+      ),
+      d.pool.query(
+        `with selection as (
+           select id, email, cree_le, vu_le from app.parents
+           order by cree_le desc, id limit $1 offset $2
+         )
+         select pa.email, pa.cree_le,
+                greatest(pa.vu_le, p.maj_le, t.derniere) as derniere_activite,
+                p.profils, p.niveaux, t.activites
+         from selection pa
+         cross join lateral (
+           select count(*)::int as profils, max(e.maj_le) as maj_le,
+                  coalesce(jsonb_agg(e.etat->'lv'), '[]'::jsonb) as niveaux
+           from app.profils pr left join app.etats_jeu e on e.profil_id = pr.id
+           where pr.parent_id = pa.id
+         ) p
+         cross join lateral (
+           select count(*)::int as activites, max(ta.recue_le) as derniere
+           from app.profils pr join app.tentatives ta on ta.profil_id = pr.id
+           where pr.parent_id = pa.id
+         ) t
+         order by pa.cree_le desc, pa.id`,
+        [limite, (page - 1) * limite],
+      ),
+    ]);
+    return {
+      statistiques: stats.rows[0],
+      page,
+      limite,
+      comptes: liste.rows.map((r) => ({
+        email: r.email,
+        cree_le: r.cree_le,
+        derniere_activite: r.derniere_activite,
+        profils: r.profils,
+        activites: r.activites,
+        ...progression(r.niveaux),
+      })),
+    };
+  });
 
   // Le parent connecté, ses profils et l'état de jeu de chacun (version 0 = rien de sauvegardé).
   app.get('/api/v1/moi', async (req) => {

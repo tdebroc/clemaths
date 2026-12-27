@@ -75,6 +75,12 @@ Chaque route `/api/v1` attend `Authorization: Bearer <jeton Firebase>`. Les comp
 | `GET /api/v1/moi/export` · `DELETE /api/v1/moi` | Exporte les données du parent, ou supprime son compte (dans la base, puis dans Firebase). |
 | `GET /api/healthz` | Indique que l'API répond. |
 
+## Administration (lecture seule)
+
+L’espace `/admin` permet de consulter les comptes inscrits, leurs dates de visite ou synchronisation, les activités enregistrées et les validations sauvegardées par parcours (Initiation et Approfondissement). Les chiffres additionnent les profils d'un compte ; les réponses individuelles et les noms de profil ne sont pas transmis.
+
+Connexion Google dans une session séparée en mémoire. La route `GET /api/v1/admin/tableau?page=1` exige un jeton Firebase non révoqué, une adresse vérifiée et une empreinte autorisée définie côté serveur (`api/src/admin.ts`). La page est exclue du cache hors ligne ; aucune donnée d'administration n'est enregistrée localement. Le mode de test pédagogique `#admin` reste distinct et ne donne aucun droit sur cette API.
+
 ## Travailler en local
 
 ```sh

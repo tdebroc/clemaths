@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import type { FastifyInstance } from 'fastify';
 import { construireApp } from '../src/app.js';
+import { empreinteEmail, estAdmin, progression } from '../src/admin.js';
 import type { Authentification } from '../src/auth.js';
 import { migrer } from '../src/migrate.js';
 
@@ -14,10 +15,12 @@ const URL_APP = process.env.TEST_DATABASE_URL ?? 'postgres://clemaths_app:app@lo
 
 const supprimes: string[] = [];
 const authSimulee: Authentification = {
-  async verifier(jeton) {
+  async verifier(jeton, verifierRevocation = false) {
     const [genre, uid] = jeton.split(':');
-    if (genre === 'uid' && uid) return { uid, email: `${uid}@exemple.fr`, fournisseur: 'google.com' };
-    if (genre === 'anon' && uid) return { uid, email: null, fournisseur: 'anonymous' };
+    if (genre === 'uid' && uid) return { uid, email: `${uid}@exemple.fr`, emailVerifie: true, fournisseur: 'google.com' };
+    if (genre === 'nonverifie' && uid) return { uid, email: `${uid}@exemple.fr`, emailVerifie: false, fournisseur: 'password' };
+    if (genre === 'revoque' && uid && !verifierRevocation) return { uid, email: `${uid}@exemple.fr`, emailVerifie: true, fournisseur: 'google.com' };
+    if (genre === 'anon' && uid) return { uid, email: null, emailVerifie: false, fournisseur: 'anonymous' };
     throw new Error('jeton invalide');
   },
   async supprimerCompte(uid) {
@@ -64,7 +67,7 @@ before(async () => {
   await proprio.query('drop schema if exists app cascade; drop table if exists public.migrations_clemaths');
   await migrer(URL_PROPRIO, () => {});
   poolApp = new pg.Pool({ connectionString: URL_APP, max: 3 });
-  app = await construireApp({ pool: poolApp, auth: authSimulee, originesAutorisees: ['https://clemaths.fr'], niveauLog: 'silent' });
+  app = await construireApp({ pool: poolApp, auth: authSimulee, originesAutorisees: ['https://clemaths.fr'], niveauLog: 'silent', empreintesAdmins: new Set([empreinteEmail('admin@exemple.fr'), empreinteEmail('admin2@exemple.fr')]) });
 });
 
 after(async () => {
@@ -261,5 +264,62 @@ describe('RGPD', () => {
       (select count(*)::int from app.etats_jeu) e, (select count(*)::int from app.tentatives) t,
       (select count(*)::int from app.reponses) r`);
     assert.deepEqual(c.rows[0], { pa: 1, pr: 1, e: 0, t: 0, r: 0 }); // il ne reste que bob
+  });
+});
+
+describe('administration', () => {
+  test('accès refusé sans jeton, pour un parent ordinaire, une adresse non vérifiée ou un jeton révoqué', async () => {
+    const url = '/api/v1/admin/tableau';
+    for (const [uid, statut] of [[undefined, 401], ['alice', 403], ['nonverifie:admin', 403],
+      ['anon:admin', 403], ['revoque:admin', 401]] as const) {
+      const r = await appel('GET', url, uid);
+      assert.equal(r.statusCode, statut);
+      assert.ok(r.headers['cache-control']?.includes('no-store'));
+      assert.equal(r.json().comptes, undefined);
+    }
+    const n = await proprio.query('select count(*)::int n from app.parents');
+    assert.equal(n.rows[0].n, 0);
+  });
+
+  test('les deux admins voient uniquement la synthèse, y compris les inscrits sans activité', async () => {
+    const p = await profilDe('alice');
+    await profilDe('bob');
+    await appel('PUT', `/api/v1/profils/${p}/etat`, 'alice', {
+      version: 0,
+      etat: { lv: { L1: { cours: true, best: 1 }, B1: { best: .85 },
+        'y2n1-1': { cours: true, best: .9 }, 'B-y2n1': { best: .84 }, inconnu: { best: 1 } }, secret: 'ne pas transmettre' },
+    });
+    await appel('POST', `/api/v1/profils/${p}/tentatives`, 'alice', { tentatives: [tentative()] });
+    for (const admin of ['admin', 'admin2']) {
+      const r = await appel('GET', '/api/v1/admin/tableau', admin);
+      assert.equal(r.statusCode, 200);
+      assert.ok(r.headers['cache-control']?.includes('no-store'));
+      const d = r.json();
+      assert.deepEqual(d.statistiques, { inscrits: 2, profils: 2, activites: 1 });
+      assert.equal(d.comptes.length, 2);
+      const a = d.comptes.find((c: { email: string }) => c.email === 'alice@exemple.fr');
+      const b = d.comptes.find((c: { email: string }) => c.email === 'bob@exemple.fr');
+      assert.deepEqual(a.initiation, { cours: 1, ateliers: 1, bilans: 1 });
+      assert.deepEqual(a.approfondissement, { cours: 1, ateliers: 0, bilans: 0 });
+      assert.equal(a.activites, 1);
+      assert.deepEqual(b.initiation, { cours: 0, ateliers: 0, bilans: 0 });
+      assert.equal(b.activites, 0);
+      assert.equal(a.niveaux, undefined);
+      assert.ok(!r.body.includes('ne pas transmettre'));
+      assert.ok(!r.body.includes('firebase_uid'));
+      assert.ok(!r.body.includes('reponses'));
+    }
+    assert.equal((await appel('GET', '/api/v1/admin/tableau?page=0', 'admin')).statusCode, 400);
+    assert.deepEqual((await appel('GET', '/api/v1/admin/tableau?page=2', 'admin')).json().comptes, []);
+  });
+
+  test('adresses normalisées, états mal formés ignorés et seuils préservés', () => {
+    const eh = new Set([empreinteEmail('admin@exemple.fr')]);
+    assert.ok(estAdmin({ uid: 'x', email: ' ADMIN@exemple.fr ', emailVerifie: true, fournisseur: 'google.com' }, eh));
+    assert.ok(!estAdmin({ uid: 'x', email: 'admin@exemple.fr', emailVerifie: false, fournisseur: 'google.com' }, eh));
+    assert.deepEqual(progression([null, { L1: { cours: 'true', best: 2 }, B1: { best: .849 }, 'y2g1-1': { cours: true, best: 1 } }]), {
+      initiation: { cours: 0, ateliers: 0, bilans: 0 },
+      approfondissement: { cours: 1, ateliers: 1, bilans: 0 },
+    });
   });
 });
