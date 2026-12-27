@@ -102,6 +102,7 @@ Les identifiants de niveaux et de bilans (`L1`, `y2n1-3`, `B-y2n1`…) sont enre
 
 - Le JavaScript est un seul bloc `<script>`. Les constantes de règles sont groupées près de `const PASS=` : `PASS_AT`, `PASS_B`, `BILAN_N`, `PART_MIN`. `FREE` est dans le module de compte.
 - **Module de compte** : il commence au commentaire `/* ---------- compte`. L'état local du compte est dans la variable `CPT`. Le nom `AC` est déjà pris par le son (AudioContext) : ne le réutilise pas. `save()` marque la progression « à synchroniser ».
+- **Mise à jour des applis installées** : au déploiement, la CI remplace `@@VERSION@@` (constante `APP_V`) par le numéro du commit et écrit `web/version.json`. L'appli compare les deux et se recharge seule à l'accueil. Ne supprime pas `@@VERSION@@`. `APP_VERSION` (1.1.0…) n'est que le numéro affiché en bas de l'accueil.
 - **Vérification de syntaxe** :
   ```
   python3 -c "import re;h=open('web/index.html',encoding='utf-8').read();open('/tmp/app.js','w').write('\n'.join(re.findall(r'<script>(.*?)</script>',h,re.S)))" && node --check /tmp/app.js
