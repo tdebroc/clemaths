@@ -58,7 +58,7 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 
 **Comptes**
 - On découvre l'appli sans compte.
-- Après **3 niveaux réussis** (`FREE`), un compte gratuit est obligatoire pour commencer une nouvelle activité. On se connecte avec Google ou par lien e-mail.
+- Après **2 questions répondues** (`SIGNQ`, cours ou exercices), un compte gratuit est obligatoire pour passer à la suivante. L'e-mail (lien de connexion, sans mot de passe) est proposé en premier, Google ensuite. Après la connexion, on reprend **à la question suivante** de la même activité, même si le lien e-mail s'ouvre dans un autre onglet (`acGate`, `acResume`, clé locale `cm-reprise`).
 - Le mode `#admin` dans l'URL lève tous les blocages, pour tester.
 
 **Erreurs dans les supports d'origine**
