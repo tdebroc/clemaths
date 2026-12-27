@@ -1234,7 +1234,7 @@ const L3=[
   k:{y:'in',q:`Calcule : 73,4 : 4`,a:['18,35'],x:`On place la virgule en abaissant les dixièmes. Le quotient exact est 18,35.`}},
  {h:`Attention aux zéros du quotient`,b:`<div class="vis">${potence('423,5','7','60,5',['-42','  03','   3 5','  -3 5','     0'])}</div><p>Après 42 − 42 = 0, on abaisse le 3 : dans 3, combien de fois 7 ? <b>0 fois</b>. On écrit 0 au quotient : c'est l'oubli le plus fréquent !</p><div class="key">423,5 : 7 = 60,5</div>`,
   k:{y:'in',q:`Calcule : 483,6 : 6`,a:['80,6'],x:`On écrit 0 au rang des unités du quotient : 3 est plus petit que 6. 480 : 6 = 80 donne l'ordre de grandeur.`}},
- {h:`Donner une valeur arrondie`,b:`<p>Pour arrondir au dixième, on calcule <b>un chiffre de plus</b> (les centièmes), puis on applique la règle de l'arrondi.</p><div class="key">20 : 3 = 6,66… ≈ <b>6,7</b> (au dixième)</div><div class="key">693,8 : 28 = 24,778… ≈ <b>24,78</b> (au centième)</div><p>La consigne doit être claire : « donner le quotient exact » ou « une valeur arrondie au centième ».</p>`,
+ {h:`Donner une valeur arrondie`,b:`<p>Pour arrondir un quotient, on calcule <b>un chiffre de plus</b> que le rang demandé : les centièmes pour un arrondi au dixième, les millièmes pour un arrondi au centième.</p><p>On regarde le chiffre qui suit le dernier chiffre à conserver :</p><ul><li>S'il est <b>0, 1, 2, 3 ou 4</b>, on conserve le dernier chiffre sans le modifier.</li><li>S'il est <b>5, 6, 7, 8 ou 9</b>, on augmente d'une unité le dernier chiffre à conserver (avec une retenue si nécessaire).</li></ul><p>On supprime ensuite les chiffres suivants.</p><div class="key">22 : 7 = 3,142… ≈ <b>3,1</b> (au dixième : le chiffre des centièmes est 4)<br>20 : 3 = 6,66… ≈ <b>6,7</b> (au dixième : le chiffre des centièmes est 6)<br>693,8 : 28 = 24,778… ≈ <b>24,78</b> (au centième : le chiffre des millièmes est 8)</div><p>La consigne doit être claire : « donner le quotient exact » ou « une valeur arrondie au centième ».</p>`,
   k:{y:'in',q:`Donne 29 : 6 arrondi au dixième.`,a:['4,8'],x:`29 : 6 = 4,833… Le chiffre des centièmes est 3 : on arrondit par défaut à 4,8.`}},
  {h:`Diviser par 10, 100, 1 000`,b:`<p>Le résultat est 10, 100, 1 000 fois <b>plus petit</b> : on décale la virgule vers la <b>gauche</b>. C'est comme multiplier par 0,1 ; 0,01 ; 0,001.</p><div class="key">20,7 : 10 = 2,07<br>8,6 : 100 = 0,086<br>0,8 : 10 = 0,08</div>`,
   k:{y:'in',q:`Calcule : 306,4 : 10`,a:['30,64'],x:`1 rang vers la gauche.`}},
@@ -6956,7 +6956,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.2.3',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.2.4',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
