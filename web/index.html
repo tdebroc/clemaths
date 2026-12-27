@@ -1229,13 +1229,13 @@ const L3=[
 {id:'N6',t:'La division décimale',s:'Quotient exact ou approché, par 10, par un décimal',c:'#8b5cf6',d:'#6d3fd6',
  lesson:[
  {h:`Quotient exact ou approché`,b:`<p>La division décimale donne le quotient <b>exact</b>, ou une valeur <b>approchée</b> quand la division ne s'arrête pas.</p><div class="key">750 g de confiture dans 6 pots : 750 : 6 = <b>125 g</b> (exact, signe =)</div><div class="key">25 m de tissu en 3 parts : 25 : 3 = 8,333… ≈ <b>8,33 m</b> (approché, signe ≈)</div><p>Par défaut 8,33, par excès 8,34 : l'arrondi au centième est 8,33.</p>`,
-  k:{y:'mcq',q:`On sait que 25 : 3 = 8,333… Quel est le résultat arrondi au centième ?`,c:['25 : 3 ≈ 8,33','25 : 3 = 8,33'],x:`La division ne s'arrête pas : on écrit ≈.`}},
+  k:{y:'mcq',q:`On sait que 17 : 6 = 2,833… Quelle écriture donne une valeur arrondie au centième ?`,c:['17 : 6 ≈ 2,83','17 : 6 = 2,83'],x:`Le quotient exact n'est pas égal à 2,83 : on écrit ≈ pour la valeur approchée.`}},
  {h:`Diviser un décimal par un entier`,b:`<div class="vis">${potence('65,80','4','16,45',['-4',' 25','-24','  1 8',' -1 6','    20','   -20','     0'])}</div><ul><li>On calcule la partie entière (16) comme d'habitude.</li><li>Quand on abaisse le chiffre des <b>dixièmes</b>, on place la <b>virgule au quotient</b>.</li><li>S'il n'y a plus de chiffres, on ajoute des zéros (65,8 = 65,80) jusqu'à un reste nul.</li></ul><div class="key">65,8 : 4 = 16,45</div>`,
-  k:{y:'in',q:`Calcule : 65,8 : 4`,a:['16,45'],x:`On place la virgule en abaissant les dixièmes.`}},
+  k:{y:'in',q:`Calcule : 73,4 : 4`,a:['18,35'],x:`On place la virgule en abaissant les dixièmes. Le quotient exact est 18,35.`}},
  {h:`Attention aux zéros du quotient`,b:`<div class="vis">${potence('423,5','7','60,5',['-42','  03','   3 5','  -3 5','     0'])}</div><p>Après 42 − 42 = 0, on abaisse le 3 : dans 3, combien de fois 7 ? <b>0 fois</b>. On écrit 0 au quotient : c'est l'oubli le plus fréquent !</p><div class="key">423,5 : 7 = 60,5</div>`,
-  k:{y:'in',q:`Calcule : 423,5 : 7`,a:['60,5'],x:`Sans le 0, on trouverait 6,5 : l'ordre de grandeur (420 : 7 = 60) montre l'erreur.`}},
+  k:{y:'in',q:`Calcule : 483,6 : 6`,a:['80,6'],x:`On écrit 0 au rang des unités du quotient : 3 est plus petit que 6. 480 : 6 = 80 donne l'ordre de grandeur.`}},
  {h:`Donner une valeur arrondie`,b:`<p>Pour arrondir au dixième, on calcule <b>un chiffre de plus</b> (les centièmes), puis on applique la règle de l'arrondi.</p><div class="key">20 : 3 = 6,66… ≈ <b>6,7</b> (au dixième)</div><div class="key">693,8 : 28 = 24,778… ≈ <b>24,78</b> (au centième)</div><p>La consigne doit être claire : « donner le quotient exact » ou « une valeur arrondie au centième ».</p>`,
-  k:{y:'in',q:`Donne 20 : 3 arrondi au dixième.`,a:['6,7'],x:`6,66… : le chiffre des centièmes est 6, on arrondit par excès.`}},
+  k:{y:'in',q:`Donne 29 : 6 arrondi au dixième.`,a:['4,8'],x:`29 : 6 = 4,833… Le chiffre des centièmes est 3 : on arrondit par défaut à 4,8.`}},
  {h:`Diviser par 10, 100, 1 000`,b:`<p>Le résultat est 10, 100, 1 000 fois <b>plus petit</b> : on décale la virgule vers la <b>gauche</b>. C'est comme multiplier par 0,1 ; 0,01 ; 0,001.</p><div class="key">20,7 : 10 = 2,07<br>8,6 : 100 = 0,086<br>0,8 : 10 = 0,08</div>`,
   k:{y:'in',q:`Calcule : 306,4 : 10`,a:['30,64'],x:`1 rang vers la gauche.`}},
  {h:`Diviser par un nombre décimal`,b:`<p>On ne change pas un quotient si on multiplie le dividende et le diviseur <b>par le même nombre</b>. On rend donc le diviseur entier :</p><div class="key">3,25 : 2,5 = (3,25 × 10) : (2,5 × 10) = 32,5 : 25 = <b>1,3</b></div><p>En pratique : on barre la virgule du diviseur et on décale celle du dividende d'autant de rangs.</p>`,
@@ -6956,7 +6956,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.2.2',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.2.3',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
