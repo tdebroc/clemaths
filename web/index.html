@@ -6991,6 +6991,7 @@ function home(){
  quitterIntro();
  if(!P.some(q=>q.y===S.yr&&q.tr===S.tr))S.tr='n';
  R=null;$('#foot')?.remove();
+ if(typeof UPD!=='undefined'&&UPD){updGo();return}
  const vis=p=>P[p].y===S.yr&&P[p].tr===S.tr;
  const cur=L.findIndex((l,i)=>vis(l.p)&&unlocked(i)&&!passed(l.id)),nu=S.unlock==='boss'?'b0':S.unlock;
  const stx=b=>[1,2,3].map(k=>I.star(stars(b)>=k)).join('');
@@ -7529,6 +7530,14 @@ H?.snapshot?.(()=>({S}));
 H?.ready?H.ready(start):start(H?.data??{});
 // appli installable : hors ligne + dernière version dès que le réseau est là
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// nouvelle version en ligne : l'appli installée se recharge seule (à l'accueil, jamais au milieu d'un exercice)
+const APP_V='@@VERSION@@';var UPD=false;
+const updGo=()=>{saveLocal();try{if(sessionStorage.getItem('clemaths-maj')===UPD)return;sessionStorage.setItem('clemaths-maj',UPD)}catch(e){}location.reload()};
+const updIdle=()=>R===null&&!$('#layer').innerHTML;
+function updCheck(){if(APP_V.startsWith('@@')||!navigator.onLine||UPD&&!updIdle())return;
+ fetch('/version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.v||d.v===APP_V)return;UPD=d.v;
+  navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});if(updIdle())updGo()}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});addEventListener('focus',updCheck);setInterval(updCheck,10*60e3);setTimeout(updCheck,4000);
 }
 </script>
 </body>

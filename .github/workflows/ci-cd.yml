@@ -100,6 +100,11 @@ jobs:
             --set-env-vars="^|^FIREBASE_PROJECT_ID=$PROJET|ALLOWED_ORIGINS=https://clemaths.fr,https://www.clemaths.fr,https://clemaths-prod.web.app" \
             --allow-unauthenticated --min-instances=0 --max-instances=3 \
             --cpu=1 --memory=512Mi --concurrency=80 --cpu-boost --timeout=30s
+      - name: Numéro de version du site (pour la mise à jour des applis installées)
+        run: |
+          echo "{\"v\":\"${GITHUB_SHA}\"}" > web/version.json
+          sed -i "s/@@VERSION@@/${GITHUB_SHA}/" web/index.html
+          grep -q "APP_V='${GITHUB_SHA}'" web/index.html
       - name: Site sur Firebase Hosting
         run: npx --yes firebase-tools@16 deploy --only hosting --project $PROJET --non-interactive -m "${GITHUB_SHA::12}"
       - name: Vérification en ligne
