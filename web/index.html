@@ -11,9 +11,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clemaths">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Clemaths · Numération 1ère année</title>
-<meta name="description" content="Clemaths : un parcours ludique pour revoir la numération de l'école primaire et aider son enfant en maths. Cours en fiches, ateliers à réussir à 80 %, points et séries de jours.">
-<meta name="claude:search" content="Clemaths, parcours pour parents qui veulent aider leur enfant en maths. Numération de 1ère année en deux périodes : structure des nombres (histoire du nombre, entiers, fractions, fractions décimales, écriture décimale) puis ordre et repérage (comparer, droite graduée, ordonner, encadrer, intercaler, arrondir, comparer et placer des fractions). Chaque niveau : un cours en fiches puis un atelier à réussir à 80 % pour débloquer la suite, avec points, étoiles, sons et animations.">
+<title>Clemaths · Mieux comprendre pour mieux accompagner</title>
+<meta name="description" content="Clemaths : des ressources en mathématiques pour mieux accompagner son enfant. Fiches de cours, ateliers et bilans en initiation et approfondissement, en numération, géométrie et mesures.">
+<meta name="claude:search" content="Clemaths aide les parents et les enseignants à comprendre les maths de l’école primaire et du collège pour mieux les expliquer. Deux niveaux, initiation et approfondissement, en numération, géométrie et mesures. Fiches de cours, ateliers, bilans et conseils aux parents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,6 +49,32 @@ a.lnk{color:var(--blueD);font-weight:800}
 @media(max-width:480px){.brand span{display:none}.chip.goal{display:none}.chip{padding:6px 8px}.chip small{display:none}}
 
 main{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+/* présentation de Clemaths */
+body.intro-active .top .chip,body.intro-active .top .mute{display:none}
+body.intro-active .brand span{display:inline}
+.intro-page{padding:24px 16px 40px}
+.intro-hero{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:20px;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px)}
+.intro-hero h1{font-size:clamp(20px,4vw,25px);font-weight:600;color:var(--blueD);line-height:1.25}
+.intro-slogan{font-size:clamp(28px,5vw,39px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:10px 0 14px}
+.intro-hero p{margin:0 0 18px;font-size:16px}
+.intro-hero .btn{width:auto;max-width:100%;text-align:center;padding:12px 20px}
+.intro-mascot{display:grid;place-items:center}
+.intro-mascot svg{width:116px;height:auto}
+.intro-block{margin-top:28px}
+.intro-block h2{font-size:23px;margin-bottom:12px}
+.intro-block p{margin:0 0 14px}
+.intro-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.intro-step{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.intro-step svg{width:30px;height:30px;color:var(--blueD);display:block;margin-bottom:10px}
+.intro-step h3{font-size:17px;margin:0 0 8px;line-height:1.3}
+.intro-step p{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
+.intro-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.intro-level{border:1.5px solid var(--line);border-radius:14px;background:var(--tint);padding:14px;color:var(--blueD);font-weight:700;font-size:clamp(13px,3.5vw,16px);text-align:center;overflow-wrap:anywhere}
+.intro-level:hover{border-color:var(--blue)}
+@media(max-width:480px){.yrs button{flex-wrap:wrap;gap:2px 6px;padding:8px 4px;line-height:1.3;font-size:clamp(12px,3.7vw,15.5px);overflow-wrap:anywhere}}
+.intro-end{text-align:center;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+@media(max-width:520px){.intro-hero{grid-template-columns:minmax(0,1fr);gap:10px}.intro-mascot{grid-row:1;justify-self:start}.intro-mascot svg{width:76px}.intro-hero .btn{width:100%}.intro-steps{grid-template-columns:1fr}.intro-step{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}.intro-step svg{grid-row:span 2;margin:0}.intro-step h3{margin:0 0 5px}}
 
 /* accueil */
 .hello{display:flex;gap:14px;align-items:center;margin:22px 0 4px}
@@ -1291,7 +1317,7 @@ const passed=id=>lv(id).best>=thr(id);
 const inP=p=>L.filter(l=>l.p===p);
 const isBoss=k=>/^b\d+$/.test(String(k));
 const bossP=k=>+String(k).slice(1);
-// tout le contenu est ouvert : on peut commencer où l'on veut (par la géométrie, par la 2e année…)
+// tout le contenu est ouvert : on peut commencer où l'on veut (par la géométrie, par l’approfondissement…)
 const unlocked=i=>true;
 const bossOpen=p=>S.admin||pDone(p);
 const isPart=i=>/^q\d+$/.test(String(i));
@@ -1996,7 +2022,7 @@ PERIODS.push({key:'y1g1',y:0,tr:'g',n:1,t:'Les bases de la géométrie',
    k:{y:'mcq',q:`Comment appelle-t-on le point situé au milieu d'un cercle ?`,c:[`le centre du cercle`,`le milieu du cercle`,`l'origine du cercle`,`l'extrémité du cercle`],x:`On dit le milieu d'un segment, mais le centre d'un cercle.`}},
   {h:`Les instruments`,b:`<div class="vis">${y1g1_F.tools()}</div><ul><li><b>La règle</b> trace les droites et les segments ; si elle est graduée, elle mesure les longueurs.</li><li><b>L'équerre</b> vérifie et trace les angles droits.</li><li><b>Le compas</b> trace des cercles et reporte des longueurs.</li></ul><p>Ajoutez un <b>crayon à papier bien taillé</b> (ou un porte-mine) et une gomme : en géométrie, on trace fin et on peut corriger.</p>`,
    k:{y:'pairs',q:`Associe chaque instrument à son usage principal.`,p:[[`la règle graduée`,`tracer un trait droit et mesurer`],[`l'équerre`,`tracer un angle droit`],[`le compas`,`tracer un cercle`]],x:`Chaque instrument a son rôle : la règle pour les traits droits et les longueurs, l'équerre pour les angles droits, le compas pour les cercles.`}},
-  {h:`L'équerre de plus près`,b:`<p>L'équerre a la forme d'un <b>triangle rectangle</b> : un de ses angles est un <b>angle droit</b> (90°). C'est lui qui sert à vérifier et tracer des angles droits.</p><div class="vis">${y1g1_F.sq2()}</div><p>Il existe deux modèles courants : angles de 90°, 60° et 30° (60° + 30° = 90°), ou angles de 90°, 45° et 45° (45° + 45° = 90°). Les angles seront étudiés en 2e année.</p><div class="warn">Seul le coin marqué d'un petit carré est un angle droit : apprenez à l'enfant à le repérer avant de poser l'équerre.</div>`,
+  {h:`L'équerre de plus près`,b:`<p>L'équerre a la forme d'un <b>triangle rectangle</b> : un de ses angles est un <b>angle droit</b> (90°). C'est lui qui sert à vérifier et tracer des angles droits.</p><div class="vis">${y1g1_F.sq2()}</div><p>Il existe deux modèles courants : angles de 90°, 60° et 30° (60° + 30° = 90°), ou angles de 90°, 45° et 45° (45° + 45° = 90°). Les angles seront étudiés en Approfondissement.</p><div class="warn">Seul le coin marqué d'un petit carré est un angle droit : apprenez à l'enfant à le repérer avant de poser l'équerre.</div>`,
    k:{y:'in',q:`Une équerre a un angle droit et un angle de 45°. Combien mesure son troisième angle, en degrés ?`,a:['45'],n:45,x:`Les deux angles qui ne sont pas droits font ensemble 90° : 90° − 45° = 45°.`}},
   {h:`Les lignes`,b:`<p>Une <b>ligne</b> est une suite continue de points, qui ne sont pas forcément alignés. Une ligne peut être <b>droite</b>, <b>courbe</b> ou <b>brisée</b> (faite de morceaux droits), ou mélanger tout cela.</p><div class="vis"><div class="cap">${y1g1_F.ligne('droite')}<b>droite</b></div><div class="cap">${y1g1_F.ligne('courbe')}<b>courbe</b></div><div class="cap">${y1g1_F.ligne('brisee')}<b>brisée</b></div></div><div class="key">Une ligne est <b>fermée</b> quand son point d'arrivée est le même que son point de départ, sans ouverture. Sinon, elle est <b>ouverte</b>.</div><div class="vis"><div class="cap">${y1g1_F.ligne('courbeF')}<b>courbe fermée</b></div><div class="cap">${y1g1_F.ligne('briseeF')}<b>brisée fermée</b></div></div>`,
    k:{y:'sort',q:`Classe chaque contour : forme-t-il une ligne ouverte ou une ligne fermée ?`,cats:[`ligne ouverte`,`ligne fermée`],items:[[`le bord d'une pièce de monnaie`,1],[`un fil de pêche tendu`,0],[`le tour d'une feuille de papier`,1],[`une vague dessinée sur un cahier`,0]],x:`Une ligne fermée revient à son point de départ : c'est le cas du bord d'une pièce et du tour d'une feuille.`}},
@@ -3830,7 +3856,7 @@ PERIODS.push({key:'y2n1',y:1,tr:'n',n:1,t:'Calculs, relatifs et nombres premiers
   lesson:[
   {h:`Fraction ou écriture fractionnaire ?`,b:`<p>Une <b>fraction</b> s'écrit avec un numérateur et un dénominateur <b>entiers</b> : ${fx('[7/3]')}.</p><p>Si l'un des deux n'est pas entier, on parle d'<b>écriture fractionnaire</b> : ${fx('[2,5/4]')}.</p><div class="key">On transforme une écriture fractionnaire en fraction en multipliant le numérateur et le dénominateur par 10, 100… : ${fx('[2,5/4]')} = ${fx('[25/40]')}.</div><p>Rappel : le dénominateur n'est jamais égal à 0.</p>`,
    k:{y:'mcq',q:`Laquelle de ces écritures est une fraction ?`,c:['7/3','2,5/4','1,5/7','0,3/2'],x:`Seule 7/3 a un numérateur et un dénominateur entiers.`}},
-  {h:`Fraction-partage et fraction-nombre`,b:`<div class="trio"><div><small>Fraction-partage (1re année)</small><b>une partie d'un tout partagé en parts égales ; toujours positive</b></div><div><small>Fraction-nombre</small><b>le quotient exact de a par b ; positive ou négative</b></div><div><small>Exemple</small><b>3 gauchers sur 18 élèves : ${fx('[3/18]')}</b></div></div><p>La fraction-nombre est le <b>quotient exact</b> de la division de a par b, avec a et b entiers relatifs et b ≠ 0. Elle peut être négative : une route qui descend de 15 m sur 100 m a une pente de −${fx('[15/100]')}.</p>`,
+  {h:`Fraction-partage et fraction-nombre`,b:`<div class="trio"><div><small>Fraction-partage (Initiation)</small><b>une partie d'un tout partagé en parts égales ; toujours positive</b></div><div><small>Fraction-nombre</small><b>le quotient exact de a par b ; positive ou négative</b></div><div><small>Exemple</small><b>3 gauchers sur 18 élèves : ${fx('[3/18]')}</b></div></div><p>La fraction-nombre est le <b>quotient exact</b> de la division de a par b, avec a et b entiers relatifs et b ≠ 0. Elle peut être négative : une route qui descend de 15 m sur 100 m a une pente de −${fx('[15/100]')}.</p>`,
    k:{y:'tf',q:`Une fraction-nombre peut être négative.`,a:true,x:`C'est le quotient de deux entiers relatifs, par exemple −15/100.`}},
   {h:`Le quotient exact`,b:`<p>Dans une division, dividende ÷ diviseur = quotient. La fraction <span class="fr"><b>a</b><b>b</b></span> est le <b>quotient exact</b> de a par b.</p><ul><li>18 ÷ 3 = 6 : le quotient exact s'écrit ${fx('[18/3]')} ou 6.</li><li>7 ÷ 4 = 1,75 : il s'écrit ${fx('[7/4]')} ou 1,75.</li><li>2 ÷ 3 = 0,666… ne s'arrête jamais : le quotient exact ne peut s'écrire que ${fx('[2/3]')}.</li></ul><div class="warn">0,67 n'est qu'une <b>valeur approchée</b> de ${fx('[2/3]')}.</div>`,
    k:{y:'mcq',q:`Quelle est la valeur exacte du quotient de 2 par 3 ?`,c:['2/3','0,66','0,67','3/2'],x:`2 ÷ 3 = 0,666… sans fin : seule la fraction 2/3 est exacte.`}},
@@ -6760,11 +6786,11 @@ PERIODS.push({key:'y2g4',y:1,tr:'g',n:4,t:'Solides et volumes',
 });
 
 /* @@PERIODS-END@@ */
-// années et parcours : y (0 = 1re année, 1 = 2e année), tr ('n' numération, 'g' géométrie et mesures)
+// niveaux de formation et parcours : y (0 = initiation, 1 = approfondissement), tr ('n' numération, 'g' géométrie et mesures)
 P.forEach((pp,i)=>{pp.y=0;pp.tr='n';pp.n=i+1;pp.gen=i;pp.skills=pp.skills.map(([g,list],gi)=>[g,list.map((t,si)=>[t,SKMAP[i][gi][si]])])});
 PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{const p=P.length;P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills:x.skills,sk:x.key,bank:x.bilan,boss:{id:'B-'+x.key,t:'Bilan de la période '+x.n,s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'}});x.levels.forEach(l=>{l.p=p;L.push(l);if(l.pp)PP[l.id]=l.pp})});
 P.forEach(pp=>{pp.boss.s='Bilan partiel ou bilan final · '+(pp.bank?pp.bank.length:BILAN_N)+' questions'});
-const YN=['1re année','2e année'],TN={n:'Numération',g:'Géométrie et mesures'};
+const YN=['Initiation','Approfondissement'],TN={n:'Numération',g:'Géométrie et mesures'};
 const pLab=p=>YN[P[p].y]+' · '+TN[P[p].tr]+' · '+P[p].k;
 const prevP=p=>P.findIndex(q=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n-1);
 const nextP=p=>P.findIndex((q,k)=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n+1);
@@ -6877,7 +6903,7 @@ function installFlow(){
 }
 // fenêtre d'installation à l'arrivée (téléphone seulement, au plus une fois tous les 3 jours)
 function installPopup(){
- if(!isMobile||isStandalone()||S.installed||$('#layer').innerHTML||(R&&R.mode&&R.mode!=='done'))return;
+ if(document.body.classList.contains('intro-active')||!isMobile||isStandalone()||S.installed||$('#layer').innerHTML||(R&&R.mode&&R.mode!=='done'))return;
  if(S.instSnooze&&Date.now()<S.instSnooze)return;
  S.instSnooze=Date.now()+3*864e5;save();
  $('#layer').innerHTML=sheetWrap('Installer Clemaths','<div class="instpop">'+I.phone+'<h2>Gardez Clemaths dans votre poche</h2><p>Installez l\'appli sur votre téléphone : c\'est gratuit et ça prend dix secondes.</p><ul><li><i>✓</i>Une icône sur l\'écran d\'accueil, comme une vraie appli</li><li><i>✓</i>En plein écran, et même sans réseau</li><li><i>✓</i>Votre progression reste sur votre téléphone, sans compte</li></ul><div class="acts"><button class="btn wide" data-a="install">Installer l\'appli</button><button class="btn wide ghost" data-a="close">Plus tard</button></div></div>');
@@ -6914,7 +6940,7 @@ let R=null;
 function hello(cur){
  const vl=L.filter(l=>P[l.p].y===S.yr&&P[l.p].tr===S.tr),vp=P.filter(q=>q.y===S.yr&&q.tr===S.tr),all=vl.length+vp.length,done=vl.filter(l=>passed(l.id)).length+vp.filter(p=>passed(p.boss.id)).length;
  if(!done)return S.yr===0&&S.tr==='n'?'Bienvenue ! On commence par l\'histoire des nombres : c\'est la base de tout.':'Bienvenue ! On commence par « '+(vl[0]?vl[0].t:'')+' ».';
- if(done===all)return 'Tout le parcours est validé. Bravo, quelle régularité ! Envie de changer ? Essayez l\'autre parcours ou l\'autre année.';
+ if(done===all)return 'Tout le parcours est validé. Bravo, quelle régularité ! Envie de changer ? Essayez l\'autre parcours ou l\'autre niveau de formation.';
  const bp=P.findIndex((p,k)=>p.y===S.yr&&p.tr===S.tr&&!S.admin&&pDone(k)&&!passed(p.boss.id));
  if(bp>=0){const m=missing(bp).length;return m?'Avant le bilan de la '+P[bp].k.toLowerCase()+' : '+m+' exercice'+(m>1?'s':'')+' à réussir pour cocher toutes les notions.':'Le bilan de la '+P[bp].k.toLowerCase()+' vous attend : 15 questions, 80 % pour la valider.'}
  return (cur>=0?'Prochaine étape : « '+L[cur].t+' ». ':'')+tips[done%tips.length];
@@ -6925,7 +6951,44 @@ function tabsHtml(tr){
  return (tr?'':YEARS.length>1?'<div class="yrs" role="tablist">'+YEARS.map(y=>'<button role="tab" data-a="year" data-y="'+y+'" class="'+(y===S.yr?'on':'')+'" aria-selected="'+(y===S.yr)+'">'+(yearOpen(y)?'':I.lock)+YN[y]+' <small>'+(yearOpen(y)?yp(y)+' %':'')+'</small></button>').join('')+'</div>':'')+
  (!tr?'':trs.length>1?'<div class="trs">'+trs.map(t=>'<button data-a="track" data-t="'+t+'" class="'+(t===S.tr?'on':'')+'">'+TN[t]+'</button>').join('')+'</div>':'');
 }
+
+/* ---------- présentation ---------- */
+const APP_VERSION='1.1.0',INTRO_KEY='cm-intro-v1';
+const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
+function intro(){
+ R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
+ $('#app').innerHTML=`<main class="intro-page">
+  <section class="intro-hero">
+   <div><h1>Bienvenue sur Clemaths</h1><div class="intro-slogan">Mieux comprendre pour mieux accompagner</div>
+    <p>Des ressources en mathématiques pour les parents et les enseignants qui souhaitent accompagner leurs enfants ou leurs élèves dans leurs apprentissages.</p>
+    <button class="btn" data-a="home">Accéder au parcours</button></div>
+   <div class="intro-mascot" aria-hidden="true">${mascot('')}</div>
+  </section>
+  <section class="intro-block"><h2>Comprendre pour mieux expliquer</h2>
+   <p>Clemaths vous aide à comprendre en profondeur les concepts fondamentaux des mathématiques enseignés à l'école primaire et au collège, pour mieux les transmettre.</p>
+  </section>
+  <section class="intro-block"><h2>Comment ça marche ?</h2><div class="intro-steps">
+   <article class="intro-step">${I.book}<h3>Les fiches de cours</h3><p>Une notion à la fois, avec des exemples et de petits exercices pour vérifier votre compréhension.</p></article>
+   <article class="intro-step">${I.pencil}<h3>Les ateliers</h3><p>Des questions pour vous entraîner et vérifier que les notions sont bien assimilées.</p></article>
+   <article class="intro-step">${I.trophy}<h3>Pour aller plus loin</h3><p>Des bilans pour faire le point et des conseils concrets pour accompagner votre enfant.</p></article>
+  </div></section>
+  <section class="intro-block"><h2>Choisissez votre niveau</h2><div class="intro-levels"><button class="intro-level" data-a="introyear" data-y="0">${YN[0]}</button><button class="intro-level" data-a="introyear" data-y="1">${YN[1]}</button></div>
+  <p>Les notions sont regroupées par thème : numération, géométrie et mesures. Vous pouvez choisir librement votre parcours et avancer à votre rythme.</p></section>
+  <div class="intro-end"><button class="btn" data-a="home">Accéder au parcours</button><p>Découvrez Clemaths sans créer de compte.</p>
+   <div class="foot-links"><button data-a="compte">${acOn()?'Mon compte':'Se connecter'}</button><button data-a="legal">Mentions légales</button></div><p class="app-version">Version ${APP_VERSION}</p></div>
+ </main>`;
+ window.scrollTo(0,0);
+}
+function quitterIntro(){
+ if(!document.body.classList.contains('intro-active'))return;
+ document.body.classList.remove('intro-active');
+ try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}
+ if(location.hash==='#presentation')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ setTimeout(installPopup,1500);
+}
+
 function home(){
+ quitterIntro();
  if(!P.some(q=>q.y===S.yr&&q.tr===S.tr))S.tr='n';
  R=null;$('#foot')?.remove();
  const vis=p=>P[p].y===S.yr&&P[p].tr===S.tr;
@@ -6953,7 +7016,7 @@ function home(){
  '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape (+5 points par bonne réponse). Le bouton Écouter lit la fiche à voix haute.</span></div>'+
  '<div><b>2. L\'atelier</b><span>12 à 15 exercices, juste après le cours. Il faut 100 % de bonnes réponses : on recommence jusqu\'à ce que tout soit juste. Puis bilans partiels et bilan final (85 %).</span></div>'+
  '<div><b>3. Avec votre enfant</b><span>Chaque cours se termine par les phrases qui l\'aident, les pièges à surveiller et des idées de jeux pour la maison.</span></div>'+
- '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div><p class="app-version">Version 1.0.1</p></section></main>';
+ '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="intro">Présentation de Clemaths</button><button data-a="legal">Mentions légales</button></div><p class="app-version">Version '+APP_VERSION+'</p></section></main>';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.unit .pbar i,.beltcard .pbar i').forEach(b=>b.style.width=(+b.dataset.w*100)+'%')));
  if(nu!=null){S.unlock=null;save();setTimeout(()=>sfx('unlock'),700);setTimeout(()=>{const x=document.querySelector('.lvl.new');x&&x.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},300)}
  else window.scrollTo(0,0);
@@ -6974,7 +7037,7 @@ function sheet(i){
   (feat('bx')&&P[p].gen!=null&&bossOpen(p)?  '<h3 style="font-size:16px;font-weight:700;margin:18px 0 8px">Envie de plus dur ? Choisissez le niveau</h3>'+
   [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join(''):'')}
 
- else if(!open)h+='<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Niveau verrouillé</b><span>'+(boss?'Réussissez les '+inP(p).length+' ateliers de la période à 80 % pour le débloquer.':num===1?(prevP(p)<0?'Validez tous les bilans de la 1re année pour ouvrir la 2e année.':'Validez le bilan de la '+P[prevP(p)].k.toLowerCase()+' pour ouvrir cette période.'):'Réussissez l\'atelier précédent à 80 % pour le débloquer.')+'</span></div></div><button class="btn wide ghost" data-a="close">D\'accord</button>';
+ else if(!open)h+='<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Niveau verrouillé</b><span>'+(boss?'Réussissez les '+inP(p).length+' ateliers de la période à 80 % pour le débloquer.':num===1?(prevP(p)<0?'Choisissez le niveau de formation qui vous convient.':'Validez le bilan de la '+P[prevP(p)].k.toLowerCase()+' pour ouvrir cette période.'):'Réussissez l\'atelier précédent à 80 % pour le débloquer.')+'</span></div></div><button class="btn wide ghost" data-a="close">D\'accord</button>';
  else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
   '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · 100 % pour réussir'+(o.best?' · Meilleur : '+Math.round(o.best*100)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(o.best?'Refaire':'Go')+'</button></div>'+
   (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Faites d\'abord le cours : l\'atelier s\'ouvre juste après.</p>')}
@@ -7007,7 +7070,7 @@ function quiz(i){
  if(isBoss(i)){const p=bossP(i);qs=P[p].gen!=null?genP(P[p].gen,1,BILAN_N,4):shuffle(P[p].bank.map((q,j)=>({...q,bi:j})));title='Bilan final · '+P[p].k;col=P[p].boss.d}
  else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=k===2?genP(p,[2,2,3][p],15):genP(p,PGMIN[p],12);title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
  else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));
-  // 2e année : questions tirées des bilans des périodes ouvertes de l'année
+  // approfondissement : questions tirées des bilans des périodes ouvertes
   const pool=S.yr?P.map((q,p)=>[q,p]).filter(([q,p])=>q.y===S.yr&&q.bank&&unlocked(L.findIndex(l=>l.p===p))).flatMap(([q])=>q.bank):[];
   if(pool.length>=5){const ix=pool.map((q,j)=>j);for(let k=ix.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ix[k],ix[j]]=[ix[j],ix[k]]}qs=ix.slice(0,5).map(j=>pool[j])}
   else qs=genSet(Math.max(3,Math.min(6,beltIdx(S.xp)+2)),5);rnd=Math.random;title='Défi du jour';col='#e0661c'}
@@ -7144,7 +7207,7 @@ function result(o){
   h+='<div class="hero">'+mascot(ok?'wow':'sad')+'</div>'+
   '<h1>'+(part?(o.pass?'Bilan partiel réussi !':'Bilan partiel terminé'):cons?(left?'Encore un effort':'Toutes les notions sont cochées !'):review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':bx?'Bilan '+BX[+String(R.i)[3]].n.toLowerCase()+' réussi !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
   (!review&&!daily&&!part?'<div class="rstars">'+[1,2,3].map(k=>I.star(st>=k).replace('<svg','<svg style="animation-delay:'+(.3+k*.35)+'s"')).join('')+'</div>':'')+
-  '<p>'+(part?(o.pass?'Bravo : les notions choisies sont bien acquises. Prêt pour le bilan final ?':'Revoyez les cours des notions ratées (détail ci-dessous), puis retentez.'):cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(nextP(bossP(R.i))>=0?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite vous attend : '+P[nextP(bossP(R.i))].k.toLowerCase()+', « '+P[nextP(bossP(R.i))].t.toLowerCase()+' ».':P[bossP(R.i)].y===0&&yearDone(0)?'Bravo, la 1re année est terminée : place à la 2e année !':'Bravo, ce parcours est validé.'):'Niveau réussi. On continue !'):'Encore mieux maîtrisé !'):'Il faut '+(isBoss(R.i)?'85':'100')+' % pour réussir. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
+  '<p>'+(part?(o.pass?'Bravo : les notions choisies sont bien acquises. Prêt pour le bilan final ?':'Revoyez les cours des notions ratées (détail ci-dessous), puis retentez.'):cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(nextP(bossP(R.i))>=0?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite vous attend : '+P[nextP(bossP(R.i))].k.toLowerCase()+', « '+P[nextP(bossP(R.i))].t.toLowerCase()+' ».':P[bossP(R.i)].y===0&&yearDone(0)?'Bravo, l’Initiation est terminée : place à l’Approfondissement !':'Bravo, ce parcours est validé.'):'Niveau réussi. On continue !'):'Encore mieux maîtrisé !'):'Il faut '+(isBoss(R.i)?'85':'100')+' % pour réussir. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
   (R.keys&&feat('chest')?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
   (R.miss.length&&!cons?'<div class="miss"><h3>'+(R.leit?'Ratées du premier coup (elles reviendront au prochain essai)':'À retravailler')+'</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
   '<div class="acts">'+(part?'<button class="btn ok wide" data-a="open" data-i="b'+pq+'">Choisir d\'autres notions</button><button class="btn ghost wide" data-a="home">Retour au parcours</button>':cons?(left?'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Refaire les '+left+' restants</button>':'<button class="btn gold wide" data-a="open" data-i="b'+cp+'">Ouvrir le bilan</button>')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>':ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
@@ -7179,8 +7242,10 @@ document.addEventListener('click',e=>{
  else if(a==='fill')fill();
  else if(a==='install')installFlow();
  else if(a==='installhide'){S.installHide=true;save();$('.instcard')?.remove();sfx('tap')}
+ else if(a==='intro'){sfx('tap');closeSheet();intro()}
+ else if(a==='introyear'){const y=+t.dataset.y;if(y!==S.yr)setYear(y);sfx('tap');drawTop();home()}
  else if(a==='legal'){sfx('tap');legalSheet()}
- else if(a==='year'){const y=+t.dataset.y;if(!yearOpen(y)){lockedTip('Validez tous les bilans de la 1re année (numération et géométrie) pour ouvrir la 2e année.');return}if(y!==S.yr){setYear(y);sfx('page');drawTop();home()}}
+ else if(a==='year'){const y=+t.dataset.y;if(!yearOpen(y)){lockedTip('Choisissez le niveau de formation qui vous convient.');return}if(y!==S.yr){setYear(y);sfx('page');drawTop();home()}}
  else if(a==='track'){S.tr=t.dataset.t;save();sfx('tap');home()}
  else if(a==='belts'){sfx('tap');beltsSheet()}
  else if(a==='dojo'){if(beltIdx(S.xp)<1&&!S.admin)lockedTip('Le dojo ouvre à la ceinture jaune ('+BELTS[1].p+' points).');else{sfx('tap');dojoSheet()}}
@@ -7459,7 +7524,7 @@ function acStart(){
  if(acOn()||sessionStorage.getItem('cm-redirect')||/[?&]oobCode=/.test(location.search)){sessionStorage.removeItem('cm-redirect');fbLoad().then(()=>{if(acOn())acSync()}).catch(()=>{})}
 }
 
-const H=window.claude?.hot,start=d=>{if(d&&d.S&&!localOk)S=Object.assign(fresh(),d.S);if(location.hash==='#admin'){S.admin=true;save()}acStart();drawTop();home();setTimeout(installPopup,1500)};
+const H=window.claude?.hot,start=d=>{if(d&&d.S&&!localOk)S=Object.assign(fresh(),d.S);if(location.hash==='#admin'){S.admin=true;save()}const retourCompte=acOn()||sessionStorage.getItem('cm-redirect')||/[?&]oobCode=/.test(location.search)||location.hash.startsWith('#import=');acStart();drawTop();if(!S.admin&&!retourCompte&&(location.hash==='#presentation'||!introSeen()))intro();else{home();setTimeout(installPopup,1500)}};
 H?.snapshot?.(()=>({S}));
 H?.ready?H.ready(start):start(H?.data??{});
 // appli installable : hors ligne + dernière version dès que le réseau est là
