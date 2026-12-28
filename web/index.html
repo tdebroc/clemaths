@@ -844,16 +844,16 @@ const L=[
  {y:'mcq',q:`Quel est le rang du chiffre 2 dans 987,652 ?`,c:['millièmes','centièmes','dixièmes','unités'],x:`6 dixièmes, 5 centièmes, 2 millièmes.`},
  {y:'in',q:`Quel est le nombre de centièmes dans 987,652 ?`,a:['98765'],x:`On souligne jusqu'aux centièmes : 98 765.`},
  {y:'in',q:`Écris 17,200 sans les zéros inutiles`,a:['17,2'],x:`Les zéros en fin de partie décimale sont inutiles.`},
- {y:'mcq',q:`Comment s'écrit 75,062 en fraction décimale ?`,c:[`75 062/1 000`,`75 062/100`,`7 562/1 000`,`75/62`],x:`3 chiffres après la virgule : 3 zéros.`},
- {y:'mcq',q:`Comment s'écrit 0,0514 en fraction décimale ?`,c:[`514/10 000`,`514/1 000`,`514/100`,`51/4`],x:`4 chiffres après la virgule : 10 000.`},
+ {y:'mcq',q:`Comment s'écrit 75,062 en fraction décimale ?`,c:[`75 062/1 000`,`75 062/100`,`7 562/1 000`,`75/62`],x:`Dans 75,062 le 2 est le chiffre des millièmes. Il y a donc 75 062 millièmes : 75,062 = 75 062/1 000. Trois chiffres après la virgule, donc trois zéros au dénominateur.`},
+ {y:'mcq',q:`Comment s'écrit 0,0514 en fraction décimale ?`,c:[`514/10 000`,`514/1 000`,`514/100`,`51/4`],x:`Dans 0,0514 le 4 est le chiffre des dix-millièmes. Il y a donc 514 dix-millièmes : 0,0514 = 514/10 000. Quatre chiffres après la virgule, donc quatre zéros au dénominateur.`},
  {y:'in',q:`Écris 245/100 en écriture décimale`,a:['2,45'],x:`2 zéros, 2 chiffres après la virgule.`},
  {y:'in',q:`Écris 5/10 000 en écriture décimale`,a:['0,0005'],x:`4 zéros, 4 chiffres après la virgule.`},
  {y:'in',q:`Quel nombre forment 24 unités et 370 dixièmes ?`,a:['61'],x:`370 dixièmes = 37 unités ; 24 + 37 = 61.`},
  {y:'tf',q:`12 n'est pas un nombre décimal.`,a:false,x:`12 = 120/10 : c'est un nombre décimal.`},
  {y:'tf',q:`12,6/100 est une fraction décimale.`,a:false,x:`Son numérateur n'est pas entier.`},
  {y:'in',q:`Place la virgule dans 879 pour que 9 soit le chiffre des dixièmes`,a:['87,9'],x:`Le 9 doit être juste après la virgule.`},
- {y:'in',q:`Place la virgule (ajoute des zéros si besoin) dans 3 pour que 3 soit le chiffre des centièmes`,a:['0,03'],x:`0 dixième, 3 centièmes : 0,03.`},
- {y:'pairs',q:`Associe chaque écriture à celle qui lui est égale.`,p:[['2,5','[25/10]'],['0,07','[7/100]'],['3,04','[304/100]'],['1,6','[16/10]']],x:`Chiffres après la virgule = zéros du dénominateur.`}
+ {y:'in',q:`Place la virgule (ajoute des zéros si besoin) dans 3 pour que 3 soit le chiffre des centièmes`,a:['0,03'],x:`0 unité, 0 dixième, 3 centièmes : 0,03.`},
+ {y:'pairs',q:`Associe chaque écriture à celle qui lui est égale.`,p:[['2,5','[25/10]'],['0,07','[7/100]'],['3,04','[304/100]'],['1,6','[16/10]']],x:`Repère le rang du dernier chiffre après la virgule. Par exemple, dans 3,04 le 4 est le chiffre des centièmes : 3,04 = 304/100. Deux chiffres après la virgule, donc deux zéros au dénominateur.`}
  ]}
 ];
 const BOSS={id:'B1',t:'Bilan de la période 1',s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'};
@@ -6956,7 +6956,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.2.4',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.2.5',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
