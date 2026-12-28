@@ -450,7 +450,7 @@ table.num tr.tot td:not(.sg){border-top:3px solid var(--ink);color:var(--blueD);
 .foot.lesson-foot .msg:empty{display:none}
 .foot.lesson-foot .msg:not(:empty){flex-basis:100%}
 .foot.lesson-foot .btn{flex:1 1 0;min-width:0;padding:0 12px;line-height:1.25;font-size:15px}
-.foot.lesson-foot .btn[data-a="fill"]{flex-basis:100%}
+.foot.lesson-foot .btn[data-a="fill"],.foot.lesson-foot .lesson-action{flex-basis:100%}
 @media(max-width:480px){.foot.lesson-foot .in{gap:8px}.foot.lesson-foot .btn{padding-left:8px;padding-right:8px}}
 .inlgo{display:none;margin-top:12px}
 @media (pointer:coarse){.inlgo{display:flex}}
@@ -7008,7 +7008,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.3',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.4',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7117,7 +7117,7 @@ function drawLesson(){
  (c.tip?'<div class="tip">'+mascot('wow')+'<div class="body">'+c.b+'</div></div>'+(R.step===n-1?ppHtml(l):''):'<div class="body">'+c.b+'</div>')+
  (k?'<div id="kq" style="margin-top:22px;border-top:2px dashed var(--line);padding-top:18px">'+(!done&&R.tried[R.step]?'<span class="again">'+I.redo+'Nouvel essai : relisez la fiche si besoin</span><br>':'')+'<span class="tag" style="--c:#e0661c">Vérifions</span>'+(done?'<p class="q">'+fq(k.q)+'</p>'+(k.v?'<div class="vis">'+k.v()+'</div>':'')+'<div class="check right">✓ Question déjà réussie<p>Bonne réponse : '+fq(answerText(k))+'</p><p>'+fq(k.x)+'</p></div>':qhtml(k)+'<div id="kf"></div>')+'</div>':'')+
  '</article></div>';
- foot(k&&!done?'Vérifier':(R.step===n-1?'Terminer le cours':'Continuer'),!k||done);
+ foot(k&&!done?'Vérifier':(R.step===n-1?'Terminer le cours':'Page suivante →'),!k||done);
  if(!done&&k&&R.tried[R.step])$('#kq').scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 
@@ -7173,9 +7173,10 @@ function qhtml(q){
 function bar(p,extra){return '<div class="bar"><button class="x" data-a="quit" aria-label="Quitter">'+I.close+'</button><div class="pbar"><i style="width:'+(p*100)+'%"></i></div><span class="combo'+(extra?' pop':'')+'">'+extra+'</span></div>'}
 function foot(label,ready,state,title,msg){
  let f=$('#foot');if(!f){f=document.createElement('div');f.id='foot';document.body.append(f)}setTimeout(kb,0);
+ const pendingNext=R?.mode==='lesson'&&R.step<L[R.i].lesson.length-1&&(label==='Vérifier'||label==='Refaire la question');
  f.className='foot'+(state?' '+state:'')+(R?.mode==='lesson'?' lesson-foot':'');
  f.innerHTML='<div class="in">'+(state?'<div class="msg">'+mascot(state==='right'?'wow':'sad')+'<div><b>'+title+'</b>'+(msg?'<p>'+msg+'</p>':'')+'</div></div>':'<div class="msg"></div>')+
- (S.admin&&!state&&R&&R.cur?'<button class="btn ghost" data-a="fill">Bonne réponse</button>':'')+(R?.mode==='lesson'&&R.step>0?'<button class="btn ghost" data-a="lessonprev">← Fiche précédente</button>':'')+'<button class="btn '+(state==='wrong'?'bad':'ok')+'" id="go" data-a="go"'+(ready?'':' disabled')+'>'+label+'</button></div>';
+ (S.admin&&!state&&R&&R.cur?'<button class="btn ghost" data-a="fill">Bonne réponse</button>':'')+(R?.mode==='lesson'&&R.step>0?'<button class="btn ghost" data-a="lessonprev">← Fiche précédente</button>':'')+(pendingNext?'<button class="btn ghost" disabled title="Réussissez la question pour accéder à la fiche suivante">Page suivante →</button>':'')+'<button class="btn '+(state==='wrong'?'bad':'ok')+(pendingNext?' lesson-action':'')+'" id="go" data-a="go"'+(ready?'':' disabled')+'>'+label+'</button></div>';
 }
 function drawOrd(){const q=R.cur,o=$('#ord');
  o.innerHTML=R.seq.length?R.seq.map((j,k)=>(k?'<b class="sep">'+esc(q.sep)+'</b>':'')+'<button class="tok in" data-a="unord" data-k="'+k+'" aria-label="Retirer '+esc(q.items[j])+'">'+fq(q.items[j])+'</button>').join(''):'<span class="ph">Touchez les nombres dans l\'ordre</span>';
@@ -7213,9 +7214,9 @@ function go0(){
    if(ok){rememberLesson(l,R.step);if(R.first&&!n1){R.lg+=5;sfx('xp');addXp(5,$('#go'))}acCount()}
    else{R.tried[R.step]=n1+1;R.redo=true}
    $('#kf').innerHTML='<div class="check '+(ok?'right':'wrong')+'">'+(ok?(n1?'Voilà, c\'est acquis !':'Bien vu !'):n1?'Pas tout à fait. Réponse : '+fq(answerText(c.k)):'Pas tout à fait. Lisez l\'explication, puis refaites la question.')+'<p>'+fq(c.k.x)+'</p></div>';
-   foot(ok?(R.step===l.lesson.length-1?'Terminer le cours':'Continuer'):'Refaire la question',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On la refait',null);
+   foot(ok?(R.step===l.lesson.length-1?'Terminer le cours':'Page suivante →'):'Refaire la question',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On la refait',null);
    $('#kf').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return}
-  if(R.step<l.lesson.length-1){if(acGate())return;R.step++;sfx('page');drawLesson();return}
+  if(R.step<l.lesson.length-1){if(!lessonValidated(l,R.step+1)&&acGate())return;R.step++;sfx('page');drawLesson();return}
   const o=lv(l.id),first=!o.cours;o.cours=true;save();acTent('cours',l.id,{...acPer(l.p),reussi:true,nb_questions:l.lesson.filter(c=>c.k).length,xp_gagne:first?15+(R.lg||0):0});
   if(first)addXp(15,g);
   result({lesson:true,first});return}
