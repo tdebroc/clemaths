@@ -7011,7 +7011,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.6',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.7',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7167,7 +7167,7 @@ function qhtml(q){
   if(q.y==='dict')h+='<div class="speak">'+(canSpeak?'<button class="btn" data-a="say" data-t="'+esc(q.say)+'" aria-label="Écouter le nombre">'+sp()+'Écouter</button>':'')+'<button class="btn ghost sm" data-a="reveal" data-w="'+esc(q.w||q.say)+'">'+(canSpeak?'Je ne peux pas écouter':'Afficher le nombre en lettres')+'</button></div><p class="hint" id="wtxt"></p>';
   h+='<input class="inp" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" inputmode="'+(q.n!=null||(q.a||[]).every(a=>/^[\d\s.,]+$/.test(a))?'decimal':'text')+'" placeholder="Votre réponse" aria-label="Votre réponse"><button class="btn ok wide inlgo" data-a="go" disabled>Vérifier</button><p class="hint">'+(q.h||'Les espaces ne comptent pas. Utilisez la virgule pour les décimaux.')+'</p>'}
  else if(q.y==='order'){R.seq=[];let mix=q.items.map((t,j)=>j);do{mix=shuffle(mix)}while(mix.length>1&&mix.every((j,k)=>j===k));
-  h+='<div class="ord" id="ord"><span class="ph">Touchez les nombres dans l\'ordre</span></div><div class="bank">'+mix.map(j=>'<button class="tok" data-a="ord" data-j="'+j+'">'+fq(q.items[j])+'</button>').join('')+'</div>'}
+  h+='<div class="ord" id="ord"><span class="ph">Touchez les nombres dans l\'ordre</span></div><div class="bank">'+mix.map(j=>'<button class="tok" data-a="ord" data-j="'+j+'">'+fq(q.items[j])+'</button>').join('')+'</div><p class="hint">Remarque : si tu veux modifier ton classement, tu peux cliquer à nouveau sur le nombre pour le réintégrer dans la liste initiale.</p>'}
  else if(q.y==='sort'){R.sorted={};h+='<div class="sort">'+q.items.map((it,j)=>'<div class="it" data-j="'+j+'" style="animation-delay:'+(j*.05)+'s"><b>'+fx('['+it[0]+']')+'</b><div class="opts">'+q.cats.map((c,k)=>'<button data-a="sort" data-j="'+j+'" data-k="'+k+'" aria-label="'+esc(it[0])+' '+esc(c)+'">'+esc(c)+'</button>').join('')+'</div></div>').join('')+'</div>'}
  else if(q.y==='pairs'){R.left=shuffle(q.p.map((p,j)=>[p[0],j]));R.right=shuffle(q.p.map((p,j)=>[p[1],j]));R.sel=null;R.found=0;R.err=0;
   h+='<div class="pairs"><div>'+R.left.map(([t,j])=>'<button class="ch" data-a="pair" data-s="L" data-j="'+j+'">'+fx(esc(t))+'</button>').join('')+'</div><div>'+R.right.map(([t,j])=>'<button class="ch" data-a="pair" data-s="R" data-j="'+j+'">'+fx(t)+'</button>').join('')+'</div></div>'}
