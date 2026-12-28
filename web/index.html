@@ -447,6 +447,11 @@ table.num tr.tot td:not(.sg){border-top:3px solid var(--ink);color:var(--blueD);
 .foot .msg b{display:block;font-size:19px;font-weight:700}
 .foot .msg p{margin:2px 0 0;font-size:15.5px}
 .foot .btn{flex:1 1 180px}
+.foot.lesson-foot .msg:empty{display:none}
+.foot.lesson-foot .msg:not(:empty){flex-basis:100%}
+.foot.lesson-foot .btn{flex:1 1 0;min-width:0;padding:0 12px;line-height:1.25;font-size:15px}
+.foot.lesson-foot .btn[data-a="fill"]{flex-basis:100%}
+@media(max-width:480px){.foot.lesson-foot .in{gap:8px}.foot.lesson-foot .btn{padding-left:8px;padding-right:8px}}
 .inlgo{display:none;margin-top:12px}
 @media (pointer:coarse){.inlgo{display:flex}}
 body.kb .foot{padding:8px 12px;transition:none}
@@ -7003,7 +7008,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.1',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.2',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7098,17 +7103,22 @@ function sheet(i){
 const closeSheet=()=>{$('#layer').innerHTML=''};
 
 /* ---------- cours ---------- */
+// Les indices des vérifications réussies restent dans la progression du niveau.
+// Un cours terminé avant cette fonctionnalité a nécessairement déjà validé ses questions.
+const lessonValidated=(l,step)=>{const o=lv(l.id);return !!(o.cours||(Array.isArray(o.coursOk)&&o.coursOk.includes(step)))};
+function rememberLesson(l,step){const o=lv(l.id);if(!Array.isArray(o.coursOk))o.coursOk=[];if(!o.coursOk.includes(step))o.coursOk.push(step);save()}
+function lessonPrev(){if(!R||R.mode!=='lesson'||R.step<=0)return;R.step--;sfx('page');drawLesson()}
 function lesson(i){stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{}};drawLesson()}
 function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
- const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,k=c.k;R.pick=null;R.checked=false;R.cur=k;
+ const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,k=c.k,done=!!k&&lessonValidated(l,R.step);R.pick=null;R.checked=done;R.redo=false;R.cur=done?null:k;
  $('#app').innerHTML='<div class="play">'+bar(R.step/n,'')+
  '<article class="card"><div class="lesson-context">'+esc(pLab(l.p)+' : '+P[l.p].t)+'</div><div class="head lesson-head"><span class="tag" style="--c:'+l.d+'">Fiche '+(R.step+1)+'/'+n+' · '+esc(l.t)+'</span>'+(canSpeak?'<button class="listen" data-a="listen">'+sp()+'Écouter</button>':'')+'</div><h2>'+c.h+'</h2>'+
  (c.tip?'<div class="tip">'+mascot('wow')+'<div class="body">'+c.b+'</div></div>'+(R.step===n-1?ppHtml(l):''):'<div class="body">'+c.b+'</div>')+
- (k?'<div id="kq" style="margin-top:22px;border-top:2px dashed var(--line);padding-top:18px">'+(R.tried[R.step]?'<span class="again">'+I.redo+'Nouvel essai : relisez la fiche si besoin</span><br>':'')+'<span class="tag" style="--c:#e0661c">Vérifions</span>'+qhtml(k)+'<div id="kf"></div></div>':'')+
+ (k?'<div id="kq" style="margin-top:22px;border-top:2px dashed var(--line);padding-top:18px">'+(!done&&R.tried[R.step]?'<span class="again">'+I.redo+'Nouvel essai : relisez la fiche si besoin</span><br>':'')+'<span class="tag" style="--c:#e0661c">Vérifions</span>'+(done?'<p class="q">'+fq(k.q)+'</p>'+(k.v?'<div class="vis">'+k.v()+'</div>':'')+'<div class="check right">✓ Question déjà réussie<p>Bonne réponse : '+fq(answerText(k))+'</p><p>'+fq(k.x)+'</p></div>':qhtml(k)+'<div id="kf"></div>')+'</div>':'')+
  '</article></div>';
- foot(k?'Vérifier':(R.step===n-1?'Terminer le cours':'Continuer'),!k);
- if(R.tried[R.step])$('#kq').scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ foot(k&&!done?'Vérifier':(R.step===n-1?'Terminer le cours':'Continuer'),!k||done);
+ if(!done&&k&&R.tried[R.step])$('#kq').scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 
 /* ---------- atelier / bilan / révision ---------- */
@@ -7163,9 +7173,9 @@ function qhtml(q){
 function bar(p,extra){return '<div class="bar"><button class="x" data-a="quit" aria-label="Quitter">'+I.close+'</button><div class="pbar"><i style="width:'+(p*100)+'%"></i></div><span class="combo'+(extra?' pop':'')+'">'+extra+'</span></div>'}
 function foot(label,ready,state,title,msg){
  let f=$('#foot');if(!f){f=document.createElement('div');f.id='foot';document.body.append(f)}setTimeout(kb,0);
- f.className='foot'+(state?' '+state:'');
+ f.className='foot'+(state?' '+state:'')+(R?.mode==='lesson'?' lesson-foot':'');
  f.innerHTML='<div class="in">'+(state?'<div class="msg">'+mascot(state==='right'?'wow':'sad')+'<div><b>'+title+'</b>'+(msg?'<p>'+msg+'</p>':'')+'</div></div>':'<div class="msg"></div>')+
- (S.admin&&!state&&R&&R.cur?'<button class="btn ghost" data-a="fill">Bonne réponse</button>':'')+'<button class="btn '+(state==='wrong'?'bad':'ok')+'" id="go" data-a="go"'+(ready?'':' disabled')+'>'+label+'</button></div>';
+ (S.admin&&!state&&R&&R.cur?'<button class="btn ghost" data-a="fill">Bonne réponse</button>':'')+(R?.mode==='lesson'&&R.step>0?'<button class="btn ghost" data-a="lessonprev">← Fiche précédente</button>':'')+'<button class="btn '+(state==='wrong'?'bad':'ok')+'" id="go" data-a="go"'+(ready?'':' disabled')+'>'+label+'</button></div>';
 }
 function drawOrd(){const q=R.cur,o=$('#ord');
  o.innerHTML=R.seq.length?R.seq.map((j,k)=>(k?'<b class="sep">'+esc(q.sep)+'</b>':'')+'<button class="tok in" data-a="unord" data-k="'+k+'" aria-label="Retirer '+esc(q.items[j])+'">'+fq(q.items[j])+'</button>').join(''):'<span class="ph">Touchez les nombres dans l\'ordre</span>';
@@ -7199,9 +7209,9 @@ function go0(){
  if(R.mode==='lesson'){
   const l=L[R.i],c=l.lesson[R.step];
   if(c.k&&R.redo){R.redo=false;sfx('page');drawLesson();return}
-  if(c.k&&!R.checked){const ok=verdict(c.k),n1=R.tried[R.step]||0;R.checked=true;mark(c.k,ok);
-   if(ok&&R.first&&!n1){R.lg+=5;setTimeout(()=>{sfx('xp');addXp(5,$('#go'))},250)}
-   if(!ok){R.tried[R.step]=n1+1;R.redo=true}else acCount();
+  if(c.k&&!R.checked&&!lessonValidated(l,R.step)){const ok=verdict(c.k),n1=R.tried[R.step]||0;R.checked=true;mark(c.k,ok);
+   if(ok){rememberLesson(l,R.step);if(R.first&&!n1){R.lg+=5;sfx('xp');addXp(5,$('#go'))}acCount()}
+   else{R.tried[R.step]=n1+1;R.redo=true}
    $('#kf').innerHTML='<div class="check '+(ok?'right':'wrong')+'">'+(ok?(n1?'Voilà, c\'est acquis !':'Bien vu !'):n1?'Pas tout à fait. Réponse : '+fq(answerText(c.k)):'Pas tout à fait. Lisez l\'explication, puis refaites la question.')+'<p>'+fq(c.k.x)+'</p></div>';
    foot(ok?(R.step===l.lesson.length-1?'Terminer le cours':'Continuer'):'Refaire la question',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On la refait',null);
    $('#kf').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return}
@@ -7295,6 +7305,7 @@ document.addEventListener('click',e=>{
  else if(a==='quiz'){sfx('page');quiz(t.dataset.i)}
  else if(a==='review'){sfx('page');quiz('review')}
  else if(a==='quit'){stopT();sfx('tap');try{speechSynthesis.cancel()}catch(e){}home()}
+ else if(a==='lessonprev')lessonPrev();
  else if(a==='go')go();
  else if(a==='admin'){S.admin=!S.admin;save();sfx(S.admin?'unlock':'tap');closeSheet();home()}
  else if(a==='fill')fill();
@@ -7336,7 +7347,7 @@ function pair(t){
  if(t.classList.contains('done'))return;
  if(!R.sel||R.sel.dataset.s===t.dataset.s){R.sel?.classList.remove('sel');R.sel=t;t.classList.add('sel');sfx('sel');return}
  if(R.sel.dataset.j===t.dataset.j){[R.sel,t].forEach(b=>{b.classList.remove('sel');b.classList.add('done');b.disabled=true});R.found++;R.sel=null;sfx('match');
-  if(R.found===R.cur.p.length){ready();const q0=R.cur;setTimeout(()=>{if(R&&R.cur===q0&&!R.checked)go()},250)}}
+  if(R.found===R.cur.p.length){ready();const q0=R.cur;setTimeout(()=>{if(R&&R.cur===q0&&!R.checked&&R.found===q0.p.length)go()},250)}}
  else{R.err++;sfx('bad');const s=R.sel;[s,t].forEach(b=>{b.classList.add('wrong','shake')});setTimeout(()=>[s,t].forEach(b=>b.classList.remove('wrong','shake','sel')),450);R.sel=null}
 }
 function resetAsk(){
@@ -7359,7 +7370,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nbText))).observe(do
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#layer').innerHTML){closeSheet();return}
  if(!R||R.mode==='done')return;
- if(e.key==='Enter'){const g=$('#go');if(g&&!g.disabled){e.preventDefault();go()}return}
+ if(e.key==='Enter'){if(e.target.closest?.('[data-a="lessonprev"]'))return;const g=$('#go');if(g&&!g.disabled){e.preventDefault();go()}return}
  if(/^[1-4]$/.test(e.key)&&e.target.tagName!=='INPUT'){const b=document.querySelector('.ch[data-a=pick][data-v="'+(+e.key-1)+'"]');if(b&&!b.disabled)b.click()}
 });
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
@@ -7390,8 +7401,8 @@ function decQ(q,p){if(!q||typeof q!=='object')return q;if(q._b!=null)return P[p]
  if(q._g)return P[p]&&P[p].gen!=null?genP(P[p].gen,1,1,4)[0]||null:null;return q}
 const decI=(x,p)=>x&&typeof x==='object'&&x.rep!=null&&x.q?(decQ(x.q,p)?{...x,q:decQ(x.q,p)}:null):decQ(x,p);
 function acResSave(){if(!R)return;try{const r={...R,cur:null,qs:R.qs?R.qs.map(encI):undefined,miss:R.miss?R.miss.map(encQ):undefined};localStorage.setItem(RKEY,JSON.stringify({t:Date.now(),R:r}))}catch(e){}}
-function acNext(){closeSheet();if(R.mode==='lesson'){R.step++;sfx('page');drawLesson()}else{R.at++;drawQ();if(R.dojoLeft!=null)startDojo()}}
-function acGate(){if(!mustSign())return false;pauseDojo();acResSave();GATE='attente';sfx('page');signSheet('gate');return true}
+function acNext(){closeSheet();if(R.mode==='lesson'){const l=L[R.i],step=R.gateStep??R.step;const o=lv(l.id);if(!Array.isArray(o.coursOk)&&!o.cours){o.coursOk=l.lesson.slice(0,step+1).flatMap((f,j)=>f.k?[j]:[]);save()}R.step=step+1;delete R.gateStep;sfx('page');drawLesson()}else{R.at++;drawQ();if(R.dojoLeft!=null)startDojo()}}
+function acGate(){if(!mustSign())return false;pauseDojo();if(R?.mode==='lesson')R.gateStep=R.step;acResSave();GATE='attente';sfx('page');signSheet('gate');return true}
 function acResume(){
  if(GATE&&R&&R.mode!=='done'){const g=GATE;GATE=null;if(g!=='mail')localStorage.removeItem(RKEY);acNext();return true}
  let d=null;try{d=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}
