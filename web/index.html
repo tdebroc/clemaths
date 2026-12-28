@@ -256,6 +256,8 @@ body.intro-active .brand span{display:inline}
 @keyframes slidein{from{opacity:0;transform:translateX(50px)}}
 .card h2{font-size:clamp(24px,4.2vw,31px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
 .card .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson-context{font-size:14px;font-weight:600;line-height:1.5;color:var(--soft);margin-bottom:10px;overflow-wrap:anywhere}
+.lesson-head .tag{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .listen{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;color:var(--blueD);margin-bottom:12px}
 .listen svg{width:20px;height:20px}
 .listen.on{background:#eef2ff;border-color:var(--blue)}
@@ -7001,7 +7003,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.0',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.1',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7101,7 +7103,7 @@ function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
  const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,k=c.k;R.pick=null;R.checked=false;R.cur=k;
  $('#app').innerHTML='<div class="play">'+bar(R.step/n,'')+
- '<article class="card"><div class="head"><span class="tag" style="--c:'+l.d+'">'+(c.tip?'Pour aider votre enfant':'Fiche '+(R.step+1)+'/'+n+' · '+esc(l.t))+'</span>'+(canSpeak?'<button class="listen" data-a="listen">'+sp()+'Écouter</button>':'')+'</div><h2>'+c.h+'</h2>'+
+ '<article class="card"><div class="lesson-context">'+esc(pLab(l.p)+' : '+P[l.p].t)+'</div><div class="head lesson-head"><span class="tag" style="--c:'+l.d+'">Fiche '+(R.step+1)+'/'+n+' · '+esc(l.t)+'</span>'+(canSpeak?'<button class="listen" data-a="listen">'+sp()+'Écouter</button>':'')+'</div><h2>'+c.h+'</h2>'+
  (c.tip?'<div class="tip">'+mascot('wow')+'<div class="body">'+c.b+'</div></div>'+(R.step===n-1?ppHtml(l):''):'<div class="body">'+c.b+'</div>')+
  (k?'<div id="kq" style="margin-top:22px;border-top:2px dashed var(--line);padding-top:18px">'+(R.tried[R.step]?'<span class="again">'+I.redo+'Nouvel essai : relisez la fiche si besoin</span><br>':'')+'<span class="tag" style="--c:#e0661c">Vérifions</span>'+qhtml(k)+'<div id="kf"></div></div>':'')+
  '</article></div>';
