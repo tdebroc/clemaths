@@ -853,7 +853,7 @@ const L=[
  {y:'tf',q:`12,6/100 est une fraction décimale.`,a:false,x:`Son numérateur n'est pas entier.`},
  {y:'in',q:`Place la virgule dans 879 pour que 9 soit le chiffre des dixièmes`,a:['87,9'],x:`Le 9 doit être juste après la virgule.`},
  {y:'in',q:`Place la virgule (ajoute des zéros si besoin) dans 3 pour que 3 soit le chiffre des centièmes`,a:['0,03'],x:`0 unité, 0 dixième, 3 centièmes : 0,03.`},
- {y:'pairs',q:`Associe chaque écriture à celle qui lui est égale.`,p:[['2,5','[25/10]'],['0,07','[7/100]'],['3,04','[304/100]'],['1,6','[16/10]']],x:`Repère le rang du dernier chiffre après la virgule. Par exemple, dans 3,04 le 4 est le chiffre des centièmes : 3,04 = 304/100. Deux chiffres après la virgule, donc deux zéros au dénominateur.`}
+ {y:'pairs',q:`Associe chaque écriture à celle qui lui est égale.`,p:[['2,5','[25/10]'],['0,07','[7/100]'],['3,04','[304/100]'],['1,6','[16/10]']],x:`Repère le rang du dernier chiffre après la virgule. Par exemple, dans 3,04 le 4 est le chiffre des centièmes : 3,04 = 304/100. Nombre de chiffres après la virgule = nombre de zéros au dénominateur.`}
  ]}
 ];
 const BOSS={id:'B1',t:'Bilan de la période 1',s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'};
@@ -1159,7 +1159,7 @@ const L3=[
 
 {id:'N4',t:'La division : le sens',s:'Partager, vocabulaire, deux types de division',c:'#ff5fa2',d:'#d9407f',
  lesson:[
- {h:`Diviser, c'est partager équitablement`,b:`<p>3 enfants se partagent 18 billes. Combien chacun ?</p><div class="vis">${potence('18','3','6',['-18','  0'])}</div><div class="key">18 : 3 = 6 → chaque enfant aura 6 billes.<br>18 est le <b>dividende</b>, 3 le <b>diviseur</b>, 6 le <b>quotient</b>.</div><p>Le quotient dit <b>combien de fois</b> le diviseur est contenu dans le dividende : « dans 18, combien de fois 3 ? ». « Division » vient du latin <i>dividere</i> : partager.</p>`,
+ {h:`Diviser, c'est partager équitablement`,b:`<p>3 enfants se partagent équitablement 18 billes. Combien de billes chaque enfant reçoit-il ?</p><div class="vis">${potence('18','3','6',['-18','  0'])}</div><div class="key">18 : 3 = 6 → chaque enfant aura 6 billes.<br>18 est le <b>dividende</b>, 3 le <b>diviseur</b>, 6 le <b>quotient</b>.</div><p>Le quotient dit <b>combien de fois</b> le diviseur est contenu dans le dividende : « dans 18, combien de fois 3 ? ». « Division » vient du latin <i>dividere</i> : partager.</p>`,
   k:{y:'mcq',q:`Dans 18 : 3 = 6, quel est le diviseur ?`,c:['3','18','6','0'],x:`On divise 18 (dividende) par 3 (diviseur).`}},
  {h:`L'inverse de la multiplication`,b:`<div class="key">Dividende : diviseur = quotient ⟺ dividende = diviseur × quotient<br>18 : 3 = 6 ⟺ 18 = 3 × 6</div><p>Pour trouver un nombre manquant dans un produit, on divise :</p><div class="key">7 × … = 56 → 56 : 7 = <b>8</b></div><p>D'où l'importance des tables à l'endroit <b>et à l'envers</b>.</p>`,
   k:{y:'in',q:`Trouve le nombre manquant : 7 × … = 56`,a:['8'],x:`56 : 7 = 8.`}},
@@ -1169,7 +1169,7 @@ const L3=[
   k:{y:'mcq',q:`On répartit 500 g de compote dans 8 pots. Quel type de division faut-il faire ?`,c:['Décimale','Euclidienne'],x:`La compote se partage finement : 62,5 g par pot.`}},
  {h:`La division euclidienne`,b:`<p>Elle se fait avec des nombres entiers, quand le résultat doit être entier. Le <b>reste</b> ne peut pas être partagé, et il est toujours <b>plus petit que le diviseur</b>.</p><div class="key">dividende = diviseur × quotient + reste<br>32 = 6 × 5 + 2</div><p>722 élèves, des classes de 24 : 722 = 24 × 30 + 2. On ne peut pas faire 30 classes d'exactement 24, mais 28 classes de 24 et 2 classes de 25.</p>`,
   k:{y:'mcq',q:`Dans 32 = 6 × 5 + 2, quel est le reste ?`,c:['2','5','6','32'],x:`Le reste est ce qui est ajouté après le produit, et 2 < 6.`}},
- {h:`Partition ou quotition ?`,b:`<p>Le même calcul peut avoir deux sens :</p><div class="key"><b>Quotition</b> (le nombre de parts) : 75 œufs en chocolat, des boîtes de 6. Combien de boîtes ? → 12 boîtes, il reste 3 œufs.</div><div class="key"><b>Partition</b> (la valeur d'une part) : 75 œufs pour 6 enfants. Combien chacun ? → 12 œufs chacun, il en reste 3.</div><p>Moyen mnémotechnique : on retrouve « <b>part</b> » dans partition, « <b>quantité</b> » dans quotition.</p>`,
+ {h:`Partition ou quotition ?`,b:`<p>Le même calcul peut avoir deux sens :</p><div class="key"><b>Quotition</b> (le nombre de parts) : On range 75 œufs en chocolat dans des boîtes de 6. Combien de boîtes pleines obtient-on ? → 12 boîtes, il reste 3 œufs.</div><div class="key"><b>Partition</b> (la valeur d'une part) : 6 enfants se partagent équitablement 75 œufs. Combien d'œufs chaque enfant reçoit-il ? → 12 œufs chacun, il en reste 3.</div><p>Moyen mnémotechnique : on retrouve « <b>part</b> » dans partition, « <b>quantité</b> » dans quotition.</p>`,
   k:{y:'mcq',q:`« Un fleuriste reçoit 72 roses. Combien de bouquets de 9 roses peut-il faire ? » Que cherche-t-on ?`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`On connaît la taille d'une part (9 roses), on cherche combien de parts.`}},
  {h:`La progression à l'école`,b:`<ol><li>Division euclidienne par un nombre à 1 chiffre (attention à la présentation du résultat).</li><li>Par un nombre à 2 chiffres ou plus, avec des zéros intercalés.</li><li>Division décimale d'un entier par un entier : quotient exact ou approché.</li><li>Division d'un décimal par un entier, puis par un décimal.</li></ol>`,
   k:{y:'tf',q:`À l'école, on apprend la division décimale avant la division euclidienne.`,a:false,x:`On commence par l'euclidienne, qui n'utilise que des entiers.`}},
@@ -1182,10 +1182,10 @@ const L3=[
  {y:'in',q:`Calcule : 77 : 7`,a:['11'],x:`7 × 11 = 77.`},
  {y:'in',q:`Trouve le nombre manquant : 8 × … = 72`,a:['9'],x:`72 : 8 = 9.`},
  {y:'in',q:`Trouve le nombre manquant : 25 × … = 400`,a:['16'],x:`400 : 25 = 16.`},
- {y:'mcq',q:`« 25 pirates se partagent à parts égales 975 pièces d'or. Combien chacun ? » Que cherche-t-on ?`,c:['la valeur d\'une part (partition)','le nombre de parts (quotition)'],x:`On connaît le nombre de parts (25), on cherche ce que reçoit chacun.`},
- {y:'mcq',q:`« On range 300 œufs dans des boîtes de 6. Combien de boîtes ? » Que cherche-t-on ?`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`On connaît la taille d'une boîte, on cherche combien de boîtes.`},
- {y:'mcq',q:`« Dans un ruban de 378 cm, combien de morceaux de 12 cm ? » Que cherche-t-on ?`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`La taille d'un morceau est connue.`},
- {y:'mcq',q:`« 5 amis se partagent 75 billes. Combien chacun ? » Que cherche-t-on ?`,c:['la valeur d\'une part (partition)','le nombre de parts (quotition)'],x:`Le nombre de parts (5) est connu.`},
+ {y:'mcq',q:`« 25 pirates se partagent à parts égales 975 pièces d'or. Combien de pièces d'or chaque pirate reçoit-il ? » Que cherche-t-on ?`,c:['la valeur d\'une part (partition)','le nombre de parts (quotition)'],x:`On connaît le nombre de parts (25), on cherche ce que reçoit chacun.`},
+ {y:'mcq',q:`« On range 300 œufs dans des boîtes de 6. Combien de boîtes remplit-on ? » Que cherche-t-on ?`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`On connaît la taille d'une boîte, on cherche combien de boîtes.`},
+ {y:'mcq',q:`« Combien de morceaux de 12 cm peut-on découper dans un ruban de 378 cm ? » Que cherche-t-on ?`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`La taille d'un morceau est connue.`},
+ {y:'mcq',q:`« 5 amis se partagent équitablement 75 billes. Combien de billes chaque ami reçoit-il ? » Que cherche-t-on ?`,c:['la valeur d\'une part (partition)','le nombre de parts (quotition)'],x:`Le nombre de parts (5) est connu.`},
  {y:'tf',q:`0 divisé par n'importe quel nombre non nul donne 0.`,a:true,x:`0 : 54 = 0.`},
  {y:'tf',q:`Un nombre divisé par lui-même donne ce nombre.`,a:false,x:`Il donne 1 : 54 : 54 = 1.`},
  {y:'mcq',q:`Que peut-on toujours dire du reste d'une division euclidienne ?`,c:['plus petit que le diviseur','plus grand que le diviseur','égal à 0','plus petit que le quotient'],x:`Sinon, le diviseur « irait » encore une fois.`},
@@ -6956,7 +6956,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.2.5',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.2.6',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
