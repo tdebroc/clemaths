@@ -1724,7 +1724,7 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
  /* ---------- 5. Comparaison et produit de grandeurs ---------- */
  {id:'y1n4-5',t:'Comparaison et grandeurs',s:'Écart, « fois plus », aires',c:'#16b8c4',d:'#0f96a0',
   lesson:[
-  {h:`Comparer deux quantités`,b:`<p>Dans un problème de comparaison, on compare <b>deux quantités</b> l'une à l'autre, et non une partie à un tout.</p><ul><li>« Paul a 12 billes. Il en a 5 de plus qu'Alice. Combien Alice en a-t-elle ? » → on cherche la <b>valeur</b> d'une des deux.</li><li>« Paul a 26 ans, Théo 18 ans. De combien d'années Paul est-il plus âgé ? » → on cherche l'<b>écart</b>.</li><li>« Nathan a 54 ans, Sophie 9 ans. Combien de fois Nathan est-il plus âgé ? » → on cherche le <b>rapport</b>.</li></ul>`,
+  {h:`Comparer deux quantités`,b:`<p>Dans un problème de comparaison, on compare <b>deux quantités</b> l'une par rapport à l'autre, et non une partie à un tout.</p><ul><li>« Paul a 12 billes. Il en a 5 de plus qu'Alice. Combien Alice en a-t-elle ? » → on cherche la <b>valeur</b> d'une des deux.</li><li>« Paul a 26 ans, Théo 18 ans. De combien d'années Paul est-il plus âgé ? » → on cherche l'<b>écart</b>.</li><li>« Nathan a 54 ans, Sophie 9 ans. Combien de fois Nathan est-il plus âgé ? » → on cherche le <b>rapport</b>.</li></ul>`,
    k:{y:'mcq',q:`« Paul a 26 ans et Théo 18 ans. De combien d'années Paul est-il plus âgé ? » Que cherche-t-on ?`,c:['Un écart','La valeur d\'une des deux quantités','Un tout','Un nombre de fois'],x:`On connaît les deux âges ; on cherche la différence : 26 − 18 = 8 ans.`}},
   {h:`Écart ou rapport ?`,b:`<div class="trio"><div><small>Écart</small><b>combien de plus ? combien de moins ? → + ou −</b></div><div><small>Rapport</small><b>combien de fois plus ? de fois moins ? → × ou :</b></div><div><small>Ne pas confondre</small><b>« 5 de plus » ≠ « 5 fois plus »</b></div></div><p>Étapes : 1) est-ce une comparaison ? 2) quelles sont les deux quantités, que cherche-t-on ? 3) faire le schéma ; 4) choisir l'opération ; 5) calculer et conclure.</p><div class="warn">« 5 de plus » ne veut pas forcément dire addition, ni « 6 fois plus » multiplication : tout dépend de ce que l'on cherche.</div>`,
    k:{y:'tf',q:`La question « combien de fois plus ? » porte sur un écart.`,a:false,x:`« Combien de fois » porte sur un rapport, obtenu par une division.`}},
@@ -6956,7 +6956,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.2.8',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.2.9',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
