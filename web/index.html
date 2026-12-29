@@ -1213,8 +1213,8 @@ const L3=[
   k:{y:'tf',q:`On peut diviser un nombre par 0.`,a:false,x:`La division par 0 n'existe pas.`}},
  {h:`Deux types de division`,b:`<div class="trio"><div><small>Division euclidienne</small><b>Avec des entiers qu'on ne peut pas couper</b></div><div><small>Division décimale</small><b>Avec des quantités qu'on peut partager finement</b></div><div><small>À l'école</small><b>L'euclidienne vient en premier</b></div></div><div class="key">32 ballons dans 6 sacs : 5 ballons par sac, il en reste 2 (on ne coupe pas un ballon).</div><div class="key">500 g de compote dans 8 pots : 500 : 8 = 62,5 g par pot.</div><p>« Euclidienne » vient d'Euclide, mathématicien grec du IIIe siècle avant notre ère.</p>`,
   k:{y:'mcq',q:`On répartit 500 g de compote dans 8 pots. Quel type de division faut-il faire ?`,c:['Décimale','Euclidienne'],x:`La compote se partage finement : 62,5 g par pot.`}},
- {h:`La division euclidienne`,b:`<p>Elle se fait avec des nombres entiers, quand le résultat doit être entier. Le <b>reste</b> ne peut pas être partagé, et il est toujours <b>plus petit que le diviseur</b>.</p><div class="key">dividende = diviseur × quotient + reste<br>32 = 6 × 5 + 2</div><p>722 élèves, des classes de 24 : 722 = 24 × 30 + 2. On ne peut pas faire 30 classes d'exactement 24, mais 28 classes de 24 et 2 classes de 25.</p>`,
-  k:{y:'mcq',q:`Dans 32 = 6 × 5 + 2, quel est le reste ?`,c:['2','5','6','32'],x:`Le reste est ce qui est ajouté après le produit, et 2 < 6.`}},
+ {h:`La division euclidienne`,b:`<p>Elle se fait avec des nombres entiers, quand le résultat doit être entier. Le <b>reste</b> ne peut pas être partagé, et il est toujours <b>plus petit que le diviseur</b>.</p><div class="key">dividende = diviseur × quotient + reste<br>32 = 6 × 5 + 2</div><p>Un établissement scolaire doit répartir 722 élèves dans des classes d’environ 24 élèves. Comment peut-il organiser les classes pour accueillir tous les élèves ?</p><p>On effectue la division euclidienne de 722 par 24 : 722 = 24 × 30 + 2. On peut former 30 classes de 24 élèves, mais il reste 2 élèves à répartir.</p><p>En ajoutant un élève dans chacune de deux classes, on obtient <b>28 classes de 24 élèves et 2 classes de 25 élèves</b>.</p>`,
+  k:{y:'mcq',q:`Dans 47 = 8 × 5 + 7, quel est le reste ?`,c:['7','5','8','47'],x:`Le reste est ce qui est ajouté après le produit : ici, 7. On vérifie que 7 < 8.`}},
  {h:`Partition ou quotition ?`,b:`<p>Le même calcul peut avoir deux sens :</p><div class="key"><b>Quotition</b> (le nombre de parts) : On range 75 œufs en chocolat dans des boîtes de 6. Combien de boîtes pleines obtient-on ? → 12 boîtes, il reste 3 œufs.</div><div class="key"><b>Partition</b> (la valeur d'une part) : 6 enfants se partagent équitablement 75 œufs. Combien d'œufs chaque enfant reçoit-il ? → 12 œufs chacun, il en reste 3.</div><p>Moyen mnémotechnique : on retrouve « <b>part</b> » dans partition, « <b>quantité</b> » dans quotition.</p>`,
   k:{y:'mcq',q:`« Un fleuriste reçoit 72 roses. Combien de bouquets de 9 roses peut-il faire ? » Que cherche-t-on ?`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`On connaît la taille d'une part (9 roses), on cherche combien de parts.`}},
  {h:`La progression à l'école`,b:`<ol><li>Division euclidienne par un nombre à 1 chiffre (attention à la présentation du résultat).</li><li>Par un nombre à 2 chiffres ou plus, avec des zéros intercalés.</li><li>Division décimale d'un entier par un entier : quotient exact ou approché.</li><li>Division d'un décimal par un entier, puis par un décimal.</li></ol>`,
@@ -7040,7 +7040,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.19',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.20',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
