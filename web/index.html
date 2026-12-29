@@ -870,7 +870,7 @@ const L=[
  {y:'pairs',q:`Associe chaque écriture à celle qui lui est égale.`,p:[['2,5','[25/10]'],['0,07','[7/100]'],['3,04','[304/100]'],['1,6','[16/10]']],x:`Repère le rang du dernier chiffre après la virgule. Par exemple, dans 3,04 le 4 est le chiffre des centièmes : 3,04 = 304/100. Nombre de chiffres après la virgule = nombre de zéros au dénominateur.`}
  ]}
 ];
-const BOSS={id:'B1',t:'Bilan de la période 1',s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'};
+const BOSS={id:'B1',t:'Bilans de la période 1',s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'};
 const SKILLS=[
  ['Nombres entiers et décimaux',['Expliquer notre système décimal et de position','Connaître le nom et la valeur de chaque chiffre','Trouver le nombre de centaines, de dizaines, de dixièmes…','Utiliser un tableau de numération','Lire et écrire les nombres en chiffres et en lettres','Décomposer (additive et multiplicative) et recomposer']],
  ['Fractions',['Reconnaître une situation fractionnaire','Écrire et nommer une fraction','Distinguer fractions = 1, < 1, > 1','Reconnaître une fraction égale à un entier','Décomposer en entier + fraction < 1']],
@@ -1050,7 +1050,7 @@ const L2=[
  {y:'in',q:`Place R(10/4), U(3/4), E(8/4), S(1/2), P(1 + 1/4) sur une droite. Quel mot lis-tu de gauche à droite ?`,a:['SUPER'],x:`S (0,5) · U (0,75) · P (1,25) · E (2) · R (2,5).`}
  ]}
 ];
-const BOSS2={id:'B2',t:'Bilan de la période 2',s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'};
+const BOSS2={id:'B2',t:'Bilans de la période 2',s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'};
 const SKILLS2=[
  ['Ordre et repérage',['Comparer deux entiers ou deux décimaux avec le bon signe','Comparer deux grandeurs d\'unités différentes','Ranger dans l\'ordre croissant ou décroissant','Encadrer un nombre (unité, dizaine, dixième…)','Intercaler un nombre, compléter une suite','Lire et placer un nombre sur une droite graduée']],
  ['Valeurs approchées',['Donner une valeur approchée par défaut ou par excès','Arrondir un entier ou un décimal']],
@@ -1275,7 +1275,7 @@ const L3=[
  {y:'tf',q:`Diviser par 0,1 revient à multiplier par 10.`,a:true,x:`12 : 0,1 = 120.`}
  ]}
 ];
-const BOSS3={id:'B3',t:'Bilan de la période 3',s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'};
+const BOSS3={id:'B3',t:'Bilans de la période 3',s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'};
 const SKILLS3=[
  ['Addition et soustraction',['Connaître le vocabulaire : somme, différence, terme','Calculer astucieusement avec les compléments','Donner un ordre de grandeur','Poser une addition ou une soustraction de décimaux']],
  ['Multiplication',['Comprendre le sens de la multiplication, connaître facteur et produit','Savoir ses tables à l\'endroit et à l\'envers','Multiplier par 10, 100, 1 000 et par 0,1 ; 0,01…','Poser une multiplication d\'entiers et de décimaux']],
@@ -6806,8 +6806,7 @@ PERIODS.push({key:'y2g4',y:1,tr:'g',n:4,t:'Solides et volumes',
 /* @@PERIODS-END@@ */
 // niveaux de formation et parcours : y (0 = initiation, 1 = approfondissement), tr ('n' numération, 'g' géométrie et mesures)
 P.forEach((pp,i)=>{pp.y=0;pp.tr='n';pp.n=i+1;pp.gen=i;pp.skills=pp.skills.map(([g,list],gi)=>[g,list.map((t,si)=>[t,SKMAP[i][gi][si]])])});
-PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{const p=P.length;P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills:x.skills,sk:x.key,bank:x.bilan,boss:{id:'B-'+x.key,t:'Bilan de la période '+x.n,s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'}});x.levels.forEach(l=>{l.p=p;L.push(l);if(l.pp)PP[l.id]=l.pp})});
-P.forEach(pp=>{pp.boss.s='Bilan partiel ou bilan final · '+(pp.bank?pp.bank.length:BILAN_N)+' questions'});
+PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{const p=P.length;P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills:x.skills,sk:x.key,bank:x.bilan,boss:{id:'B-'+x.key,t:'Bilans de la période '+x.n,s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'}});x.levels.forEach(l=>{l.p=p;L.push(l);if(l.pp)PP[l.id]=l.pp})});
 const YN=['Initiation','Approfondissement'],YS=['CM1–CM2','6e–5e'],TN={n:'Numération',g:'Géométrie et mesures'};
 const pLab=p=>YN[P[p].y]+' · '+TN[P[p].tr]+' · '+P[p].k;
 const prevP=p=>P.findIndex(q=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n-1);
@@ -7011,7 +7010,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.9',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.10',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7063,7 +7062,7 @@ function home(){
    '<span class="tx"><b>'+esc(l.t)+'</b><small>'+esc(l.s)+'</small></span>'+
    '<span class="st">'+(ps?stx(o.best):c?'<em>'+(o.cours?'Atelier':'Commencer')+'</em>':(op&&o.best?'<small>'+Math.round(o.best*100)+' %</small>':''))+'</span></button>'}).join('');
   const bo=lv(pp.boss.id),bop=bossOpen(p),bps=bo.best>=PASS,bc=bop&&!bps&&!(cur>=0&&L[cur].p<=p),k='b'+p;
-  const boss='<button class="lvl boss'+(bps?' pass':'')+(bc?' cur':'')+(nu===k?' new':'')+'" data-a="open" data-i="'+k+'" style="--c:'+pp.boss.c+';--d:'+pp.boss.d+';--n:'+(n++)+'" aria-label="'+esc(pp.boss.t)+(bop?'':' (verrouillé)')+'"><span class="gr"><i>★</i></span><span class="ic">'+I.trophy+'</span><span class="tx"><b>'+esc(pp.boss.t)+'</b><small>'+esc(pp.boss.s)+' · 80 % pour valider</small></span><span class="st">'+(bps?stx(bo.best):bc?'<em>Go !</em>':'')+'</span></button>';
+  const boss='<button class="lvl boss'+(bps?' pass':'')+(bc?' cur':'')+(nu===k?' new':'')+'" data-a="open" data-i="'+k+'" style="--c:'+pp.boss.c+';--d:'+pp.boss.d+';--n:'+(n++)+'" aria-label="'+esc(pp.boss.t)+(bop?'':' (verrouillé)')+'"><span class="gr"><i>★</i></span><span class="ic">'+I.trophy+'</span><span class="tx"><b>'+esc(pp.boss.t)+'</b><small>'+esc(pp.boss.s)+'</small></span><span class="st">'+(bps?stx(bo.best):bc?'<em>Go !</em>':'')+'</span></button>';
   return '<section class="unit'+(open?'':' off')+'" style="animation-delay:'+(pp.n*.1)+'s"><div style="flex:1"><small>'+YN[pp.y]+' · '+pp.k+'</small><h2>'+esc(pp.t)+'</h2><div class="pbar"><i data-w="'+(done/tot)+'" style="width:0"></i></div></div><div class="big">'+done+'<small>/'+tot+'</small></div></section><div class="track">'+rows+boss+'</div>'}).join('');
  const wr=S.wrong.filter(getQ).length;
  $('#app').innerHTML='<main>'+
