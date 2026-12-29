@@ -627,6 +627,8 @@ const bab=n=>{const t=Math.floor(n/10),u=n%10;let s='',x=4;
  for(let i=0;i<t;i++){s+='<path d="M'+(x+18)+' 8L'+x+' 30L'+(x+18)+' 52" fill="none" stroke="#22284a" stroke-width="6" stroke-linejoin="round"/><path d="M'+(x+18)+' 8L'+(x+8)+' 30L'+(x+18)+' 52Z" fill="#22284a"/>';x+=20}
  x+=8;for(let i=0;i<u;i++){const col=i%3,row=Math.floor(i/3);s+='<path d="M'+(x+col*16)+' '+(4+row*20)+'h14l-7 8z" fill="#22284a"/><path d="M'+(x+col*16+7)+' '+(10+row*20)+'v8" stroke="#22284a" stroke-width="4"/>'}
  x+=Math.min(u,3)*16;return '<svg height="70" viewBox="0 0 '+(x+6)+' 64" width="'+((x+6)*1.1)+'">'+s+'</svg>'};
+// Écriture sexagésimale : chaque paquet de signes occupe un rang distinct.
+const babPacks=(paquets,legende=false)=>'<div style="display:flex;align-items:flex-start;justify-content:center;gap:clamp(18px,5vw,36px);max-width:100%" role="img" aria-label="'+paquets.map((n,i)=>'Paquet '+(i+1)+' : '+Math.floor(n/10)+' chevron(s), '+(n%10)+' clou(s)').join(' ; ')+'">'+paquets.map((n,i)=>'<div class="cap" style="min-width:0">'+bab(n)+(legende?'<small>'+((i===0&&paquets.length===2)?'Soixantaines':'Unités')+'</small>':'')+'</div>').join('')+'</div>';
 const train=()=>{let s='<svg width="100%" viewBox="0 0 560 90" style="max-width:560px"><path d="M0 78h560" stroke="#9aa1c0" stroke-width="3"/>';
  for(let i=0;i<6;i++){const x=8+i*92,last=i===5;s+='<rect x="'+x+'" y="18" width="84" height="50" rx="10" fill="'+(last?'#ffd166':'#ff8a3d')+'" stroke="#22284a" stroke-width="2.5"/><rect x="'+(x+10)+'" y="28" width="26" height="16" rx="3" fill="#fff"/><rect x="'+(x+48)+'" y="28" width="26" height="16" rx="3" fill="#fff"/><circle cx="'+(x+20)+'" cy="72" r="7" fill="#22284a"/><circle cx="'+(x+64)+'" cy="72" r="7" fill="#22284a"/><text x="'+(x+42)+'" y="62" text-anchor="middle" font-family="Lexend" font-weight="900" font-size="13" fill="#22284a">'+(last?'54':'100')+'</text>'}
  return s+'<text x="372" y="12" font-family="Lexend" font-weight="800" font-size="13" fill="#6b7194">… 12 voitures pleines + 1</text></svg>'};
@@ -689,8 +691,9 @@ const L=[
   k:{y:'in',q:`Combien d'entailles sont gravées ?`,v:()=>tally(8),a:['8'],x:`Un paquet de 5 (4 traits barrés) et 3 traits : 8.`}},
  {h:`Les Babyloniens et les calculi`,b:`<p>En Mésopotamie (l'actuel Irak), 3 000 ans avant notre ère, les Babyloniens comptaient bétail et récoltes avec de petits cailloux dans des vases d'argile. Ces cailloux s'appelaient <b>calculi</b> : c'est l'origine du mot <b>calcul</b>.</p><p>Puis ils ont écrit sur des <b>tablettes d'argile</b> avec un roseau taillé en pointe, le <b>calame</b>. Les signes ont la forme de clous : c'est l'écriture <b>cunéiforme</b>. Ces tablettes, grandes comme une carte de visite, sont couvertes de centaines de signes minuscules. Beaucoup sont exposées au musée du Louvre.</p><div class="key"><b>Le savais-tu ?</b> Ils comptaient en <b>base 60</b>. Nos heures en viennent : 1 h = 60 min, 1 min = 60 s.</div>`,
   k:{y:'in',q:`Combien de secondes y a-t-il dans une heure ?`,a:['3600'],x:`60 min × 60 s = 3 600 secondes.`}},
- {h:`Deux signes seulement`,b:`<p>Jusqu'à 59, les Babyloniens n'ont que <b>deux signes</b> : le <b>chevron</b>, qui vaut 10, et le <b>clou</b>, qui vaut 1. On les répète autant que nécessaire.</p><div class="vis">${bab(35)}<b style="font-size:22px">3 chevrons + 5 clous = 35</b></div><p>Au-delà de 60, on fait des <b>paquets</b> séparés par un espace. La valeur du 1er paquet est <b>multipliée par 60</b>.</p><div class="key">Paquet « 1 » puis paquet « 12 » : 1 × 60 + 12 = <b>72</b><br>Paquet « 10 » puis paquet « 22 » : 10 × 60 + 22 = <b>622</b></div>`,
-  k:{y:'mcq',q:`Quel nombre est écrit ici ?`,v:()=>bab(52),c:['52','25','7','502'],x:`5 chevrons (5 × 10) et 2 clous : 52.`}},
+ {h:`Deux signes seulement`,b:`<p>Jusqu'à 59, les Babyloniens n'ont que <b>deux signes</b> : le <b>chevron</b>, qui vaut 10, et le <b>clou</b>, qui vaut 1. On les répète autant que nécessaire.</p><div class="vis">${bab(35)}<b style="font-size:22px">3 chevrons + 5 clous = 35</b></div><p>Au-delà de 59, on regroupe les signes en <b>paquets bien séparés par un espace</b>. Pour un nombre à deux paquets, celui de gauche indique le nombre de <b>soixantaines</b> (on multiplie sa valeur par 60), et celui de droite le nombre d'<b>unités restantes</b> (moins de 60).</p><div class="key">Un clou à gauche vaut 60, alors qu'un clou à droite vaut 1 : la valeur du signe dépend de sa position.</div><div class="vis"><div class="cap">${babPacks([1,12],true)}<b>1 × 60 + 12 = 72</b></div><div class="cap">${babPacks([2,15],true)}<b>2 × 60 + 15 = 135</b></div><div class="cap">${babPacks([10,22],true)}<b>10 × 60 + 22 = 622</b></div></div><p>Dans le dernier exemple, le chevron du premier paquet représente 10 soixantaines, soit 600 ; le second paquet représente 22 unités. On obtient 622.</p>`,
+  k:{y:'mcq',q:`Quel nombre est écrit en numération babylonienne ?`,v:()=>babPacks([3,24]),c:['204','27','1 443','324'],x:`Le premier paquet représente 3 soixantaines, et le second 24 unités : 3 × 60 + 24 = 204.`},
+  cons:{y:'mcq',q:`Quel nombre représentent ces deux nouveaux paquets babyloniens ?`,v:()=>babPacks([2,31]),c:['151','33','1 862','231'],x:`Le premier paquet représente 2 soixantaines, et le second 31 unités : 2 × 60 + 31 = 151.`}},
  {h:`Les Égyptiens : un système additif`,b:`<p>Les Égyptiens écrivent sur du <b>papyrus</b>. Leurs mathématiques sont utilitaires : calculer des surfaces, gérer les récoltes.</p><p>Ils utilisent des <b>hiéroglyphes</b> tirés de la nature du Nil :</p><div class="vis" style="gap:8px">${[['bâton','1'],['anse','10'],['corde','100'],['lotus','1 000'],['doigt','10 000'],['têtard','100 000']].map(([a,b])=>'<div class="glyph"><b>'+b+'</b><span>'+a+'</span></div>').join('')}</div><p>Leur système est déjà <b>décimal</b>, mais <b>additif</b> : on répète chaque symbole puis on additionne. 1 têtard, 4 lotus, 5 cordes, 2 anses et 7 bâtons : 100 000 + 4 000 + 500 + 20 + 7 = <b>104 527</b>.</p><div class="warn">Inconvénient : beaucoup de symboles (27 pour écrire 999 !) et pas de zéro.</div>`,
   k:{y:'in',q:`En notation égyptienne, que vaut ∩∩∩ |||| (3 anses, 4 bâtons) ?`,a:['34'],x:`3 × 10 + 4 × 1 = 34.`}},
  {h:`Les chiffres romains`,b:`<p>Utilisée à partir de 500 av. J.-C. et jusqu'à la fin du Moyen Âge, on la retrouve encore sur les horloges, pour les <b>siècles</b> et les <b>rois</b> (Louis XIV). <b>7 symboles</b> :</p><div class="vis" style="gap:8px">${[['I',1],['V',5],['X',10],['L',50],['C',100],['D',500],['M',1000]].map(([a,b])=>'<div class="glyph"><b>'+a+'</b><span>'+b+'</span></div>').join('')}</div><p>On écrit de gauche à droite, par valeurs décroissantes, et on <b>additionne</b> : XXIII = 10 + 10 + 3 = 23.</p>`,
@@ -707,7 +710,7 @@ const L=[
  {y:'mcq',q:`En quelle base les Babyloniens comptaient-ils ?`,c:['60','10','20','5'],x:`La base 60, que l'on retrouve dans les heures, minutes et secondes.`},
  {y:'mcq',q:`D'où vient le mot « calcul » ?`,c:[`Des petits cailloux appelés calculi`,`D'un dieu romain`,`Du calame des scribes`,`Du mot arabe pour zéro`],x:`Les calculi étaient les petits cailloux utilisés pour compter.`},
  {y:'in',q:`Quel nombre est écrit en babylonien ?`,v:()=>bab(44),a:['44'],x:`4 chevrons (40) et 4 clous (4) : 44.`},
- {y:'in',q:`En base 60, que vaut un 1er paquet « 10 » suivi d'un paquet « 22 » ? Écris le nombre en chiffres.`,a:['622'],x:`10 × 60 + 22 = 600 + 22 = 622.`},
+ {y:'in',q:`Quel nombre est représenté par ces deux paquets en numération babylonienne ?`,v:()=>babPacks([4,17]),a:['257'],n:257,x:`Le paquet de gauche représente 4 soixantaines et celui de droite 17 unités : 4 × 60 + 17 = 257.`},
  {y:'mcq',q:`Quel type de système est la numération égyptienne ?`,c:[`additif`,`de position`,`en base 60`,`sans le chiffre 1`],x:`On répète les symboles et on additionne leurs valeurs.`},
  {y:'in',q:`Un nombre égyptien comporte 1 têtard, 4 lotus, 5 cordes, 2 anses et 8 bâtons. Quel nombre est écrit ?`,a:['104528'],x:`100 000 + 4 000 + 500 + 20 + 8 = 104 528.`},
  {y:'in',q:`Combien vaut XVI ?`,a:['16'],x:`X + V + I = 10 + 5 + 1 = 16.`},
@@ -7033,7 +7036,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.14',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.15',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7188,7 +7191,7 @@ function consComplement(q,seed){
 }
 // Variantes explicites pour les notions de base et leurs exercices types.
 const consDirect={
- L1:{5:2,6:5,7:6,8:9,10:12},
+ L1:{6:5,7:6,8:9,10:12},
  L2:{4:2,8:15,10:6,11:13},
  L3:{5:3,9:11},
  L4:{7:10},
