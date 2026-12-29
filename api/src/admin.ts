@@ -41,7 +41,7 @@ export function progression(niveauxParProfil: unknown) {
         if (score >= .85) total.bilans++;
       } else {
         if (valeur.cours === true) total.cours++;
-        if (score >= 1) total.ateliers++;
+        if (score >= .85) total.ateliers++;
       }
     }
   }

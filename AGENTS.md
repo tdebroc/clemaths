@@ -33,7 +33,7 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 
 **Atelier**
 - Il ne s'ouvre **qu'après le cours**.
-- Il se réussit à **100 %** (`PASS_AT`).
+- Il se réussit à **85 %** de bonnes réponses au minimum (`PASS_AT`).
 
 **Bilan partiel**
 - Le parent coche **au moins 4 notions** (`PART_MIN`) d'une période.

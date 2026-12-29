@@ -286,7 +286,7 @@ describe('administration', () => {
     await profilDe('bob');
     await appel('PUT', `/api/v1/profils/${p}/etat`, 'alice', {
       version: 0,
-      etat: { lv: { L1: { cours: true, best: 1 }, B1: { best: .85 },
+      etat: { lv: { L1: { cours: true, best: .85 }, L2: { best: .849 }, B1: { best: .85 },
         'y2n1-1': { cours: true, best: .9 }, 'B-y2n1': { best: .84 }, inconnu: { best: 1 } }, secret: 'ne pas transmettre' },
     });
     await appel('POST', `/api/v1/profils/${p}/tentatives`, 'alice', { tentatives: [tentative()] });
@@ -300,7 +300,7 @@ describe('administration', () => {
       const a = d.comptes.find((c: { email: string }) => c.email === 'alice@exemple.fr');
       const b = d.comptes.find((c: { email: string }) => c.email === 'bob@exemple.fr');
       assert.deepEqual(a.initiation, { cours: 1, ateliers: 1, bilans: 1 });
-      assert.deepEqual(a.approfondissement, { cours: 1, ateliers: 0, bilans: 0 });
+      assert.deepEqual(a.approfondissement, { cours: 1, ateliers: 1, bilans: 0 });
       assert.equal(a.activites, 1);
       assert.deepEqual(b.initiation, { cours: 0, ateliers: 0, bilans: 0 });
       assert.equal(b.activites, 0);
@@ -317,7 +317,7 @@ describe('administration', () => {
     const eh = new Set([empreinteEmail('admin@exemple.fr')]);
     assert.ok(estAdmin({ uid: 'x', email: ' ADMIN@exemple.fr ', emailVerifie: true, fournisseur: 'google.com' }, eh));
     assert.ok(!estAdmin({ uid: 'x', email: 'admin@exemple.fr', emailVerifie: false, fournisseur: 'google.com' }, eh));
-    assert.deepEqual(progression([null, { L1: { cours: 'true', best: 2 }, B1: { best: .849 }, 'y2g1-1': { cours: true, best: 1 } }]), {
+    assert.deepEqual(progression([null, { L1: { cours: 'true', best: 2 }, B1: { best: .849 }, 'y2g1-1': { cours: true, best: .85 }, 'y2g1-2': { best: .849 } }]), {
       initiation: { cours: 0, ateliers: 0, bilans: 0 },
       approfondissement: { cours: 1, ateliers: 1, bilans: 0 },
     });
