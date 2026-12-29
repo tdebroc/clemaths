@@ -633,6 +633,24 @@ const train=()=>{let s='<svg width="100%" viewBox="0 0 560 90" style="max-width:
 // tableau de numération : heads, cells, comma (index 1re colonne décimale), groups (noms des classes, 3 colonnes chacune)
 // tableau d'opération : plusieurs lignes, signe à gauche, dernière ligne = résultat
 const tableOp=(heads,rows,groups)=>'<div class="scroll"><table class="num op">'+(groups?'<tr><th class="sg"></th>'+groups.map(g=>'<th class="g" colspan="3">'+g+'</th>').join('')+'</tr>':'')+'<tr><th class="sg"></th>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr'+(i===rows.length-1?' class="tot"':'')+'><td class="sg">'+(r[0]||'')+'</td>'+r.slice(1).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+// Matériel de numération : pavés en perspective, subdivisés en cubes unités.
+const b10dims=[[10,10,10,'#2bb673','#74d7a2','#219861','grand cube','grands cubes'],[10,10,1,'#4a8fdb','#8cc3ff','#366bb1','plaque','plaques'],[1,10,1,'#f28a3b','#ffc18c','#cf6a25','bûchette','bûchettes'],[1,1,1,'#ffd34d','#ffe99b','#d6a320','cube unité','cubes unités']];
+function b10piece(kind,x,y){
+ const [w,h,d,face,top,side]=b10dims[kind],u=8,W=w*u,H=h*u,dx=d*3,dy=d*2.2,stroke='#34415c';
+ let out='<g transform="translate('+x+' '+y+')"><path d="M0 0 L'+dx+' '+(-dy)+' L'+(W+dx)+' '+(-dy)+' L'+W+' 0 Z" fill="'+top+'" stroke="'+stroke+'" stroke-width="1"/><path d="M'+W+' 0 L'+(W+dx)+' '+(-dy)+' V'+(H-dy)+' L'+W+' '+H+' Z" fill="'+side+'" stroke="'+stroke+'" stroke-width="1"/><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="'+face+'" stroke="'+stroke+'" stroke-width="1"/>';
+ let grid='';
+ for(let i=1;i<w;i++){const a=i*u;grid+='M'+a+' 0V'+H+'M'+a+' 0l'+dx+' '+(-dy)}
+ for(let i=1;i<h;i++){const a=i*u;grid+='M0 '+a+'H'+W+'M'+W+' '+a+'l'+dx+' '+(-dy)}
+ for(let i=1;i<d;i++){const a=i*3,b=i*2.2;grid+='M'+a+' '+(-b)+'h'+W+'M'+(W+a)+' '+(-b)+'v'+H}
+ return out+'<path d="'+grid+'" fill="none" stroke="'+stroke+'" stroke-width=".55" opacity=".58"/></g>';
+}
+function b10group(kind,count,legend=false){
+ const [w,h,d,,, ,sing,plur]=b10dims[kind],W=w*8+d*3,H=h*8+d*2.2,cols=Math.min(count,kind<2?2:kind===2?6:8),rows=Math.ceil(count/cols),gap=kind<2?11:kind===2?8:9,width=cols*W+(cols-1)*gap+8,height=rows*H+(rows-1)*gap+8;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" width="'+width+'" style="max-width:100%;height:auto" role="img" aria-label="'+count+' '+(count===1?sing:plur)+'">';
+ for(let j=0;j<count;j++)svg+=b10piece(kind,4+(j%cols)*(W+gap),4+d*2.2+Math.floor(j/cols)*(H+gap));
+ return '<div class="cap" style="flex:0 1 auto;max-width:100%">'+svg+'</svg>'+(legend?'<b>'+sing+' = '+['1 000','100','10','1'][kind]+'</b>':'')+'</div>';
+}
+const b10show=(counts,legend=false)=>counts.map((n,k)=>n?b10group(k,n,legend):'').join('');
 const table=(heads,cells,comma,groups)=>'<div class="scroll"><table class="num">'+(groups?'<tr>'+groups.map(g=>'<th class="g" colspan="3">'+g+'</th>').join('')+'</tr>':'')+'<tr>'+heads.map((h,i)=>'<th'+(i>=comma?' class="k"':'')+'>'+h+'</th>').join('')+'</tr><tr>'+cells.map((c,i)=>'<td'+(i===comma?' class="v"':'')+'>'+c+'</td>').join('')+'</tr></table></div>';
 const ruler=(units,parts,upto,col='#ffb703')=>{const W=Math.min(560,units*parts*14+40),step=(W-40)/(units*parts);let s='<svg width="100%" viewBox="0 0 '+W+' 80" style="max-width:'+W+'px">';
  s+='<rect x="20" y="22" width="'+(upto*step).toFixed(1)+'" height="16" rx="4" fill="'+col+'"/><path d="M20 30H'+(W-20)+'" stroke="#22284a" stroke-width="3"/>';
@@ -709,6 +727,9 @@ const L=[
   k:{y:'tf',q:`« 8 » peut être à la fois un chiffre et un nombre.`,a:true,x:`8 est un chiffre (un signe) et aussi un nombre d'un seul chiffre.`}},
  {h:`Un système décimal et de position`,b:`<div class="key">Notre système de numération est un système <b>décimal</b> et <b>de position</b>.</div><p><b>Décimal</b> : on effectue des groupements par 10.</p><ul><li>10 unités = 1 dizaine ;</li><li>10 dizaines = 1 centaine ;</li><li>10 centaines = 1 millier ;</li><li>10 milliers = 1 dizaine de mille, et ainsi de suite.</li></ul><p><b>De position</b> : la valeur d'un chiffre dépend de la place qu'il occupe dans le nombre.</p><div class="vis">${table(['milliers','centaines','dizaines','unités'],['4','2','5','6'],99)}</div><p>Dans <b>4 256</b> :</p><ul><li>Quelle est la place du chiffre 2 ? C'est le chiffre des <b>centaines</b>.</li><li>Quelle est sa valeur ? 2 × 100 = <b>200</b>.</li><li>Le chiffre 5 est celui des dizaines : sa valeur est 5 × 10 = <b>50</b>.</li></ul><div class="key">Dans 5 350, le premier 5 est le chiffre des milliers (valeur 5 000), tandis que le second 5 est le chiffre des dizaines (valeur 50). Le même chiffre peut avoir des valeurs différentes.</div>`,
   k:{y:'mcq',q:`Dans 68 471, quelle est la position du chiffre 8 et quelle est sa valeur ?`,c:[`Milliers : 8 000`,`Centaines : 800`,`Dizaines de mille : 80 000`,`Unités : 8`],x:`Le 8 est à la place des milliers : 8 × 1 000 = 8 000.`}},
+ {h:`Visualisation et manipulation des nombres`,b:`<p>Manipuler et visualiser les nombres avec des cubes et des bûchettes permet à l'élève de passer du <b>concret à l'abstrait</b> en donnant un sens physique à la valeur des chiffres.</p><div class="vis">${b10show([1,1,1,1],true)}</div><p>Pour représenter un nombre en base 10, on associe :</p><ul><li><b>1 cube unité = 1</b> ;</li><li><b>1 bûchette (ou barre) = 10 unités</b> ;</li><li><b>1 plaque = 100 unités</b> (10 bûchettes) ;</li><li><b>1 grand cube = 1 000 unités</b> (10 plaques).</li></ul><p>Voici par exemple <b>2 plaques, 3 bûchettes et 4 cubes unités</b> :</p><div class="vis">${b10show([0,2,3,4])}</div><div class="key">(2 × 100) + (3 × 10) + 4 = <b>234</b>.</div><p>Proposez à votre enfant de construire des nombres avec ce matériel, puis de les écrire en chiffres.</p>`,
+  k:{y:'in',q:`Quel nombre est représenté par ces cubes, plaques et bûchettes ?`,v:()=>b10show([1,2,4,3]),a:['1243'],n:1243,x:`1 grand cube = 1 000 ; 2 plaques = 200 ; 4 bûchettes = 40 ; 3 cubes unités = 3. 1 000 + 200 + 40 + 3 = 1 243.`},
+  cons:{y:'in',q:`Quel nombre est représenté par ce nouveau matériel de numération ?`,v:()=>b10show([1,3,2,5]),a:['1325'],n:1325,x:`1 grand cube = 1 000 ; 3 plaques = 300 ; 2 bûchettes = 20 ; 5 cubes unités = 5. 1 000 + 300 + 20 + 5 = 1 325.`}},
  {h:`Les classes du tableau de numération`,b:`<p>Pour lire facilement, on groupe les chiffres <b>par 3</b> en partant des unités. Chaque groupe est une <b>classe</b> (unités, mille, millions, milliards), elle-même formée de centaines, dizaines et unités.</p><div class="vis">${table(['c','d','u','c','d','u','c','d','u','c','d','u'],['','','2','4','5','5','3','3','4','8','4','9'],99,['milliards','millions','mille','unités'])}</div><p style="text-align:center"><b>2 milliards 455 millions 334 mille 849</b></p><p>On lit chaque classe suivie de son nom : mille, millions, milliards… mais <b>on ne prononce pas</b> le mot « unités ». Apprenez à tracer ce tableau rapidement sur un brouillon.</p>`,
   k:{y:'mcq',q:`Comment faut-il écrire 1049568793 pour bien le lire ?`,c:['1 049 568 793','104 956 879 3','10 4956 8793','1049 568 793'],x:`On groupe par 3 en partant de la droite.`}},
  {h:`Lire à voix haute`,b:`<p>Entraînez-vous à lire ces nombres à voix haute, puis appuyez sur <b>Écouter</b> pour vérifier :</p><div class="reads">${['453 205','3 610 050','46 500 325','21 458 056 030'].map(n=>'<button class="read" data-a="say" data-t="'+n.replace(/ /g,'')+'">'+sp()+'<b>'+n+'</b></button>').join('')}</div><p>Habituez l'enfant aux nombres avec des <b>zéros</b> : ce sont eux qui piègent le plus.</p>`,
@@ -7012,7 +7033,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.13',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.14',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7109,8 +7130,8 @@ const closeSheet=()=>{$('#layer').innerHTML=''};
 /* ---------- cours ---------- */
 // Les indices des vérifications réussies restent dans la progression du niveau.
 // Un cours terminé avant cette fonctionnalité a nécessairement déjà validé ses questions.
-// L2 : la nouvelle fiche 3 possède une clé inédite ; les anciennes gardent leurs clés de validation.
-const lessonKey=(l,step)=>l.id==='L2'?(step===2?14:step>2?step-1:step):step;
+// L2 : les fiches ajoutées 3 et 4 ont des clés inédites ; les anciennes gardent leurs clés de validation.
+const lessonKey=(l,step)=>l.id==='L2'?(step===2?14:step===3?15:step>3?step-2:step):step;
 const lessonValidated=(l,step)=>{const o=lv(l.id);return !!(o.cours||(Array.isArray(o.coursOk)&&o.coursOk.includes(lessonKey(l,step))))};
 function rememberLesson(l,step){const o=lv(l.id),key=lessonKey(l,step);if(!Array.isArray(o.coursOk))o.coursOk=[];if(!o.coursOk.includes(key))o.coursOk.push(key);save()}
 // Consolidation du cours : privilégier un exercice analogue déjà corrigé.
@@ -7273,15 +7294,15 @@ function consCalculated(q){
  return null;
 }
 function consolidationQuestion(l,step){
- const q=l.lesson[step].k,explicit=consExtra[l.id]?.[step],index=consDirect[l.id]?.[step];
- return explicit||(index!=null?l.quiz[index]:null)||consCalculated(q)||consAnalog(l,step)||consComplement(q,Array.from(l.id).reduce((n,c)=>n+c.charCodeAt(0),step));
+ const f=l.lesson[step],q=f.k,previous=l.id==='L2'&&step>3?step-1:step,explicit=f.cons||consExtra[l.id]?.[previous],index=consDirect[l.id]?.[previous];
+ return explicit||(index!=null?l.quiz[index]:null)||consCalculated(q)||consAnalog(l,step)||consComplement(q,Array.from(l.id).reduce((n,c)=>n+c.charCodeAt(0),previous));
 }
 const consHas=(o,field,key)=>Array.isArray(o[field])&&o[field].includes(key);
 function consSave(l,step,field){const o=lv(l.id),key=lessonKey(l,step);if(!Array.isArray(o[field]))o[field]=[];if(!o[field].includes(key))o[field].push(key);save()}
 const consPending=(l,step)=>consHas(lv(l.id),'coursAConsolider',lessonKey(l,step));
 const consActive=(l,step)=>!lessonValidated(l,step)&&consPending(l,step)&&consHas(lv(l.id),'coursPremierEssaiOk',lessonKey(l,step));
 function lessonPrev(){if(!R||R.mode!=='lesson'||R.step<=0)return;R.step--;sfx('page');drawLesson()}
-function lesson(i){stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{},lessonLayout:2};drawLesson()}
+function lesson(i){stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{},lessonLayout:3};drawLesson()}
 function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
  const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,done=!!c.k&&lessonValidated(l,R.step),consolidation=!!c.k&&consActive(l,R.step),k=consolidation?consolidationQuestion(l,R.step):c.k;R.consolidationShown=consolidation;R.pick=null;R.checked=done;R.redo=false;R.cur=done?null:k;
@@ -7593,8 +7614,8 @@ function acResume(){
  let d=null;try{d=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}
  localStorage.removeItem(RKEY);if(!d||!d.R||Date.now()-d.t>3*36e5||(R&&R.mode!=='done'))return false;
  try{const r=d.R;R=r;
-  // Reprise d'un ancien lien de connexion après l'insertion de la fiche L2.
-  if(r.mode==='lesson'&&L[r.i]?.id==='L2'&&r.lessonLayout!==2){if(r.step>=2)r.step++;if(r.gateStep>=2)r.gateStep++;r.tried=Object.fromEntries(Object.entries(r.tried||{}).map(([k,v])=>[+k>=2?+k+1:+k,v]));r.lessonLayout=2}
+  // Reprise d'un ancien lien de connexion après les deux insertions de fiches L2.
+  if(r.mode==='lesson'&&L[r.i]?.id==='L2'&&r.lessonLayout!==3){const seuil=r.lessonLayout===2?3:2,decalage=r.lessonLayout===2?1:2;const translate=j=>j>=seuil?j+decalage:j;if(r.step!=null)r.step=translate(r.step);if(r.gateStep!=null)r.gateStep=translate(r.gateStep);for(const field of ['tried','consTried'])if(r[field])r[field]=Object.fromEntries(Object.entries(r[field]).map(([k,v])=>[translate(+k),v]));r.lessonLayout=3}
   const p=resP();if(r.qs)r.qs=r.qs.map(x=>decI(x,p)).filter(Boolean);if(r.miss)r.miss=r.miss.map(x=>decQ(x,p)).filter(Boolean);
   if(r.mode==='lesson'?(!r.gateConsolidation&&r.step>=L[r.i].lesson.length-1):r.at>=r.qs.length-1){R=null;return false}
   acNext();return true}catch(e){R=null;return false}
