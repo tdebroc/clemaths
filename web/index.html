@@ -1274,8 +1274,8 @@ const L3=[
 
 {id:'N6',t:'La division décimale',s:'Quotient exact ou approché, par 10, par un décimal',c:'#8b5cf6',d:'#6d3fd6',
  lesson:[
- {h:`Quotient exact ou approché`,b:`<p>La division décimale donne le quotient <b>exact</b>, ou une valeur <b>approchée</b> quand la division ne s'arrête pas.</p><div class="key">750 g de confiture dans 6 pots : 750 : 6 = <b>125 g</b> (exact, signe =)</div><div class="key">25 m de tissu en 3 parts : 25 : 3 = 8,333… ≈ <b>8,33 m</b> (approché, signe ≈)</div><p>Par défaut 8,33, par excès 8,34 : l'arrondi au centième est 8,33.</p>`,
-  k:{y:'mcq',q:`On sait que 17 : 6 = 2,833… Quelle écriture donne une valeur arrondie au centième ?`,c:['17 : 6 ≈ 2,83','17 : 6 = 2,83'],x:`Le quotient exact n'est pas égal à 2,83 : on écrit ≈ pour la valeur approchée.`}},
+ {h:`Quotient exact ou approché`,b:`<p>La division décimale donne le quotient <b>exact</b>, ou une valeur <b>approchée</b> quand la division ne s'arrête pas.</p><div class="key">750 g de confiture dans 6 pots : 750 : 6 = <b>125 g</b> (exact, signe =)</div><div class="key">25 m de tissu en 3 parts : 25 : 3 = 8,333… ≈ <b>8,33 m</b> (approché, signe ≈)</div><p>Au centième, 8,33 m est la valeur approchée <b>par défaut</b> (inférieure à la longueur exacte) et 8,34 m est la valeur approchée <b>par excès</b> (supérieure à la longueur exacte).</p>`,
+  k:{y:'mcq',q:`On sait que 17 : 6 = 2,833… Quelle écriture donne une valeur approchée par défaut au centième ?`,c:['17 : 6 ≈ 2,83','17 : 6 = 2,83'],x:`Le quotient exact n'est pas égal à 2,83 : on écrit ≈ pour la valeur approchée.`}},
  {h:`Diviser un décimal par un entier`,b:`<div class="vis">${potence('65,80','4','16,45',['-4',' 25','-24','  1 8',' -1 6','    20','   -20','     0'])}</div><ul><li>On calcule la partie entière (16) comme d'habitude.</li><li>Quand on abaisse le chiffre des <b>dixièmes</b>, on place la <b>virgule au quotient</b>.</li><li>S'il n'y a plus de chiffres, on ajoute des zéros (65,8 = 65,80) jusqu'à un reste nul.</li></ul><div class="key">65,8 : 4 = 16,45</div>`,
   k:{y:'in',q:`Calcule : 73,4 : 4`,a:['18,35'],x:`On place la virgule en abaissant les dixièmes. Le quotient exact est 18,35.`}},
  {h:`Attention aux zéros du quotient`,b:`<div class="vis">${potence('423,5','7','60,5',['-42','  03','   3 5','  -3 5','     0'])}</div><p>Après 42 − 42 = 0, on abaisse le 3 : dans 3, combien de fois 7 ? <b>0 fois</b>. On écrit 0 au quotient : c'est l'oubli le plus fréquent !</p><div class="key">423,5 : 7 = 60,5</div>`,
@@ -7040,7 +7040,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.20',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.21',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
