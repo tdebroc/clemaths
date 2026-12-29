@@ -6839,7 +6839,7 @@ PERIODS.push({key:'y2g4',y:1,tr:'g',n:4,t:'Solides et volumes',
 // niveaux de formation et parcours : y (0 = initiation, 1 = approfondissement), tr ('n' numération, 'g' géométrie et mesures)
 P.forEach((pp,i)=>{pp.y=0;pp.tr='n';pp.n=i+1;pp.gen=i;pp.skills=pp.skills.map(([g,list],gi)=>[g,list.map((t,si)=>[t,SKMAP[i][gi][si]])])});
 PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{const p=P.length;P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills:x.skills,sk:x.key,bank:x.bilan,boss:{id:'B-'+x.key,t:'Bilans de la période '+x.n,s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'}});x.levels.forEach(l=>{l.p=p;L.push(l);if(l.pp)PP[l.id]=l.pp})});
-const YN=['Initiation','Approfondissement'],YS=['CM1–CM2','6e–5e'],TN={n:'Numération',g:'Géométrie et mesures'};
+const YN=['Initiation','Approfondissement'],YS=['CM1–CM2','6ème–5ème'],TN={n:'Numération',g:'Géométrie et mesures'};
 const pLab=p=>YN[P[p].y]+' · '+TN[P[p].tr]+' · '+P[p].k;
 const prevP=p=>P.findIndex(q=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n-1);
 const nextP=p=>P.findIndex((q,k)=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n+1);
@@ -7035,12 +7035,12 @@ function hello(){
 function tabsHtml(tr){
  const yp=y=>{const ls=L.filter(l=>P[l.p].y===y),ps=P.filter(q=>q.y===y);return Math.round((ls.filter(l=>passed(l.id)).length+ps.filter(q=>passed(q.boss.id)).length)/(ls.length+ps.length)*100)};
  const trs=[...new Set(P.filter(q=>q.y===S.yr).map(q=>q.tr))];
- return (tr?'':YEARS.length>1?'<div class="yrs" role="tablist">'+YEARS.map(y=>'<button role="tab" data-a="year" data-y="'+y+'" class="'+(y===S.yr?'on':'')+'" aria-selected="'+(y===S.yr)+'">'+(yearOpen(y)?'':I.lock)+ '<span class="year-name">'+YN[y]+'<small class="year-school">'+YS[y]+'</small></span><small>'+(yearOpen(y)?yp(y)+' %':'')+'</small></button>').join('')+'</div>':'')+
+ return (tr?'':YEARS.length>1?'<div class="yrs" role="tablist">'+YEARS.map(y=>'<button role="tab" data-a="year" data-y="'+y+'" class="'+(y===S.yr?'on':'')+'" aria-selected="'+(y===S.yr)+'">'+(yearOpen(y)?'':I.lock)+ '<span class="year-name">'+YN[y]+'<small class="year-school">Niveau '+YS[y]+'</small></span><small>'+(yearOpen(y)?yp(y)+' %':'')+'</small></button>').join('')+'</div>':'')+
  (!tr?'':trs.length>1?'<div class="trs">'+trs.map(t=>'<button data-a="track" data-t="'+t+'" class="'+(t===S.tr?'on':'')+'">'+TN[t]+'</button>').join('')+'</div>':'');
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.18',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.19',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
