@@ -1310,7 +1310,7 @@ const PASS_AT=1,PASS_B=.85,BILAN_N=30,PART_MIN=4;
 const thr=id=>String(id).startsWith('B')?PASS_B:PASS_AT;
 /* ---------- périodes ---------- */
 const P=[
- {k:'Période 1',t:'Notions de base : la structure des nombres',boss:BOSS,skills:SKILLS,sk:'sk',tip:'Tracez un tableau de numération sur un brouillon : c\'est le meilleur anti-erreur.'},
+ {k:'Période 1',t:'Structure des nombres',boss:BOSS,skills:SKILLS,sk:'sk',tip:'Tracez un tableau de numération sur un brouillon : c\'est le meilleur anti-erreur.'},
  {k:'Période 2',t:'Ordre et repérage',boss:BOSS2,skills:SKILLS2,sk:'p2sk',tip:'Soulignez le premier chiffre différent, et dessinez une droite graduée au brouillon dès qu\'il faut situer un nombre.'}
 ,
  {k:'Période 3',t:'Les quatre opérations',boss:BOSS3,skills:SKILLS3,sk:'p3sk',tip:'Cherchez un ordre de grandeur avant chaque calcul, et posez les opérations sur un brouillon quadrillé.'}
@@ -7011,7 +7011,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.8',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.9',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
