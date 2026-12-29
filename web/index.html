@@ -6992,15 +6992,13 @@ function drawTop(prevXp){
 }
 
 /* ---------- accueil : le parcours ---------- */
-const tips=['Ce soir, demandez-lui : « Comment as-tu trouvé ? » Celui qui explique, c\'est celui qui apprend.','Si votre enfant se trompe, demandez-lui : « Comment as-tu trouvé ta réponse ? » Cela vous aidera à comprendre son erreur et à lui expliquer la notion.','Félicitez l\'effort plutôt que le résultat : « Tu as bien cherché ! »','10 minutes souvent valent mieux qu\'une heure le dimanche.','Un peu chaque jour vaut mieux que beaucoup une fois.','Vous vous trompez ? Tant mieux : les erreurs reviennent en révision, c\'est comme ça qu\'on apprend.','Chaque niveau : un cours en fiches, puis un atelier à réussir à 80 %.','Faites les exercices avec un brouillon : votre enfant fera pareil.'];
+// Une maxime différente chaque jour, même avant le premier exercice.
+const maximes=["Une erreur comprise est un pas de plus vers la réussite.","Apprendre, c’est oser essayer, même quand on n’est pas sûr de soi.","Ce qui paraît difficile aujourd’hui deviendra plus facile avec la pratique.","Chaque petit progrès mérite d’être reconnu.","Mieux vaut comprendre lentement que répondre vite sans comprendre.","Ne vous découragez pas : les progrès se construisent un exercice à la fois.","Se tromper n’est pas un échec : c’est l’occasion de chercher autrement.","La curiosité est le premier pas vers la compréhension.","Un peu de travail chaque jour fait une grande différence.","La confiance en soi grandit à chaque difficulté surmontée.","La réussite commence par l’envie d’essayer encore.","Expliquez ce que vous avez compris : vous apprendrez encore mieux."];
 let R=null;
-function hello(cur){
- const vl=L.filter(l=>P[l.p].y===S.yr&&P[l.p].tr===S.tr),vp=P.filter(q=>q.y===S.yr&&q.tr===S.tr),all=vl.length+vp.length,done=vl.filter(l=>passed(l.id)).length+vp.filter(p=>passed(p.boss.id)).length;
- if(!done)return S.yr===0&&S.tr==='n'?'Bienvenue ! On commence par l\'histoire des nombres : c\'est la base de tout.':'Bienvenue ! On commence par « '+(vl[0]?vl[0].t:'')+' ».';
- if(done===all)return 'Tout le parcours est validé. Bravo, quelle régularité ! Envie de changer ? Essayez l\'autre parcours ou l\'autre niveau de formation.';
- const bp=P.findIndex((p,k)=>p.y===S.yr&&p.tr===S.tr&&!S.admin&&pDone(k)&&!passed(p.boss.id));
- if(bp>=0){const m=missing(bp).length;return m?'Avant le bilan de la '+P[bp].k.toLowerCase()+' : '+m+' exercice'+(m>1?'s':'')+' à réussir pour cocher toutes les notions.':'Le bilan de la '+P[bp].k.toLowerCase()+' vous attend : 15 questions, 80 % pour la valider.'}
- return (cur>=0?'Prochaine étape : « '+L[cur].t+' ». ':'')+tips[done%tips.length];
+function hello(){
+ const d=new Date();
+ const jour=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+ return maximes[((jour%maximes.length)+maximes.length)%maximes.length];
 }
 function tabsHtml(tr){
  const yp=y=>{const ls=L.filter(l=>P[l.p].y===y),ps=P.filter(q=>q.y===y);return Math.round((ls.filter(l=>passed(l.id)).length+ps.filter(q=>passed(q.boss.id)).length)/(ls.length+ps.length)*100)};
@@ -7010,7 +7008,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.10',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.11',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7067,7 +7065,7 @@ function home(){
  const wr=S.wrong.filter(getQ).length;
  $('#app').innerHTML='<main>'+
  (S.admin?'<div class="admin"><b>Mode test actif</b><span>Tout est déverrouillé. Un bouton « Bonne réponse » remplit chaque exercice.</span><button class="btn sm ghost" data-a="admin">Désactiver</button><div class="adq"><small>Tester le plus dur :</small>'+P.filter(pp=>pp.gen!=null).map((pp,k)=>'<button class="btn sm" data-a="quiz" data-i="b'+k+'x3">Expert P'+(k+1)+'</button>').join('')+'<button class="btn sm" data-a="quiz" data-i="d6">Dojo noir</button><button class="btn sm" data-a="chrono">Chrono</button><button class="btn sm ghost" data-a="quiz" data-i="daily">Défi du jour</button></div></div>':'')+
- '<div class="hello"><div class="mascot-bob">'+mascot(anyDone?'wow':'')+'</div><div class="bubble">'+esc(hello(cur))+'</div></div>'+tabsHtml(0)+gamiHtml()+(!acOn()&&!S.admin&&nPassed()>=1?'<div class="acnudge home">'+I_USER+'<div class="in"><b>'+(mustSign()?'Créez votre compte pour continuer':'Sauvegardez votre progression')+'</b><span>'+(mustSign()?'Gratuit : votre progression est sauvegardée et le parcours continue.':'Compte gratuit, pour tout retrouver sur vos autres appareils. Encore '+(FREE-nPassed())+' niveau'+(FREE-nPassed()>1?'x':'')+' sans compte.')+'</span></div><button class="btn sm" data-a="compte">'+'Créer'+'</button></div>':'')+installHtml()+
+ '<div class="hello"><div class="mascot-bob">'+mascot(anyDone?'wow':'')+'</div><div class="bubble">'+esc(hello())+'</div></div>'+tabsHtml(0)+gamiHtml()+(!acOn()&&!S.admin&&nPassed()>=1?'<div class="acnudge home">'+I_USER+'<div class="in"><b>'+(mustSign()?'Créez votre compte pour continuer':'Sauvegardez votre progression')+'</b><span>'+(mustSign()?'Gratuit : votre progression est sauvegardée et le parcours continue.':'Compte gratuit, pour tout retrouver sur vos autres appareils. Encore '+(FREE-nPassed())+' niveau'+(FREE-nPassed()>1?'x':'')+' sans compte.')+'</span></div><button class="btn sm" data-a="compte">'+'Créer'+'</button></div>':'')+installHtml()+
  (wr?'<button class="revise" data-a="review">'+I.redo+'<div>Réviser mes erreurs<span>'+wr+' question'+(wr>1?'s':'')+' à retravailler · +5 points par bonne réponse</span></div></button>':'')+
  tabsHtml(1)+secs+
  '<section class="how"><h3>Comment ça marche</h3><div class="steps">'+
