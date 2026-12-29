@@ -707,6 +707,8 @@ const L=[
   k:{y:'mcq',q:`Laquelle n'est PAS une composition de 7 ?`,c:[`3 et 5`,`2 et 5`,`4 et 3`,`6 et 1`],x:`3 et 5 font 8, pas 7.`}},
  {h:`Chiffre ou nombre ?`,b:`<p>Il existe <b>10 chiffres</b> : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Avec eux, on écrit tous les nombres.</p><div class="key">Le <b>chiffre</b> est le signe. Le <b>nombre</b> est la valeur.</div><p>2 038 est un nombre de 4 chiffres · 178 est un nombre de 3 chiffres · 7 est un nombre d'un seul chiffre.</p><div class="warn">Un nombre ne commence jamais par 0 : 090 indique que le chiffre des centaines est nul, on l'écrit 90.</div>`,
   k:{y:'tf',q:`« 8 » peut être à la fois un chiffre et un nombre.`,a:true,x:`8 est un chiffre (un signe) et aussi un nombre d'un seul chiffre.`}},
+ {h:`Un système décimal et de position`,b:`<div class="key">Notre système de numération est un système <b>décimal</b> et <b>de position</b>.</div><p><b>Décimal</b> : on effectue des groupements par 10.</p><ul><li>10 unités = 1 dizaine ;</li><li>10 dizaines = 1 centaine ;</li><li>10 centaines = 1 millier ;</li><li>10 milliers = 1 dizaine de mille, et ainsi de suite.</li></ul><p><b>De position</b> : la valeur d'un chiffre dépend de la place qu'il occupe dans le nombre.</p><div class="vis">${table(['milliers','centaines','dizaines','unités'],['4','2','5','6'],99)}</div><p>Dans <b>4 256</b> :</p><ul><li>Quelle est la place du chiffre 2 ? C'est le chiffre des <b>centaines</b>.</li><li>Quelle est sa valeur ? 2 × 100 = <b>200</b>.</li><li>Le chiffre 5 est celui des dizaines : sa valeur est 5 × 10 = <b>50</b>.</li></ul><div class="key">Dans 5 350, le premier 5 est le chiffre des milliers (valeur 5 000), tandis que le second 5 est le chiffre des dizaines (valeur 50). Le même chiffre peut avoir des valeurs différentes.</div>`,
+  k:{y:'mcq',q:`Dans 68 471, quelle est la position du chiffre 8 et quelle est sa valeur ?`,c:[`Milliers : 8 000`,`Centaines : 800`,`Dizaines de mille : 80 000`,`Unités : 8`],x:`Le 8 est à la place des milliers : 8 × 1 000 = 8 000.`}},
  {h:`Les classes du tableau de numération`,b:`<p>Pour lire facilement, on groupe les chiffres <b>par 3</b> en partant des unités. Chaque groupe est une <b>classe</b> (unités, mille, millions, milliards), elle-même formée de centaines, dizaines et unités.</p><div class="vis">${table(['c','d','u','c','d','u','c','d','u','c','d','u'],['','','2','4','5','5','3','3','4','8','4','9'],99,['milliards','millions','mille','unités'])}</div><p style="text-align:center"><b>2 milliards 455 millions 334 mille 849</b></p><p>On lit chaque classe suivie de son nom : mille, millions, milliards… mais <b>on ne prononce pas</b> le mot « unités ». Apprenez à tracer ce tableau rapidement sur un brouillon.</p>`,
   k:{y:'mcq',q:`Comment faut-il écrire 1049568793 pour bien le lire ?`,c:['1 049 568 793','104 956 879 3','10 4956 8793','1049 568 793'],x:`On groupe par 3 en partant de la droite.`}},
  {h:`Lire à voix haute`,b:`<p>Entraînez-vous à lire ces nombres à voix haute, puis appuyez sur <b>Écouter</b> pour vérifier :</p><div class="reads">${['453 205','3 610 050','46 500 325','21 458 056 030'].map(n=>'<button class="read" data-a="say" data-t="'+n.replace(/ /g,'')+'">'+sp()+'<b>'+n+'</b></button>').join('')}</div><p>Habituez l'enfant aux nombres avec des <b>zéros</b> : ce sont eux qui piègent le plus.</p>`,
@@ -746,7 +748,9 @@ const L=[
  {y:'mcq',q:`Je suis un nombre formé de 486 centaines exactement. Qui suis-je ?`,c:['48 600','4 860','486','486 000'],x:`486 × 100 = 48 600.`},
  {y:'mcq',q:`Je suis un nombre formé de 2 300 dizaines exactement. Qui suis-je ?`,c:['23 000','2 300','230 000','2 030'],x:`2 300 × 10 = 23 000.`},
  {y:'in',q:`J'ai 22 dizaines et 31 unités. Qui suis-je ?`,a:['251'],x:`220 + 31 = 251.`},
- {y:'in',q:`Devinette : mon nombre de milliers est 684 ; mon chiffre des centaines est celui des dizaines de mille ; mon chiffre des dizaines est celui des unités de mille ; j'ai un 0. Qui suis-je ?`,a:['684840'],x:`684 _ _ _ : centaines = 8, dizaines = 4, unités = 0 : 684 840.`}
+ {y:'in',q:`Devinette : mon nombre de milliers est 684 ; mon chiffre des centaines est celui des dizaines de mille ; mon chiffre des dizaines est celui des unités de mille ; j'ai un 0. Qui suis-je ?`,a:['684840'],x:`684 _ _ _ : centaines = 8, dizaines = 4, unités = 0 : 684 840.`},
+ {y:'mcq',q:`Dans 92 643, quelle est la position du chiffre 2 ?`,c:['Milliers','Centaines','Dizaines de mille','Dizaines'],x:`Le 2 est le quatrième chiffre à partir de la droite : c'est le chiffre des milliers.`},
+ {y:'in',q:`Quelle est la valeur du chiffre 7 dans 34 762 ?`,a:['700'],n:700,x:`7 est le chiffre des centaines : 7 × 100 = 700.`}
  ]},
 
 {id:'L3',t:'Notion de fraction',s:'Partager en parts égales',c:'#2bb673',d:'#1f9a5e',
@@ -7008,7 +7012,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.11',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.12',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
@@ -7105,10 +7109,12 @@ const closeSheet=()=>{$('#layer').innerHTML=''};
 /* ---------- cours ---------- */
 // Les indices des vérifications réussies restent dans la progression du niveau.
 // Un cours terminé avant cette fonctionnalité a nécessairement déjà validé ses questions.
-const lessonValidated=(l,step)=>{const o=lv(l.id);return !!(o.cours||(Array.isArray(o.coursOk)&&o.coursOk.includes(step)))};
-function rememberLesson(l,step){const o=lv(l.id);if(!Array.isArray(o.coursOk))o.coursOk=[];if(!o.coursOk.includes(step))o.coursOk.push(step);save()}
+// L2 : la nouvelle fiche 3 possède une clé inédite ; les anciennes gardent leurs clés de validation.
+const lessonKey=(l,step)=>l.id==='L2'?(step===2?14:step>2?step-1:step):step;
+const lessonValidated=(l,step)=>{const o=lv(l.id);return !!(o.cours||(Array.isArray(o.coursOk)&&o.coursOk.includes(lessonKey(l,step))))};
+function rememberLesson(l,step){const o=lv(l.id),key=lessonKey(l,step);if(!Array.isArray(o.coursOk))o.coursOk=[];if(!o.coursOk.includes(key))o.coursOk.push(key);save()}
 function lessonPrev(){if(!R||R.mode!=='lesson'||R.step<=0)return;R.step--;sfx('page');drawLesson()}
-function lesson(i){stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{}};drawLesson()}
+function lesson(i){stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{},lessonLayout:2};drawLesson()}
 function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
  const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,k=c.k,done=!!k&&lessonValidated(l,R.step);R.pick=null;R.checked=done;R.redo=false;R.cur=done?null:k;
@@ -7402,13 +7408,16 @@ function decQ(q,p){if(!q||typeof q!=='object')return q;if(q._b!=null)return P[p]
  if(q._g)return P[p]&&P[p].gen!=null?genP(P[p].gen,1,1,4)[0]||null:null;return q}
 const decI=(x,p)=>x&&typeof x==='object'&&x.rep!=null&&x.q?(decQ(x.q,p)?{...x,q:decQ(x.q,p)}:null):decQ(x,p);
 function acResSave(){if(!R)return;try{const r={...R,cur:null,qs:R.qs?R.qs.map(encI):undefined,miss:R.miss?R.miss.map(encQ):undefined};localStorage.setItem(RKEY,JSON.stringify({t:Date.now(),R:r}))}catch(e){}}
-function acNext(){closeSheet();if(R.mode==='lesson'){const l=L[R.i],step=R.gateStep??R.step;const o=lv(l.id);if(!Array.isArray(o.coursOk)&&!o.cours){o.coursOk=l.lesson.slice(0,step+1).flatMap((f,j)=>f.k?[j]:[]);save()}R.step=step+1;delete R.gateStep;sfx('page');drawLesson()}else{R.at++;drawQ();if(R.dojoLeft!=null)startDojo()}}
+function acNext(){closeSheet();if(R.mode==='lesson'){const l=L[R.i],step=R.gateStep??R.step;const o=lv(l.id);if(!Array.isArray(o.coursOk)&&!o.cours){o.coursOk=l.lesson.slice(0,step+1).flatMap((f,j)=>f.k?[lessonKey(l,j)]:[]);save()}R.step=step+1;delete R.gateStep;sfx('page');drawLesson()}else{R.at++;drawQ();if(R.dojoLeft!=null)startDojo()}}
 function acGate(){if(!mustSign())return false;pauseDojo();if(R?.mode==='lesson')R.gateStep=R.step;acResSave();GATE='attente';sfx('page');signSheet('gate');return true}
 function acResume(){
  if(GATE&&R&&R.mode!=='done'){const g=GATE;GATE=null;if(g!=='mail')localStorage.removeItem(RKEY);acNext();return true}
  let d=null;try{d=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}
  localStorage.removeItem(RKEY);if(!d||!d.R||Date.now()-d.t>3*36e5||(R&&R.mode!=='done'))return false;
- try{const r=d.R;R=r;const p=resP();if(r.qs)r.qs=r.qs.map(x=>decI(x,p)).filter(Boolean);if(r.miss)r.miss=r.miss.map(x=>decQ(x,p)).filter(Boolean);
+ try{const r=d.R;R=r;
+  // Reprise d'un ancien lien de connexion après l'insertion de la fiche L2.
+  if(r.mode==='lesson'&&L[r.i]?.id==='L2'&&r.lessonLayout!==2){if(r.step>=2)r.step++;if(r.gateStep>=2)r.gateStep++;r.tried=Object.fromEntries(Object.entries(r.tried||{}).map(([k,v])=>[+k>=2?+k+1:+k,v]));r.lessonLayout=2}
+  const p=resP();if(r.qs)r.qs=r.qs.map(x=>decI(x,p)).filter(Boolean);if(r.miss)r.miss=r.miss.map(x=>decQ(x,p)).filter(Boolean);
   if(r.mode==='lesson'?r.step>=L[r.i].lesson.length-1:r.at>=r.qs.length-1){R=null;return false}
   acNext();return true}catch(e){R=null;return false}
 }
