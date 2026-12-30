@@ -1253,19 +1253,19 @@ const L3=[
 
 {id:'N5',t:'La division euclidienne posée',s:'Poser, présenter, interpréter le reste',c:'#16b8c4',d:'#0f96a0',
  lesson:[
- {h:`La seule opération de gauche à droite`,b:`<p>Pose et effectue l’opération suivante.<br><b>658 : 4</b></p><div class="vis">${potence('658','4','164',['-4','  25',' -24','   18','  -16','    2'])}</div><p>Les quatre étapes :</p><ol><li>Chercher le <b>nombre de chiffres du quotient</b>.</li><li>Calculer le quotient.</li><li>Vérifier que le reste est plus petit que le diviseur.</li><li>Écrire correctement le résultat en ligne.</li></ol>`,
+ {h:`La seule opération de gauche à droite`,b:`<p>Pose et effectue l’opération suivante.<br><b>658 : 4</b></p><div class="vis">${potence('658','4','164',['−4',' 25','−24','  18',' −16','   2'])}</div><p>Les quatre étapes :</p><ol><li>Chercher le <b>nombre de chiffres du quotient</b>.</li><li>Calculer le quotient.</li><li>Vérifier que le reste est plus petit que le diviseur.</li><li>Écrire correctement le résultat en ligne.</li></ol>`,
   k:{y:'mcq',q:`On divise 745 par 6. Combien de chiffres aura le quotient ?`,c:['3','2','4','1'],x:`7 ≥ 6 : le quotient commence aux centaines, il a 3 chiffres.`}},
  {h:`Combien de chiffres au quotient ?`,b:`<p>On compare le premier chiffre du dividende au diviseur.</p><div class="key">8 584 : 7 → 8 ≥ 7 : on commence aux milliers, <b>4 chiffres</b>.</div><div class="key">6 413 : 8 → 6 &lt; 8 : on prend 64 centaines, <b>3 chiffres</b>.</div><p>Avec un diviseur à 2 chiffres, on regarde les deux premiers chiffres : 782 : 15 → 78 ≥ 15, donc 2 chiffres.</p>`,
   k:{y:'mcq',q:`On divise 6 413 par 8. Combien de chiffres aura le quotient ?`,c:['3','4','2','1'],x:`6 < 8 : on prend 64 centaines.`}},
- {h:`Le calcul pas à pas`,b:`<p>658 : 4.</p><ol><li><b>Centaines</b> : dans 6, combien de fois 4 ? 1 fois. 6 − 4 = 2.</li><li><b>Dizaines</b> : on abaisse le 5 → 25. Dans 25, combien de fois 4 ? 6 fois (24). 25 − 24 = 1.</li><li><b>Unités</b> : on abaisse le 8 → 18. Dans 18, combien de fois 4 ? 4 fois (16). 18 − 16 = 2.</li></ol><div class="key">Quotient : 164 · Reste : 2 (et 2 &lt; 4)</div>`,
-  k:{y:'in',q:`Quel est le quotient de 658 par 4 ?`,a:['164'],x:`1 centaine, 6 dizaines, 4 unités.`}},
+ {h:`Le calcul pas à pas`,b:`<p>Pose et effectue l’opération suivante.<br><b>658 : 4</b></p><div class="vis">${potence('658','4','164',['−4',' 25','−24','  18',' −16','   2'])}</div><ol><li><b>Centaines</b> : dans 6, combien de fois 4 ? 1 fois. 6 − 4 = 2.</li><li><b>Dizaines</b> : on abaisse le 5 → 25. Dans 25, combien de fois 4 ? 6 fois (24). 25 − 24 = 1.</li><li><b>Unités</b> : on abaisse le 8 → 18. Dans 18, combien de fois 4 ? 4 fois (16). 18 − 16 = 2.</li></ol><div class="key">Quotient : 164 · Reste : 2 (et 2 &lt; 4)</div>`,
+  k:{y:'in',q:`Quel est le quotient entier de 754 par 4 ?`,a:['188'],x:`1 centaine, 8 dizaines, 8 unités : 754 = 4 × 188 + 2.`}},
  {h:`Bien présenter le résultat`,b:`<div class="key">dividende = diviseur × quotient + reste<br><b>658 = 4 × 164 + 2</b></div><ul><li>Le diviseur s'écrit <b>en premier</b>.</li><li>On écrit le résultat en ligne, car le reste en fait partie.</li><li>Le reste doit être plus petit que le diviseur.</li></ul>`,
   k:{y:'mcq',q:`Comment écrire le résultat de la division euclidienne de 358 par 4 ?`,c:['358 = 4 × 89 + 2','358 = 89 × 4 + 2','358 : 4 = 89 + 2','358 = 4 × 88 + 6'],x:`Diviseur en premier, et 2 < 4.`}},
  {h:`Égalité vraie ≠ division euclidienne`,b:`<p>658 = 4 × 163 + 6 est une égalité <b>vraie</b>… mais ce n'est pas le résultat de la division de 658 par 4, car 6 &gt; 4.</p><ul><li>67 = 20 × 3 + 7 : diviseur 20, reste 7 &lt; 20. Oui, c'est la division de 67 par 20.</li><li>67 = 3 × 20 + 7 : diviseur 3, reste 7 &gt; 3. Non ! La division de 67 par 3 donne 67 = 3 × 22 + 1.</li></ul>`,
   k:{y:'tf',q:`119 = 13 × 8 + 15 est le résultat de la division euclidienne de 119 par 13.`,a:false,x:`Le reste 15 est plus grand que le diviseur 13. En fait 119 = 13 × 9 + 2.`}},
  {h:`Par un nombre à deux chiffres`,b:`<p>Pose et effectue l’opération suivante.<br><b>378 : 25</b></p><div class="vis">${potence('378','25','15',['-25',' 128','-125','   3'])}</div><ol><li>37 ≥ 25 : 2 chiffres au quotient.</li><li>Dans 37, combien de fois 25 ? 1 fois. 37 − 25 = 12.</li><li>On abaisse le 8 → 128. Dans 128, combien de fois 25 ? 5 fois (125). Il reste 3.</li></ol><div class="key">378 = 25 × 15 + 3</div><p>Astuce : écrire la table du diviseur sur le côté (25, 50, 75, 100, 125…).</p>`,
   k:{y:'in',q:`Quel est le reste de la division euclidienne de 378 par 25 ?`,a:['3'],x:`378 = 25 × 15 + 3.`}},
- {h:`Arrondir au-dessus ou en dessous ?`,b:`<p>Quand il y a un reste, c'est la <b>situation</b> qui décide :</p><div class="key">64 enfants, 6 par table : 64 = 6 × 10 + 4. Il faut <b>11 tables</b> (par excès : les 4 derniers doivent s'asseoir).</div><div class="key">174 œufs en boîtes de 12 : 174 = 12 × 14 + 6. On remplit <b>14 boîtes</b> (par défaut), il reste 6 œufs.</div>`,
+ {h:`Arrondir au-dessus ou en dessous ?`,b:`<p>Quand il y a un reste, c'est la <b>situation</b> qui décide :</p><p>On doit installer 64 enfants à des tables de 6 places. Combien de tables faut-il au minimum pour que tous les enfants puissent s’asseoir ?</p><div class="key">64 = 6 × 10 + 4.<br>On remplit 10 tables et il reste 4 enfants à installer. Il faut donc <b>11 tables</b> (par excès).</div><p>On dispose de 174 œufs et de boîtes pouvant contenir 12 œufs chacune. Combien de boîtes peut-on remplir entièrement ?</p><div class="key">174 = 12 × 14 + 6.<br>On peut remplir <b>14 boîtes</b> (par défaut). Il reste 6 œufs.</div>`,
   k:{y:'mcq',q:`45 personnes partent en voiture, avec 4 places par voiture. Combien de voitures faut-il au minimum ?`,c:['12','11','10','13'],x:`45 = 4 × 11 + 1 : la dernière personne a besoin d'une 12e voiture.`}},
  {h:`Avec votre enfant`,tip:true,b:`<ul><li>Faites dire à voix haute : « dans 25, combien de fois 4 ? ».</li><li>Vérifiez toujours en recalculant diviseur × quotient + reste.</li><li>Dans un problème, demandez si l'on garde le reste, si l'on ajoute 1, ou si on l'ignore.</li></ul>`}
  ],
@@ -7063,7 +7063,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.43',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.44',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
