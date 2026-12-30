@@ -1254,11 +1254,11 @@ const L3=[
 {id:'N5',t:'La division euclidienne posée',s:'Poser, présenter, interpréter le reste',c:'#16b8c4',d:'#0f96a0',
  lesson:[
  {h:`La seule opération de gauche à droite`,b:`<p>Pose et effectue l’opération suivante.<br><b>658 : 4</b></p><div class="vis">${potence('658','4','164',['−4',' 25','−24','  18',' −16','   2'])}</div><p>Les quatre étapes :</p><ol><li>Chercher le <b>nombre de chiffres du quotient</b>.</li><li>Calculer le quotient.</li><li>Vérifier que le reste est plus petit que le diviseur.</li><li>Écrire correctement le résultat en ligne.</li></ol>`,
-  k:{y:'mcq',q:`On divise 745 par 6. Combien de chiffres aura le quotient ?`,c:['3','2','4','1'],x:`7 ≥ 6 : le quotient commence aux centaines, il a 3 chiffres.`}},
+  k:{y:'mcq',q:`Dans la division euclidienne de 745 par 6, combien de chiffres aura le quotient ?`,c:['3','2','4','1'],x:`7 ≥ 6 : le quotient commence aux centaines, il a 3 chiffres.`}},
  {h:`Combien de chiffres au quotient ?`,b:`<p>On compare le premier chiffre du dividende au diviseur.</p><div class="key">8 584 : 7 → 8 ≥ 7 : on commence aux milliers, <b>4 chiffres</b>.</div><div class="key">6 413 : 8 → 6 &lt; 8 : on prend 64 centaines, <b>3 chiffres</b>.</div><p>Avec un diviseur à 2 chiffres, on regarde les deux premiers chiffres : 782 : 15 → 78 ≥ 15, donc 2 chiffres.</p>`,
-  k:{y:'mcq',q:`On divise 6 413 par 8. Combien de chiffres aura le quotient ?`,c:['3','4','2','1'],x:`6 < 8 : on prend 64 centaines.`}},
+  k:{y:'mcq',q:`Dans la division euclidienne de 6 413 par 8, combien de chiffres aura le quotient ?`,c:['3','4','2','1'],x:`6 < 8 : on prend 64 centaines.`}},
  {h:`Le calcul pas à pas`,b:`<p>Pose et effectue l’opération suivante.<br><b>658 : 4</b></p><div class="vis">${potence('658','4','164',['−4',' 25','−24','  18',' −16','   2'])}</div><ol><li><b>Centaines</b> : dans 6, combien de fois 4 ? 1 fois. 6 − 4 = 2.</li><li><b>Dizaines</b> : on abaisse le 5 → 25. Dans 25, combien de fois 4 ? 6 fois (24). 25 − 24 = 1.</li><li><b>Unités</b> : on abaisse le 8 → 18. Dans 18, combien de fois 4 ? 4 fois (16). 18 − 16 = 2.</li></ol><div class="key">Quotient : 164 · Reste : 2 (et 2 &lt; 4)</div>`,
-  k:{y:'in',q:`Quel est le quotient entier de 754 par 4 ?`,a:['188'],x:`1 centaine, 8 dizaines, 8 unités : 754 = 4 × 188 + 2.`}},
+  k:{y:'in',q:`Dans la division euclidienne de 754 par 4, quel est le quotient ?`,a:['188'],x:`1 centaine, 8 dizaines, 8 unités : 754 = 4 × 188 + 2.`}},
  {h:`Bien présenter le résultat`,b:`<div class="key">dividende = diviseur × quotient + reste<br><b>658 = 4 × 164 + 2</b></div><ul><li>Le diviseur s'écrit <b>en premier</b>.</li><li>On écrit le résultat en ligne, car le reste en fait partie.</li><li>Le reste doit être plus petit que le diviseur.</li></ul>`,
   k:{y:'mcq',q:`Comment écrire le résultat de la division euclidienne de 358 par 4 ?`,c:['358 = 4 × 89 + 2','358 = 89 × 4 + 2','358 : 4 = 89 + 2','358 = 4 × 88 + 6'],x:`Diviseur en premier, et 2 < 4.`}},
  {h:`Égalité vraie ≠ division euclidienne`,b:`<p>658 = 4 × 163 + 6 est une égalité <b>vraie</b>… mais ce n'est pas le résultat de la division de 658 par 4, car 6 &gt; 4.</p><ul><li>67 = 20 × 3 + 7 : diviseur 20, reste 7 &lt; 20. Oui, c'est la division de 67 par 20.</li><li>67 = 3 × 20 + 7 : diviseur 3, reste 7 &gt; 3. Non ! La division de 67 par 3 donne 67 = 3 × 22 + 1.</li></ul>`,
@@ -1275,8 +1275,8 @@ const L3=[
  {y:'in',q:`Dans la division euclidienne de 7 579 par 8, quel est le quotient ?`,a:['947'],x:`7 579 = 8 × 947 + 3.`},
  {y:'in',q:`Quel est le reste de la division euclidienne de 3 683 par 3 ?`,a:['2'],x:`3 683 = 3 × 1 227 + 2.`},
  {y:'mcq',q:`Quel est le résultat de la division euclidienne de 4 526 par 13 ?`,c:['4 526 = 13 × 348 + 2','4 526 = 348 × 13 + 2','4 526 = 13 × 347 + 15','4 526 : 13 = 348,2'],x:`Diviseur en premier, reste 2 < 13.`},
- {y:'mcq',q:`On divise 1 205 par 25. Combien de chiffres aura le quotient ?`,c:['2','3','4','1'],x:`12 < 25 : on prend 120 dizaines. Quotient : 48.`},
- {y:'mcq',q:`On divise 782 par 15. Combien de chiffres aura le quotient ?`,c:['2','3','1','4'],x:`78 ≥ 15 : 2 chiffres. Quotient : 52.`},
+ {y:'mcq',q:`Dans la division euclidienne de 1 205 par 25, combien de chiffres aura le quotient ?`,c:['2','3','4','1'],x:`12 < 25 : on prend 120 dizaines. Quotient : 48.`},
+ {y:'mcq',q:`Dans la division euclidienne de 782 par 15, combien de chiffres aura le quotient ?`,c:['2','3','1','4'],x:`78 ≥ 15 : 2 chiffres. Quotient : 52.`},
  {y:'tf',q:`67 = 3 × 20 + 7 est le résultat de la division euclidienne de 67 par 3.`,a:false,x:`7 > 3. La bonne écriture est 67 = 3 × 22 + 1.`},
  {y:'mcq',q:`23 = 8 × 2 + 7 est le résultat d'une division euclidienne. Quel est le diviseur ?`,c:['8','2','7','23'],x:`Le reste 7 doit être plus petit que le diviseur : c'est 8.`},
  {y:'mcq',q:`Sachant que 119 = 13 × 8 + 15, quel est le résultat de la division euclidienne de 119 par 8 ?`,c:['119 = 8 × 14 + 7','119 = 8 × 13 + 15','119 = 8 × 12 + 23','119 = 8 × 15 − 1'],x:`15 = 8 + 7, donc 119 = 8 × 13 + 8 + 7 = 8 × 14 + 7.`},
@@ -1515,7 +1515,7 @@ const GEN=[
  {lv:4,f:()=>{const a=ri(1000,99999),ka=ri(1,2),b=ri(100,9999),kb=ri(1,2),A=a*P10(2-ka),B=b*P10(2-kb),plus=rnd()<.5||A<B;return Q('Calcule : '+fmtN(a,ka)+(plus?' + ':' − ')+fmtN(b,kb),plus?A+B:A-B,2,'Virgules alignées, en complétant avec des zéros.')}},
  {lv:4,f:()=>{const a=ri(12,999),ka=ri(0,2),b=ri(3,99),kb=ri(0,1);return Q('Calcule : '+fmtN(a,ka)+' × '+fmtN(b,kb),a*b,ka+kb,'Sans virgule : '+a+' × '+b+' = '+fmtN(a*b)+'. Puis '+(ka+kb)+' chiffre'+(ka+kb>1?'s':'')+' après la virgule.')}},
  {lv:4,f:()=>{const b=ri(3,25),q=ri(26,400),r=ri(0,b-1),n=b*q+r,E=fmtN(n)+' = '+b+' × '+q+' + '+r+'.',t=rnd();
-  if(t<.4)return Q('Quotient de la division euclidienne de '+fmtN(n)+' par '+b+' ?',q,0,E);if(t<.7)return Q('Reste de la division euclidienne de '+fmtN(n)+' par '+b+' ?',r,0,E);
+  if(t<.4)return Q('Dans la division euclidienne de '+fmtN(n)+' par '+b+', quel est le quotient ?',q,0,E);if(t<.7)return Q('Dans la division euclidienne de '+fmtN(n)+' par '+b+', quel est le reste ?',r,0,E);
   return{y:'mcq',q:'Quel est le résultat de la division euclidienne de '+fmtN(n)+' par '+b+' ?',c:[fmtN(n)+' = '+b+' × '+q+' + '+r,fmtN(n)+' = '+q+' × '+b+' + '+r,fmtN(n)+' = '+b+' × '+(q-1)+' + '+(r+b),fmtN(n)+' : '+b+' = '+q+' + '+r],x:'Diviseur en premier, et un reste ('+r+') plus petit que '+b+'.'}}},
  {lv:5,f:()=>{const b=rpick([3,4,6,7,8,9,12,15,16,25]),q=ri(101,9999);return Q('Calcule : '+fmtN(q*b,2)+' : '+b,q,2,b+' × '+fmtN(q,2)+' = '+fmtN(q*b,2)+'.')}},
  {lv:5,f:()=>{const n=ri(11,99999),k=ri(0,2),p=ri(1,3),mul=rnd()<.5,d='0,'+'0'.repeat(p-1)+'1';let rn=n,rk=mul?k+p:k-p;if(rk<0){rn=n*P10(-rk);rk=0}
@@ -7063,7 +7063,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.45',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.46',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
