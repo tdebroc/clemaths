@@ -103,7 +103,12 @@ const nline=({a=0,b=1,n=10,lab,mid,pts=[]})=>{
  return s+'</svg>'};
 
 // opération posée : lignes alignées à droite ; tot = index des lignes précédées d'un trait
-const pose=(lines,tot=[lines.length-1])=>'<div class="pose" role="img" aria-label="Opération posée">'+lines.map((l,i)=>'<div'+(tot.includes(i)?' class="tot"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
+// Retenues : chaque annotation indique la ligne à précéder, un libellé et les cases, alignées à droite.
+const pose=(lines,tot=[lines.length-1],marks=[])=>{
+ const annotation=([,label,cells])=>'<div class="carry">'+(label?'<small>'+esc(label)+'</small>':'')+cells.map(c=>'<span><b>'+esc(c)+'</b></span>').join('')+'</div>';
+ const desc='Opération posée : '+lines.map(l=>l.trim()).join(' ; ')+(marks.length?' ; retenues : '+marks.map(([,label,cells])=>[label,...cells.filter(Boolean)].filter(Boolean).join(' ')).join(' ; '):'');
+ return '<div class="pose" role="img" aria-label="'+esc(desc)+'">'+lines.map((l,i)=>marks.filter(m=>m[0]===i).map(annotation).join('')+'<div'+(tot.includes(i)?' class="tot"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
+};
 // division posée (potence) : dividende, diviseur, quotient, étapes
 const potence=(a,b,q,steps)=>'<div class="pot" role="img" aria-label="Division posée"><div class="l">'+[' '+a,...steps].map(t=>'<div>'+esc(t)+'</div>').join('')+'</div><div class="r"><div class="d">'+esc(b)+'</div><div>'+esc(q)+'</div></div></div>';
 

@@ -418,6 +418,10 @@ button.chip{border:0;cursor:pointer;font:inherit}
 .pose,.pot{font:600 22px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;background:#fff;padding:12px 18px;border-radius:12px}
 .pose{text-align:right}
 .pose .tot{border-top:2.5px solid var(--ink)}
+.pose .carry{color:#bd3039;line-height:1.15;white-space:nowrap}
+.pose .carry span{display:inline-block;width:1ch;text-align:center;vertical-align:middle}
+.pose .carry b,.pose .carry small{font-size:.64em;font-weight:700}
+.pose .carry small{margin-right:8px}
 .pot{display:flex;align-items:flex-start}
 .pot .l{padding-right:12px;border-right:2.5px solid var(--ink)}
 .pot .r{padding-left:10px}
@@ -681,7 +685,12 @@ const nline=({a=0,b=1,n=10,lab,mid,pts=[]})=>{
  return s+'</svg>'};
 
 // opération posée : lignes alignées à droite ; tot = index des lignes précédées d'un trait
-const pose=(lines,tot=[lines.length-1])=>'<div class="pose" role="img" aria-label="Opération posée">'+lines.map((l,i)=>'<div'+(tot.includes(i)?' class="tot"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
+// Retenues : chaque annotation indique la ligne à précéder, un libellé et les cases, alignées à droite.
+const pose=(lines,tot=[lines.length-1],marks=[])=>{
+ const annotation=([,label,cells])=>'<div class="carry">'+(label?'<small>'+esc(label)+'</small>':'')+cells.map(c=>'<span><b>'+esc(c)+'</b></span>').join('')+'</div>';
+ const desc='Opération posée : '+lines.map(l=>l.trim()).join(' ; ')+(marks.length?' ; retenues : '+marks.map(([,label,cells])=>[label,...cells.filter(Boolean)].filter(Boolean).join(' ')).join(' ; '):'');
+ return '<div class="pose" role="img" aria-label="'+esc(desc)+'">'+lines.map((l,i)=>marks.filter(m=>m[0]===i).map(annotation).join('')+'<div'+(tot.includes(i)?' class="tot"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
+};
 // division posée (potence) : dividende, diviseur, quotient, étapes
 const potence=(a,b,q,steps)=>'<div class="pot" role="img" aria-label="Division posée"><div class="l">'+[' '+a,...steps].map(t=>'<div>'+esc(t)+'</div>').join('')+'</div><div class="r"><div class="d">'+esc(b)+'</div><div>'+esc(q)+'</div></div></div>';
 
@@ -1105,15 +1114,15 @@ const L3=[
   k:{y:'in',q:`Calcule de tête : 25 + 128 + 175 + 22`,a:['350'],x:`(25 + 175) + (128 + 22) = 200 + 150 = 350.`}},
  {h:`L'ordre de grandeur`,b:`<p>Pour estimer un résultat, on remplace chaque nombre par un nombre proche, plus facile (terminé par des zéros).</p><div class="key">98 + 202 + 995 ≈ 100 + 200 + 1 000<br>Donc 98 + 202 + 995 ≈ <b>1 300</b></div><p>On écrit <b>≈</b> (environ égal), pas =. Chacun arrondit à la dizaine, à la centaine ou au millier selon ce qui l'arrange.</p><div class="tip">${mascot()}<div>L'ordre de grandeur sert surtout à <b>vérifier</b> un calcul posé : si on trouve 80 210 au lieu de 8 021, on le voit tout de suite.</div></div>`,
   k:{y:'mcq',q:`Quel est l'ordre de grandeur de 45 891 + 52 365 ?`,c:['100 000','50 000','10 000','1 000 000'],x:`≈ 46 000 + 52 000, soit environ 100 000.`}},
- {h:`Poser une addition`,b:`<p>Pose et effectue l’opération suivante.<br><b>6 427 + 1 594</b></p><div class="vis">${pose(['  6 427','+ 1 594','  8 021'])}</div><ol><li>Chercher un ordre de grandeur : 6 500 + 1 500 = 8 000.</li><li>Bien poser : unités sous les unités, dizaines sous les dizaines (un chiffre par carreau).</li><li>Commencer par la colonne de droite, sans oublier les <b>retenues</b>.</li><li>Vérifier avec l'ordre de grandeur, puis écrire le résultat en ligne :<br>6 427 + 1 594 = 8 021.</li></ol>`,
+ {h:`Poser une addition`,b:`<p>Pose et effectue l’opération suivante.<br><b>6 427 + 1 594</b></p><div class="vis">${pose(['  6 427','+ 1 594','  8 021'],[2],[[0,'',['1','','1','1','']]])}</div><ol><li>Chercher un ordre de grandeur : 6 500 + 1 500 = 8 000.</li><li>Bien poser : unités sous les unités, dizaines sous les dizaines (un chiffre par carreau).</li><li>Commencer par la colonne de droite, sans oublier les <b>retenues</b>.</li><li>Vérifier avec l'ordre de grandeur, puis écrire le résultat en ligne :<br>6 427 + 1 594 = 8 021.</li></ol>`,
   k:{y:'in',q:`Calcule : 12 714 + 978`,a:['13692'],x:`12 714 + 978 = 13 692.`}},
- {h:`Additionner des décimaux`,b:`<p>Pose et effectue l’opération suivante.<br><b>73,45 + 94,7</b></p><div class="vis">${pose(['  73,45','+ 94,70',' 168,15'])}</div><ul><li>On place les <b>virgules sous les virgules</b>.</li><li>Si besoin, on complète avec des zéros : 94,7 = 94,70.</li><li>On calcule comme pour des entiers, puis on place la virgule du résultat.</li><li>Vérification : 73 + 100 = 173, proche de 168. Le résultat est vraisemblable.</li></ul>`,
+ {h:`Additionner des décimaux`,b:`<p>Pose et effectue l’opération suivante.<br><b>73,45 + 94,7</b></p><div class="vis">${pose(['  73,45','+ 94,70',' 168,15'],[2],[[0,'',['1','','','']]])}</div><ul><li>On place les <b>virgules sous les virgules</b>.</li><li>Si besoin, on complète avec des zéros : 94,7 = 94,70.</li><li>On calcule comme pour des entiers, puis on place la virgule du résultat.</li><li>Vérification : 73 + 100 = 173, proche de 168. Le résultat est vraisemblable.</li></ul>`,
   k:{y:'in',q:`Calcule : 564 + 36,5`,a:['600,5'],x:`564,0 + 36,5 = 600,5.`}},
  {h:`La soustraction`,b:`<p>La soustraction permet de calculer la <b>différence</b> de deux nombres.</p><div class="key">158 − 91 = 67 → 67 est la <b>différence</b> de 158 et de 91</div><ul><li>Zéro est neutre : 54 − 0 = 54.</li><li>L'<b>ordre compte</b> : 3 − 2 n'est pas égal à 2 − 3.</li><li>On ne change pas une différence si on ajoute (ou enlève) <b>le même nombre</b> aux deux termes : 15 − 8 = 25 − 18 = 7.</li></ul><p>Cette dernière propriété est à la base de l’une des méthodes de soustraction posée enseignées à l’école française : la méthode « par compensation ».</p>`,
   k:{y:'tf',q:`3 − 2 = 2 − 3`,a:false,x:`Dans une soustraction, l'ordre des termes est très important.`}},
  {h:`Deux opérations complémentaires`,b:`<p>Toute addition donne deux soustractions : 3 + 8 = 11, donc 11 − 3 = 8 et 11 − 8 = 3.</p><div class="key">23 + … = 345 → on calcule 345 − 23 = <b>322</b></div><div class="key">… − 23 = 322 → on calcule 322 + 23 = <b>345</b></div><p>C'est ainsi qu'on trouve un <b>terme manquant</b>.</p>`,
   k:{y:'in',q:`Trouve le nombre manquant : 47 + … = 120`,a:['73'],x:`120 − 47 = 73.`}},
- {h:`Poser une soustraction de décimaux`,b:`<p>Pose et effectue l’opération suivante.<br><b>184,3 − 56,12</b></p><div class="vis">${pose(['  184,30','-  56,12','  128,18'])}</div><ol><li>Ordre de grandeur : 180 − 50 = 130.</li><li>Virgules sous les virgules, et un zéro pour compléter : 184,3 = 184,30.</li><li>On commence par la droite, comme une soustraction d'entiers.</li><li>On n’oublie pas de poser les retenues si nécessaire.</li><li>On n'oublie pas la virgule du résultat : 184,3 − 56,12 = 128,18.</li></ol><p>Présentation : le calcul en ligne à gauche de la feuille, l'opération posée à droite, en face.</p>`,
+ {h:`Poser une soustraction de décimaux`,b:`<p>Pose et effectue l’opération suivante.<br><b>184,3 − 56,12</b></p><div class="vis">${pose(['  184,30','-  56,12','  128,18'],[2],[[0,'+10',['','','10','','','10']],[2,'+1',['','1','','','1','']]])}</div><ol><li>Ordre de grandeur : 180 − 50 = 130.</li><li>Virgules sous les virgules, et un zéro pour compléter : 184,3 = 184,30.</li><li>On commence par la droite, comme une soustraction d'entiers.</li><li>On n’oublie pas de poser les retenues si nécessaire : par compensation, on ajoute 10 au chiffre du haut et 1 au chiffre du rang suivant dans le nombre du bas.</li><li>On n'oublie pas la virgule du résultat : 184,3 − 56,12 = 128,18.</li></ol><p>Présentation : le calcul en ligne à gauche de la feuille, l'opération posée à droite, en face.</p>`,
   k:{y:'in',q:`Calcule : 29,13 − 12,6`,a:['16,53'],x:`29,13 − 12,60 = 16,53.`}},
  {h:`Avec votre enfant`,tip:true,b:`<ul><li>Travaillez tôt les <b>compléments</b> : à 10, à 50, à 100 (« 37, combien pour aller à 100 ? »).</li><li>Avant chaque opération posée, demandez « environ combien ? ».</li><li>Pour un problème, exigez la <b>phrase de conclusion</b> avec l'unité : « Il a parcouru 547 km. »</li></ul>`}
  ],
@@ -1175,9 +1184,9 @@ const L3=[
 
 {id:'N3',t:'La multiplication posée',s:'Entiers, décimaux, place de la virgule',c:'#2bb673',d:'#1f9a5e',
  lesson:[
- {h:`Par un nombre à un chiffre`,b:`<p>Pose et effectue l’opération suivante.<br><b>418 × 4</b></p><div class="vis">${pose(['  418','×   4','1 672'])}</div><p>On commence par les unités : 8 × 4 = 32, on écrit 2, on retient 3. Puis 1 × 4 + 3 = 7. Puis 4 × 4 = 16.</p>`,
+ {h:`Par un nombre à un chiffre`,b:`<p>Pose et effectue l’opération suivante.<br><b>418 × 4</b></p><div class="vis">${pose(['  418','×   4','1 672'],[2],[[0,'',['','3','']]])}</div><p>On commence par les unités : 8 × 4 = 32, on écrit 2, on retient 3. Puis 1 × 4 + 3 = 7. Puis 4 × 4 = 16.</p>`,
   k:{y:'in',q:`Calcule : 312 × 3`,a:['936'],x:`312 × 3 = 936.`}},
- {h:`Par un nombre à plusieurs chiffres`,b:`<p>Pose et effectue l’opération suivante.<br><b>435 × 27</b></p><div class="vis">${pose(['    435','×    27','  3 045','+ 8 700',' 11 745'],[2,4])}</div><ul><li>On met sur la 1re ligne le nombre qui a le plus de chiffres.</li><li>1re ligne : 435 × 7 = 3 045.</li><li>2e ligne : 435 × 20 = 8 700 (le 0 des unités, puis 435 × 2).</li><li>On additionne les lignes : 11 745.</li></ul>`,
+ {h:`Par un nombre à plusieurs chiffres`,b:`<p>Pose et effectue l’opération suivante.<br><b>435 × 27</b></p><div class="vis">${pose(['    435','×    27','  3 045','+ 8 700',' 11 745'],[2,4],[[0,'× 7',['2','3','']],[0,'× 2',['','1','']]])}</div><ul><li>On met sur la 1re ligne le nombre qui a le plus de chiffres.</li><li>1re ligne : 435 × 7 = 3 045 (retenues 3 puis 2).</li><li>2e ligne : 435 × 20 = 8 700 (le 0 des unités, puis 435 × 2).</li><li>On additionne les lignes : 11 745.</li></ul>`,
   k:{y:'mcq',q:`Dans la multiplication posée 435 × 27, que vaut la 2e ligne ?`,c:['435 × 20 = 8 700','435 × 2 = 870','435 × 7 = 3 045','27 × 4 = 108'],x:`Le 2 de 27 vaut 2 dizaines : 435 × 20.`}},
  {h:`Zéros intercalés et multiples de 10`,b:`<p><b>Zéro intercalé</b> (5 241 × 306) : on met le nombre avec le zéro en 2e ligne, et on ne fait <b>pas de ligne</b> pour le zéro (on décale directement de deux rangs).</p><p><b>Multiples de 10</b> : on ne s'occupe pas des zéros pendant le calcul, on les rajoute à la fin.</p><div class="key">450 × 170 = (45 × 17) × 100 = 765 × 100 = <b>76 500</b></div>`,
   k:{y:'in',q:`Calcule : 370 × 640`,a:['236800'],x:`37 × 64 = 2 368, puis on ajoute les 2 zéros.`}},
@@ -1676,7 +1685,7 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
    k:{y:'in',q:`Avec ce schéma, quelle est la distance Paris–Melun en km ?`,v:()=>y1n4_tout([[50,'Paris → Melun : ?'],[15,'15 km']],'65 km'),a:['50'],n:50,x:`65 km − 15 km = 50 km.`}},
   {h:`Vérifier la cohérence`,b:`<p>Après le calcul, on se demande : « Est-ce que ce résultat est <b>possible</b> ? » D'où l'importance des <b>ordres de grandeur</b>.</p><div class="key">Une bouteille pleine contient 2 L. Il reste 100 cL, soit 1 L. On a donc bu 1 L. Si l'on trouve 1,5 L, on a forcément fait une erreur.</div><p>En cas de doute, on refait l'opération une deuxième fois, si possible d'une autre manière (une addition pour vérifier une soustraction).</p>`,
    k:{y:'in',q:`Une bouteille de 2 L est pleine. Après le repas, il reste 50 cL. Combien de litres a-t-on bus ?`,a:['1,5'],n:1.5,x:`50 cL = 0,5 L ; 2 L − 0,5 L = 1,5 L.`}},
-  {h:`Bien présenter sa solution`,b:`<p>Sur la copie, pas besoin de recopier l'énoncé : on écrit le numéro du problème.</p><ol><li>Une <b>phrase courte</b> qui dit ce que l'on cherche : « Dépense d'Inès : »</li><li>Le <b>schéma</b> ;</li><li>L'<b>opération posée</b> à droite ;</li><li>Le <b>calcul en ligne</b> : 8 kg × 6,75 €/kg = 54 €</li><li>La <b>phrase de conclusion</b> avec l'unité : « Inès a dépensé 54 €. »</li></ol><div class="vis">${pose(['6,75','× 8','54,00'])}</div><p>Écrire les unités dans le calcul aide à ne pas les oublier dans la conclusion.</p>`,
+  {h:`Bien présenter sa solution`,b:`<p>Sur la copie, pas besoin de recopier l'énoncé : on écrit le numéro du problème.</p><ol><li>Une <b>phrase courte</b> qui dit ce que l'on cherche : « Dépense d'Inès : »</li><li>Le <b>schéma</b> ;</li><li>L'<b>opération posée</b> à droite ;</li><li>Le <b>calcul en ligne</b> : 8 kg × 6,75 €/kg = 54 €</li><li>La <b>phrase de conclusion</b> avec l'unité : « Inès a dépensé 54 €. »</li></ol><div class="vis">${pose(['6,75','× 8','54,00'],[2],[[0,'',['6','','4','']]])}</div><p>Écrire les unités dans le calcul aide à ne pas les oublier dans la conclusion.</p>`,
    k:{y:'in',q:`Inès achète 2,3 kg de pêches à 2,80 € le kg. Combien dépense-t-elle en euros ?`,a:['6,44'],n:6.44,x:`Dépense d'Inès : 2,3 kg × 2,80 €/kg = 6,44 €.`}},
   {h:`Avec votre enfant`,tip:true,b:`<ul><li>Faites-lui <b>raconter l'histoire</b> avant tout calcul, puis dire ce qu'on cherche.</li><li>Inventez des problèmes du quotidien (courses, trajets, recettes) et ajoutez-y <b>une information inutile</b> à repérer.</li><li>Ne donnez pas la réponse trop vite : cherchez avec lui <b>à quel moment</b> son raisonnement devient faux.</li><li>Gardez un <b>cahier de problèmes</b> : un problème par jour, court, toujours présenté de la même façon.</li></ul>`}
   ],
@@ -1750,7 +1759,7 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
    k:{y:'mcq',q:`Quel calcul correspond à ce schéma ?`,v:()=>y1n4_eq(4,'25 €','?','4 places'),c:['4 × 25','4 + 25','25 − 4','25 : 4'],x:`4 parts égales de 25 € : le tout vaut 4 × 25 = 100 €.`}},
   {h:`Le schéma : beaucoup de parts`,b:`<p>« Un stade a 30 000 places, toutes vendues 17 €. Quelle est la recette ? » On ne peut pas dessiner 30 000 cases !</p><div class="vis">${y1n4_eq(30000,'17 €','? €','30 000 places')}</div><p>On dessine quelques cases, des <b>pointillés</b>, et une <b>accolade</b> avec le nombre de parts.</p><p>Recette : 30 000 × 17 € = 510 000 €.</p>`,
    k:{y:'in',q:`Une salle de cinéma compte 36 rangées de 24 places. Combien y a-t-il de places en tout ?`,a:['864'],n:864,x:`36 × 24 = 864 places.`}},
-  {h:`Réussir son schéma`,b:`<ul><li>Convaincre l'enfant que le schéma <b>l'aide</b> : ce n'est pas une corvée.</li><li>Ce que l'on cherche en <b>rouge</b>, ce que l'on connaît en <b>noir</b>.</li><li>Ne pas surcharger : quelques cases suffisent.</li></ul><p>« Une classe de 28 élèves va au cinéma. La place coûte 6,75 €, gratuite pour les accompagnateurs. Combien coûte la sortie ? »</p><div class="vis">${pose(['6,75','× 28','5400','13500','189,00'],[2,4])}</div><p>Prix de la sortie : 28 × 6,75 € = 189 €. Les accompagnateurs sont une information inutile.</p>`,
+  {h:`Réussir son schéma`,b:`<ul><li>Convaincre l'enfant que le schéma <b>l'aide</b> : ce n'est pas une corvée.</li><li>Ce que l'on cherche en <b>rouge</b>, ce que l'on connaît en <b>noir</b>.</li><li>Ne pas surcharger : quelques cases suffisent.</li></ul><p>« Une classe de 28 élèves va au cinéma. La place coûte 6,75 €, gratuite pour les accompagnateurs. Combien coûte la sortie ? »</p><div class="vis">${pose(['  6,75','×   28',' 54,00','+135,00','189,00'],[2,4],[[0,'× 8',['6','','4','']],[0,'× 2',['1','','1','']]])}</div><p>Prix de la sortie : 28 × 6,75 € = 189 €. Les accompagnateurs sont une information inutile.</p>`,
    k:{y:'in',q:`Une salle de concert de 2 500 places vend toutes ses places à 32 €. Quelle est la recette en euros ?`,a:['80 000','80000'],n:80000,x:`2 500 × 32 € = 80 000 €.`}},
   {h:`Trouver la valeur d'une part`,b:`<p>On connaît le tout et le <b>nombre de parts</b> ; on cherche ce que vaut <b>une part</b>. C'est une division <b>partition</b> (on partage).</p><div class="vis">${y1n4_eq(5,'?','75 billes','5 amis')}</div><p>75 = 5 × 15 : <b>chaque ami aura 15 billes.</b></p>`,
    k:{y:'in',q:`25 pirates se partagent à parts égales un trésor de 975 pièces d'or. Combien de pièces chaque pirate reçoit-il ?`,a:['39'],n:39,x:`Division partition : 975 = 25 × 39. Chaque pirate reçoit 39 pièces.`}},
@@ -7054,7 +7063,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.36',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.37',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
