@@ -1297,7 +1297,7 @@ const L3=[
   k:{y:'in',q:`Donne 29 : 6 arrondi au dixième.`,a:['4,8'],x:`29 : 6 = 4,833… Le chiffre des centièmes est 3 : on arrondit par défaut à 4,8.`}},
  {h:`Diviser par 10, 100, 1 000`,b:`<p>Le résultat est 10, 100, 1 000 fois <b>plus petit</b> : on décale la virgule vers la <b>gauche</b>. C'est comme multiplier par 0,1 ; 0,01 ; 0,001.</p><div class="key">20,7 : 10 = 2,07<br>8,6 : 100 = 0,086<br>0,8 : 10 = 0,08</div>`,
   k:{y:'in',q:`Calcule : 306,4 : 10`,a:['30,64'],x:`1 rang vers la gauche.`}},
- {h:`Diviser par un nombre décimal`,b:`<p>On ne change pas un quotient si on multiplie le dividende et le diviseur <b>par le même nombre</b>. On rend donc le diviseur entier :</p><div class="key">3,25 : 2,5 = (3,25 × 10) : (2,5 × 10) = 32,5 : 25 = <b>1,3</b></div><p>En pratique : on barre la virgule du diviseur et on décale celle du dividende d'autant de rangs.</p>`,
+ {h:`Diviser par un nombre décimal`,b:`<p>On ne change pas un quotient si on multiplie le dividende et le diviseur <b>par le même nombre</b>. On rend donc le diviseur entier :</p><div class="key">3,25 : 2,5 = (3,25 × 10) : (2,5 × 10) = 32,5 : 25 = <b>1,3</b></div><p>On pose alors la division 32,5 : 25 :</p><div class="vis">${potence('32,5','25','1,3',['−25','  7 5',' −7 5','    0'])}</div><p>On place la virgule au quotient au moment d’abaisser le chiffre des dixièmes (5).</p><p>En pratique : on barre la virgule du diviseur et on décale celle du dividende d'autant de rangs.</p>`,
   k:{y:'mcq',q:`À quel calcul plus simple revient 4,8 : 1,2 ?`,c:['48 : 12','4,8 : 12','48 : 1,2','480 : 12'],x:`On multiplie les deux par 10. Résultat : 4.`}},
  {h:`Diviser par 0,1 ; 0,01`,b:`<p>Diviser par 0,1 rend le nombre 10 fois <b>plus grand</b> : la virgule va vers la droite.</p><div class="key">12 : 0,1 = 120 : 1 = 120<br>36 : 0,01 = 3 600 : 1 = 3 600</div><div class="warn">Diviser ne donne pas toujours un résultat plus petit !</div>`,
   k:{y:'in',q:`Calcule : 5 : 0,1`,a:['50'],x:`Diviser par 0,1, c'est multiplier par 10.`}},
@@ -7063,7 +7063,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.46',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.47',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
