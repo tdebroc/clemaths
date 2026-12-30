@@ -104,10 +104,12 @@ const nline=({a=0,b=1,n=10,lab,mid,pts=[]})=>{
 
 // opération posée : lignes alignées à droite ; tot = index des lignes précédées d'un trait
 // Retenues : chaque annotation indique la ligne à précéder, un libellé et les cases, alignées à droite.
-const pose=(lines,tot=[lines.length-1],marks=[])=>{
+const pose=(lines,tot=[lines.length-1],marks=[],decimalProduct=false)=>{
+ // En multiplication décimale, la virgule se place entre deux cases, sans décaler les chiffres.
+ const digits=l=>{const chars=[...l.replace(/\s/g,'')];return chars.map((c,i)=>c===','?'':'<span class="pose-digit">'+esc(c)+(chars[i+1]===','?'<i>,</i>':'')+'</span>').join('')};
  const annotation=([,label,cells])=>'<div class="carry">'+(label?'<small>'+esc(label)+'</small>':'')+cells.map(c=>'<span><b>'+esc(c)+'</b></span>').join('')+'</div>';
  const desc='Opération posée : '+lines.map(l=>l.trim()).join(' ; ')+(marks.length?' ; retenues : '+marks.map(([,label,cells])=>[label,...cells.filter(Boolean)].filter(Boolean).join(' ')).join(' ; '):'');
- return '<div class="pose" role="img" aria-label="'+esc(desc)+'">'+lines.map((l,i)=>marks.filter(m=>m[0]===i).map(annotation).join('')+'<div'+(tot.includes(i)?' class="tot"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
+ return '<div class="pose'+(decimalProduct?' decimal-product':'')+'" role="img" aria-label="'+esc(desc)+'">'+lines.map((l,i)=>marks.filter(m=>m[0]===i).map(annotation).join('')+'<div'+(tot.includes(i)?' class="tot"':'')+'>'+(decimalProduct?digits(l):esc(l))+'</div>').join('')+'</div>';
 };
 // division posée (potence) : dividende, diviseur, quotient, étapes
 const potence=(a,b,q,steps)=>'<div class="pot" role="img" aria-label="Division posée"><div class="l">'+[' '+a,...steps].map(t=>'<div>'+esc(t)+'</div>').join('')+'</div><div class="r"><div class="d">'+esc(b)+'</div><div>'+esc(q)+'</div></div></div>';
