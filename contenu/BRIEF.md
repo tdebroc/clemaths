@@ -1,6 +1,6 @@
 # Rédiger une période de Clemaths
 
-Clemaths est une appli web gamifiée qui aide les **parents** (adultes, public français) à revoir les maths de l'école pour **aider leur enfant**. Chaque niveau se compose d'un **cours** en fiches courtes, chacune avec une question de vérification, puis d'un **atelier** d'exercices (ouvert après le cours, réussi à partir de 85 % de bonnes réponses). Chaque période se termine par des **bilans partiels** (notions choisies) et un **bilan final** (toutes les questions, 85 %).
+Clemaths est une appli web gamifiée qui aide les **parents** (adultes, public français) à revoir les maths de l'école pour **aider leur enfant**. Chaque niveau se compose d'un **cours** en fiches courtes, chacune avec une question de vérification, puis d'un **atelier** d'exercices (ouvert après le cours, réussi à partir de 85 % de bonnes réponses). Chaque période se termine par des **bilans partiels** (au moins 2 notions choisies, 85 % pour réussir) et un **bilan final** (au moins 30 questions sur toutes les notions, 85 % pour valider, seulement après tous les cours terminés et tous les ateliers réussis).
 
 Tu rédiges **une période** à partir des supports d'origine, déjà convertis en texte. Tu écris un seul fichier, `contenu/periodes/<clé>.js`, qui doit passer le validateur.
 

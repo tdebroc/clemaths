@@ -36,14 +36,14 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 - Il se réussit à **85 %** de bonnes réponses au minimum (`PASS_AT`).
 
 **Bilan partiel**
-- Le parent coche **au moins 4 notions** (`PART_MIN`) d'une période.
+- Le parent coche **au moins 2 notions** (`PART_MIN`) d'une période.
 - Les questions portent seulement sur ces notions, de 12 à 20 questions.
-- C'est un entraînement : il ne valide rien.
+- Il se réussit à **85 %** de bonnes réponses (`PASS_B`). C'est un entraînement : il ne valide pas la période.
 
 **Bilan final**
 - Il pose **toutes** les questions de bilan de la période, au moins 30 (`BILAN_N` pour les périodes 1 à 3, dont les questions sont générées).
 - Il se valide à **85 %** (`PASS_B`).
-- Il ne s'ouvre que quand **tous les ateliers de la période** sont réussis.
+- Il ne s'ouvre que quand **tous les cours de la période sont terminés et tous les ateliers sont réussis**.
 - Une question ratée revient plus tard dans le même bilan, selon la méthode Leitner.
 
 **Questions**
