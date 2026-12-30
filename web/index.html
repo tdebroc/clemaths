@@ -1270,9 +1270,9 @@ const L3=[
  {h:`Avec votre enfant`,tip:true,b:`<ul><li>Faites dire à voix haute : « dans 25, combien de fois 4 ? ».</li><li>Vérifiez toujours en recalculant diviseur × quotient + reste.</li><li>Dans un problème, demandez si l'on garde le reste, si l'on ajoute 1, ou si on l'ignore.</li></ul>`}
  ],
  quiz:[
- {y:'in',q:`Quel est le quotient de 8 271 par 6 ?`,a:['1378'],x:`8 271 = 6 × 1 378 + 3.`},
+ {y:'in',q:`Dans la division euclidienne de 8 271 par 6, quel est le quotient ?`,a:['1378'],x:`8 271 = 6 × 1 378 + 3.`},
  {y:'in',q:`Trouve le nombre manquant : 8 271 = 6 × 1 378 + …`,a:['3'],x:`6 × 1 378 = 8 268.`},
- {y:'in',q:`Quel est le quotient de 7 579 par 8 ?`,a:['947'],x:`7 579 = 8 × 947 + 3.`},
+ {y:'in',q:`Dans la division euclidienne de 7 579 par 8, quel est le quotient ?`,a:['947'],x:`7 579 = 8 × 947 + 3.`},
  {y:'in',q:`Quel est le reste de la division euclidienne de 3 683 par 3 ?`,a:['2'],x:`3 683 = 3 × 1 227 + 2.`},
  {y:'mcq',q:`Quel est le résultat de la division euclidienne de 4 526 par 13 ?`,c:['4 526 = 13 × 348 + 2','4 526 = 348 × 13 + 2','4 526 = 13 × 347 + 15','4 526 : 13 = 348,2'],x:`Diviseur en premier, reste 2 < 13.`},
  {y:'mcq',q:`On divise 1 205 par 25. Combien de chiffres aura le quotient ?`,c:['2','3','4','1'],x:`12 < 25 : on prend 120 dizaines. Quotient : 48.`},
@@ -1282,7 +1282,7 @@ const L3=[
  {y:'mcq',q:`Sachant que 119 = 13 × 8 + 15, quel est le résultat de la division euclidienne de 119 par 8 ?`,c:['119 = 8 × 14 + 7','119 = 8 × 13 + 15','119 = 8 × 12 + 23','119 = 8 × 15 − 1'],x:`15 = 8 + 7, donc 119 = 8 × 13 + 8 + 7 = 8 × 14 + 7.`},
  {y:'in',q:`64 enfants s'installent à des tables de 6. Combien de tables faut-il au minimum ?`,a:['11'],x:`64 = 6 × 10 + 4 : une 11e table pour les 4 derniers.`},
  {y:'in',q:`On range 174 œufs dans des boîtes de 12. Combien de boîtes seront pleines ?`,a:['14'],x:`174 = 12 × 14 + 6.`},
- {y:'in',q:`Quel est le quotient de 975 par 25 ?`,a:['39'],x:`25 × 39 = 975, reste 0.`}
+ {y:'in',q:`Dans la division euclidienne de 975 par 25, quel est le quotient ?`,a:['39'],x:`25 × 39 = 975, reste 0.`}
  ]},
 
 {id:'N6',t:'La division décimale',s:'Quotient exact ou approché, par 10, par un décimal',c:'#8b5cf6',d:'#6d3fd6',
@@ -7063,7 +7063,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.44',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.45',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
