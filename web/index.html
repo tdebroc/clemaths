@@ -1188,7 +1188,7 @@ const L3=[
   k:{y:'in',q:`Calcule : 312 × 3`,a:['936'],x:`312 × 3 = 936.`}},
  {h:`Par un nombre à plusieurs chiffres`,b:`<p>Pose et effectue l’opération suivante.<br><b>435 × 27</b></p><div class="vis">${pose(['    435','×    27','  3 045','+ 8 700',' 11 745'],[2,4],[[0,'',['','1','']],[0,'',['2','3','']]])}</div><ul><li>On met sur la 1re ligne le nombre qui a le plus de chiffres.</li><li>1re ligne : 435 × 7 = 3 045 (retenues 3 puis 2).</li><li>2e ligne : 435 × 20 = 8 700 (le 0 des unités, puis 435 × 2).</li><li>On additionne les lignes : 11 745.</li></ul>`,
   k:{y:'mcq',q:`Dans la multiplication posée 435 × 27, que vaut la 2e ligne ?`,c:['435 × 20 = 8 700','435 × 2 = 870','435 × 7 = 3 045','27 × 4 = 108'],x:`Le 2 de 27 vaut 2 dizaines : 435 × 20.`}},
- {h:`Zéros intercalés et multiples de 10`,b:`<p><b>Zéro intercalé</b> (5 241 × 306) : on met le nombre avec le zéro en 2e ligne, et on ne fait <b>pas de ligne</b> pour le zéro (on décale directement de deux rangs).</p><p><b>Multiples de 10</b> : on ne s'occupe pas des zéros pendant le calcul, on les rajoute à la fin.</p><div class="key">450 × 170 = (45 × 17) × 100 = 765 × 100 = <b>76 500</b></div>`,
+ {h:`Zéros intercalés et multiples de 10`,b:`<p><b>Zéro intercalé</b> : on met le nombre avec le zéro en 2e ligne, et on ne fait <b>pas de ligne</b> pour le zéro (on décale directement de deux rangs).</p><p>Pose et effectue l’opération suivante.<br><b>5 241 × 306</b></p><div class="vis">${pose(['      5 241','×       306','     31 446','+ 1 572 300','  1 603 746'],[2,4],[[0,'',['','','1','','']],[0,'',['1','','2','','']]])}</div><ul><li>1re ligne : 5 241 × 6 = 31 446.</li><li>Pas de ligne pour le zéro des dizaines.</li><li>2e ligne : 5 241 × 300 = 1 572 300.</li></ul><p><b>Multiples de 10</b> : on ne s'occupe pas des zéros pendant le calcul, on les rajoute à la fin.</p><div class="key">450 × 170 = (45 × 17) × 100 = 765 × 100 = <b>76 500</b></div>`,
   k:{y:'in',q:`Calcule : 370 × 640`,a:['236800'],x:`37 × 64 = 2 368, puis on ajoute les 2 zéros.`}},
  {h:`Multiplier deux décimaux`,b:`<div class="warn">Erreur classique : 5,5 × 3,5 n'est pas 15,25 (on ne multiplie pas les parties entières et décimales séparément). La bonne réponse est 19,25.</div><p>Pose et effectue l’opération suivante.<br><b>5,64 × 2,7</b></p><ol><li>Ordre de grandeur : 5,64 × 2,7 ≈ 6 × 3 = 18.</li><li>On pose sans aligner les virgules et on calcule comme avec des entiers : 564 × 27 = 15 228.</li><li>On <b>compte les chiffres après la virgule</b> dans les deux facteurs : 2 + 1 = 3.</li><li>Le résultat en a autant : <b>15,228</b>, proche de 18 : vraisemblable.</li></ol>`,
   k:{y:'in',q:`Calcule : 1,5 × 1,2`,a:['1,8','1,80'],x:`15 × 12 = 180, 2 chiffres après la virgule : 1,80 = 1,8.`}},
@@ -7063,7 +7063,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.38',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.39',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
