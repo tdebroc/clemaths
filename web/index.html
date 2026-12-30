@@ -921,7 +921,7 @@ const L2=[
   k:{y:'mcq',fixed:1,q:`7 … 7,0`,c:['='],o:['<','>','='],x:`7 = 7,0 : le zéro après la virgule ne change rien.`}},
  {h:`Comparer deux entiers`,b:`<p><b>Étape 1</b> : on compte les chiffres. Le plus petit nombre est celui qui en a le moins.</p><div class="key">543 (3 chiffres) &lt; 6 435 (4 chiffres)</div><p><b>Étape 2</b> : même nombre de chiffres ? On compare les chiffres de même rang, de gauche à droite, jusqu'au premier qui diffère.</p><div class="key">1<u>2</u> 465 &lt; 1<u>3</u> 523 : les dizaines de mille sont égales, puis 2 &lt; 3 aux unités de mille.</div><div class="warn">Attention aux zéros inutiles : 05 632 a l'air d'avoir 5 chiffres, mais 5 632 &lt; 6 735. Et les nombres doivent être dans la même unité.</div>`,
   k:{y:'mcq',fixed:1,q:`45 158 024 … 45 185 824`,c:['<'],o:['<','>','='],x:`Même nombre de chiffres. 45 1… = 45 1…, puis 5 < 8 au rang des dizaines de mille.`}},
- {h:`Comparer deux décimaux`,b:`<ol><li>On compare d'abord les <b>parties entières</b>.</li><li>Si elles sont égales, on compare les <b>parties décimales</b>, chiffre par chiffre, de gauche à droite.</li></ol><div class="key">24,78<b>2</b> et 24,76<b>5</b> : parties entières égales, dixièmes égaux (7), centièmes 8 &gt; 6, donc 24,782 &gt; 24,765.</div><div class="warn">Ce n'est pas le nombre de chiffres après la virgule qui compte, c'est leur valeur : 3,5 &gt; 3,48. Si besoin, on complète avec des zéros : 3,50 &gt; 3,48.</div><p>Méthode anti-erreur : on parcourt les deux nombres des yeux et on <b>souligne le premier chiffre différent</b>.</p>`,
+ {h:`Comparer deux décimaux`,b:`<ol><li>On compare d'abord les <b>parties entières</b>.</li><li>Si elles sont égales, on compare les <b>parties décimales</b>, chiffre par chiffre, de gauche à droite.</li></ol><div class="key">24,7<b style="color:#c62828">8</b>2 et 24,7<b style="color:#c62828">6</b>5 : parties entières égales, dixièmes égaux (7), centièmes 8 &gt; 6, donc 24,782 &gt; 24,765.</div><div class="warn">Ce n'est pas le nombre de chiffres après la virgule qui compte, c'est leur valeur : 3,5 &gt; 3,48. Si besoin, on complète avec des zéros : 3,50 &gt; 3,48.</div><p>Méthode anti-erreur : on parcourt les deux nombres des yeux et on <b>souligne le premier chiffre différent</b>.</p>`,
   k:{y:'mcq',fixed:1,q:`3,5 … 3,48`,c:['>'],o:['<','>','='],x:`3,50 contre 3,48 : 5 dixièmes > 4 dixièmes.`}},
  {h:`Deux unités différentes`,b:`<p>Comparer 6,5 kg et 6 050 g en <b>3 étapes</b> :</p><ol><li>On convertit dans la même unité, de préférence la plus petite (pas de virgule) : 6,5 kg = 6 500 g.</li><li>On compare : 6 500 g &gt; 6 050 g.</li><li>On conclut avec les unités de l'énoncé : <b>6,5 kg &gt; 6 050 g</b>.</li></ol><p>Un tableau de conversion aide beaucoup. Si après conversion les valeurs sont égales, l'étape 1 suffit : 6,5 dm = 65 cm.</p>`,
   k:{y:'mcq',fixed:1,q:`2 km … 200 m`,c:['>'],o:['<','>','='],x:`2 km = 2 000 m, et 2 000 m > 200 m.`}},
@@ -7054,7 +7054,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.33',INTRO_KEY='cm-intro-v1';
+const APP_VERSION='1.3.34',INTRO_KEY='cm-intro-v1';
 const introSeen=()=>{try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}};
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
