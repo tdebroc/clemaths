@@ -7147,13 +7147,13 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.65';
+const APP_VERSION='1.3.66';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
   <section class="intro-hero">
    <div><h1>Bienvenue sur Clemaths</h1><div class="intro-slogan">Mieux comprendre pour mieux accompagner</div>
-    <p>Des ressources en mathématiques pour les parents et les enseignants qui souhaitent accompagner leurs enfants ou leurs élèves dans leurs apprentissages.</p></div>
+    <p>Des ressources en mathématiques pour les parents et les enseignants de classe ou de soutien scolaire qui souhaitent accompagner leurs enfants ou leurs élèves dans leurs apprentissages.</p></div>
    <div class="intro-mascot" aria-hidden="true">${mascot('')}</div>
   </section>
   <section class="intro-block" id="intro-levels"><h2>Choisissez votre niveau</h2><div class="intro-levels">${YEARS.map(y=>`<button class="intro-level" data-a="introyear" data-y="${y}">${levelLogo(y)}${YN[y]}<span class="intro-school">Notions enseignées en ${YS[y]}</span><span class="intro-progress" data-intro-progress="${y}">${yearPct(y)} % du parcours</span></button>`).join('')}</div>
