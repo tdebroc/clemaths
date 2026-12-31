@@ -1897,7 +1897,7 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Les problèmes',
    k:{y:'in',q:`Un salon de jardin coûte 310 € : un parasol à 85 € et des fauteuils à 45 € l'un. Combien y a-t-il de fauteuils ?`,a:['5'],n:5,x:`Prix des fauteuils : 310 − 85 = 225 €. Nombre de fauteuils : 225 : 45 = 5.`}},
   {h:`Comparer après avoir calculé`,b:`<p>« Une puce mesure 3 mm et saute 300 fois sa taille. Une sauterelle mesure 9 mm et saute 90 fois sa taille. Laquelle saute le plus loin ? »</p><ol><li>Saut de la puce : 300 × 3 mm = 900 mm</li><li>Saut de la sauterelle : 90 × 9 mm = 810 mm</li><li>Comparaison : 810 mm &lt; 900 mm</li></ol><p><b>C'est la puce qui saute le plus loin.</b></p>`,
    k:{y:'mcq',q:`Un chat de 40 cm saute 4 fois sa taille et un écureuil de 20 cm saute 7 fois sa taille. Lequel saute le plus loin ?`,c:['Le chat','L\'écureuil','Ils sautent la même distance','On ne peut pas savoir'],x:`Chat : 4 × 40 = 160 cm. Écureuil : 7 × 20 = 140 cm. Le chat saute plus loin.`}},
-  {h:`Un budget à respecter`,b:`<p>« Les Dumas (2 adultes, 3 enfants) visitent des châteaux : carte à 22,50 € par adulte et 14 € par enfant. Le trajet coûte 250 €. Le budget est de 600 €. Quel prix maximal pour chacune des 4 nuits d'hôtel ? »</p><ol><li>Cartes : 2 × 22,50 € + 3 × 14 € = 45 € + 42 € = 87 €</li><li>Cartes et trajet : 87 € + 250 € = 337 €</li><li>Reste pour l'hôtel : 600 € − 337 € = 263 €</li><li>Prix d'une nuit : 263 € : 4 = 65,75 €</li></ol><p><b>Une nuit ne doit pas dépasser 65,75 €.</b></p>`,
+  {h:`Un budget à respecter`,b:`<p>« Les Dumas (2 adultes, 3 enfants) visitent des châteaux : carte à 22,50 € par adulte et 14 € par enfant. Le trajet coûte 250 €. Le budget est de 600 €. Ils souhaitent passer 4 nuits à l’hôtel en pension complète. Quel prix maximal peuvent-ils payer par nuit pour toute la famille ? »</p><ol><li>Cartes : 2 × 22,50 € + 3 × 14 € = 45 € + 42 € = 87 €</li><li>Cartes et trajet : 87 € + 250 € = 337 €</li><li>Reste pour l'hôtel : 600 € − 337 € = 263 €</li><li>Prix d'une nuit : 263 € : 4 = 65,75 €</li></ol><p><b>Une nuit en pension complète pour toute la famille ne doit pas dépasser 65,75 €.</b></p>`,
    k:{y:'in',q:`Une famille dispose de 500 €. Le trajet coûte 120 € et les entrées 80 €. Le reste sert à payer 3 nuits d'hôtel au même prix. Quel est le prix maximal d'une nuit, en euros ?`,a:['100'],n:100,x:`Dépenses : 120 + 80 = 200 €. Reste : 500 − 200 = 300 €. Une nuit : 300 : 3 = 100 €.`}},
   {h:`Un partage « fois plus »`,b:`<p>« Jonathan partage 1 000 € entre ses 3 filles. Cécile reçoit 3 fois plus que Romy, la plus jeune ; Pauline 4 fois plus que Romy. Combien chacune reçoit-elle ? »</p><p>On prend la part de Romy comme <b>unité</b> : Romy 1 part, Cécile 3 parts, Pauline 4 parts, soit 8 parts.</p><div class="vis">${y1n4_parts([['Romy',1],['Cécile',3],['Pauline',4]],'8 parts égales = 1 000 €')}</div><p>Une part : 1 000 € : 8 = 125 €. Romy 125 €, Cécile 3 × 125 = 375 €, Pauline 4 × 125 = 500 €. Vérification : 125 + 375 + 500 = 1 000.</p>`,
    k:{y:'in',q:`Dans le partage de Jonathan, combien Cécile reçoit-elle, en euros ?`,a:['375'],n:375,x:`1 000 : 8 = 125 € par part ; Cécile a 3 parts : 375 €.`}},
@@ -7146,7 +7146,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.67';
+const APP_VERSION='1.3.68';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
