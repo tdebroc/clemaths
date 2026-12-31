@@ -7170,7 +7170,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.71';
+const APP_VERSION='1.3.72';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
@@ -7190,7 +7190,7 @@ function intro(){
    <article class="intro-step">${I.list}<h3>3. Les bilans</h3><p>${bilanInfo()}</p></article>
    <article class="intro-step">${I.logo.replace('viewBox="0 0 48 48"','viewBox="-8 -8 64 64"')}<h3>4. Avec votre enfant</h3><p>Chaque cours se termine par les phrases qui l’aident, les pièges à surveiller et des idées de jeux pour la maison.</p></article>
   </div></section>
-  <div class="intro-end"><p>Découvrez Clemaths sans créer de compte.</p>
+  <div class="intro-end">
    <div class="foot-links"><button data-a="compte">${acOn()?'Mon compte':'Se connecter'}</button><button data-a="legal">Mentions légales</button></div><p class="app-version">Version ${APP_VERSION}</p></div>
  </main>`;
  window.scrollTo(0,0);
