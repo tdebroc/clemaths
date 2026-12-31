@@ -1,4 +1,4 @@
-// y1n4 : Multiples, diviseurs et problèmes
+// y1n4 : Les problèmes (le niveau y1n4-1 est rattaché à la période 3 pour conserver son identifiant)
 const y1n4_col=t=>String(t).includes('?')?'#ef4f4f':'#22284a';
 const y1n4_tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Lexend,sans-serif" font-size="${o.s||15}" font-weight="700" fill="${o.c||y1n4_col(t)}">${t}</text>`;
 // accolade horizontale : dir -1 = pointe vers le haut, 1 = pointe vers le bas
@@ -40,11 +40,11 @@ const y1n4_parts=(rows,cap)=>{const X=96,u=50;let s='';rows.forEach((r,i)=>{cons
 const y1n4_dots=(r,c,col='#4a5bd4')=>{const g=26,W=c*g+20,H=r*g+20;let s='';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<circle cx="${20+j*g}" cy="${20+i*g}" r="8" fill="${col}"/>`;
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${r} rangées de ${c} points">${s}</svg>`};
 
-PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
+PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Les problèmes',
  tip:'Pour chaque problème, demandez-vous d\'abord : « Qu\'est-ce que je cherche ? », puis faites un petit schéma en barres avant de choisir l\'opération.',
  levels:[
  /* ---------- 1. Multiples et diviseurs ---------- */
- {id:'y1n4-1',t:'Multiples et diviseurs',s:'Tables, multiples communs, règles de divisibilité',c:'#4a5bd4',d:'#3846b0',
+ {id:'y1n4-1',periode:3,t:'Multiples et diviseurs',s:'Tables, multiples communs, règles de divisibilité',c:'#4a5bd4',d:'#3846b0',
   lesson:[
   {h:`Qu'est-ce qu'un multiple ?`,b:`<p>Quand on multiplie un nombre entier par un autre nombre entier, le résultat est un <b>multiple</b> de chacun des deux.</p><div class="vis"><div class="cap">${y1n4_dots(3,5)}<b>3 × 5 = 15</b></div></div><p>15 est un multiple de 3 et un multiple de 5 : on peut ranger 15 points en 3 rangées de 5.</p><div class="key">M est un multiple de n s'il existe un entier k tel que <b>M = n × k</b>.</div>`,
    k:{y:'tf',q:`42 est un multiple de 6.`,a:true,x:`42 = 6 × 7 : 42 est dans la table de 6.`}},
@@ -308,13 +308,13 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
   ['Problèmes en plusieurs étapes',[['Trouver les questions intermédiaires','y1n4-6'],['Convertir les unités avant de calculer','y1n4-6']]]
  ],
  bilan:[
-  {l:'y1n4-1',y:'mcq',q:`Parmi 230, 6 785, 952 et 1 107, quel nombre est divisible par 9 ?`,c:['1 107','230','6 785','952'],x:`1 + 1 + 0 + 7 = 9. Les sommes des autres font 5, 26 et 16.`},
-  {l:'y1n4-1',y:'tf',q:`952 est divisible par 4.`,a:true,x:`Les deux derniers chiffres forment 52 = 4 × 13.`},
-  {l:'y1n4-1',y:'tf',q:`3 012 est divisible à la fois par 3 et par 4.`,a:true,x:`3 + 0 + 1 + 2 = 6, divisible par 3 ; 12 = 4 × 3.`},
-  {l:'y1n4-1',y:'sort',q:`Classe chaque nombre : est-il divisible par 3 ou non ?`,cats:['Divisible par 3','Non divisible par 3'],items:[['123',0],['2 253',0],['6 788',1],['442',1]],x:`Sommes des chiffres : 6 et 12 (oui) ; 29 et 10 (non).`},
-  {l:'y1n4-1',y:'in',q:`Quel est le plus petit multiple commun de 6 et de 8, autre que 0 ?`,a:['24'],n:24,x:`Multiples de 8 : 8, 16, 24… 24 = 6 × 4 est le premier aussi multiple de 6.`},
-  {l:'y1n4-1',y:'mcq',q:`Quelle liste donne tous les diviseurs de 100 ?`,c:['1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50 ; 100','1 ; 2 ; 5 ; 10 ; 50 ; 100','2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50','1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 40 ; 50 ; 100'],x:`100 = 1 × 100 = 2 × 50 = 4 × 25 = 5 × 20 = 10 × 10. 40 ne divise pas 100.`},
-  {l:'y1n4-1',y:'in',q:`Je suis un multiple de 9 compris entre 60 et 80, et je suis pair. Qui suis-je ?`,a:['72'],n:72,x:`Multiples de 9 entre 60 et 80 : 63 et 72. Seul 72 est pair.`},
+  {l:'y1n4-1',notion:2,y:'mcq',q:`Parmi 230, 6 785, 952 et 1 107, quel nombre est divisible par 9 ?`,c:['1 107','230','6 785','952'],x:`1 + 1 + 0 + 7 = 9. Les sommes des autres font 5, 26 et 16.`},
+  {l:'y1n4-1',notion:2,y:'tf',q:`952 est divisible par 4.`,a:true,x:`Les deux derniers chiffres forment 52 = 4 × 13.`},
+  {l:'y1n4-1',notion:2,y:'tf',q:`3 012 est divisible à la fois par 3 et par 4.`,a:true,x:`3 + 0 + 1 + 2 = 6, divisible par 3 ; 12 = 4 × 3.`},
+  {l:'y1n4-1',notion:2,y:'sort',q:`Classe chaque nombre : est-il divisible par 3 ou non ?`,cats:['Divisible par 3','Non divisible par 3'],items:[['123',0],['2 253',0],['6 788',1],['442',1]],x:`Sommes des chiffres : 6 et 12 (oui) ; 29 et 10 (non).`},
+  {l:'y1n4-1',notion:0,y:'in',q:`Quel est le plus petit multiple commun de 6 et de 8, autre que 0 ?`,a:['24'],n:24,x:`Multiples de 8 : 8, 16, 24… 24 = 6 × 4 est le premier aussi multiple de 6.`},
+  {l:'y1n4-1',notion:1,y:'mcq',q:`Quelle liste donne tous les diviseurs de 100 ?`,c:['1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50 ; 100','1 ; 2 ; 5 ; 10 ; 50 ; 100','2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50','1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 40 ; 50 ; 100'],x:`100 = 1 × 100 = 2 × 50 = 4 × 25 = 5 × 20 = 10 × 10. 40 ne divise pas 100.`},
+  {l:'y1n4-1',notion:0,y:'in',q:`Je suis un multiple de 9 compris entre 60 et 80, et je suis pair. Qui suis-je ?`,a:['72'],n:72,x:`Multiples de 9 entre 60 et 80 : 63 et 72. Seul 72 est pair.`},
   {l:'y1n4-2',y:'order',q:`Range ces étapes de la démarche dans l'ordre.`,items:['Lire','Analyser','Calculer','Vérifier','Rédiger la réponse'],sep:'→',x:`On comprend avant de calculer, on vérifie avant de rédiger.`},
   {l:'y1n4-2',y:'mcq',q:`Un cinéma vend ses places 8 € l'une. Quelle information manque pour calculer sa recette de samedi ?`,c:['Le nombre de places vendues samedi','Le prix d\'une place','Le titre du film','L\'heure de la séance'],x:`Recette = nombre de places × 8 € : il manque le nombre de places.`},
   {l:'y1n4-3',y:'mcq',q:`« Pierre achète une trousse à 3 € et un cahier. Il dépense 12 € en tout. » Que cherche-t-on pour trouver le prix du cahier, et par quelle opération ?`,c:['Une partie, par une soustraction','Le tout, par une addition','Une partie, par une division','Le tout, par une multiplication'],x:`Le tout (12 €) est connu : cahier = 12 − 3 = 9 €.`},
@@ -345,6 +345,9 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
   {l:'y1n4-3',y:'mcq',q:`Lis ce schéma. Quel calcul donne la transformation ?`,v:()=>y1n4_tr('45','?','62'),c:['62 − 45','62 + 45','45 − 62','45 × 62'],x:`45 + ? = 62, donc ? = 62 − 45 = 17.`},
   {l:'y1n4-4',y:'in',q:`Une boîte contient 8 rangées de 15 chocolats. Combien de chocolats contient-elle ?`,a:['120'],n:120,x:`Parts égales : 8 × 15 = 120 chocolats.`},
   {l:'y1n4-6',y:'in',q:`Un club achète 5 ballons à 18 € l'un et un filet à 35 €. Combien paie-t-il en tout, en euros ?`,a:['125'],n:125,x:`Ballons : 5 × 18 = 90 €. Total : 90 + 35 = 125 €.`},
-  {l:'y1n4-6',y:'in',q:`Une recette demande 0,5 L de lait et 20 cL de crème. Quelle quantité de liquide faut-il en tout, en cL ?`,a:['70'],n:70,x:`On convertit d'abord : 0,5 L = 50 cL. Puis 50 + 20 = 70 cL.`}
+  {l:'y1n4-6',y:'in',q:`Une recette demande 0,5 L de lait et 20 cL de crème. Quelle quantité de liquide faut-il en tout, en cL ?`,a:['70'],n:70,x:`On convertit d'abord : 0,5 L = 50 cL. Puis 50 + 20 = 70 cL.`},
+  {l:'y1n4-1',notion:1,y:'in',q:`Combien de diviseurs le nombre 84 possède-t-il ?`,a:['12'],n:12,x:`Les paires sont 1 × 84, 2 × 42, 3 × 28, 4 × 21, 6 × 14 et 7 × 12 : 12 diviseurs.`},
+  {l:'y1n4-1',notion:1,y:'mcq',q:`Lequel de ces nombres est un diviseur de 126 ?`,c:['18','8','12','16'],x:`126 = 18 × 7. Ni 8, ni 12, ni 16 ne divisent exactement 126.`},
+  {l:'y1n4-6',y:'in',q:`Une association commande 7 cartons de 18 livres à 4 € par livre. Elle bénéficie d’une remise totale de 36 €. Combien paie-t-elle en euros ?`,a:['468'],n:468,x:`7 × 18 = 126 livres ; 126 × 4 = 504 € ; 504 − 36 = 468 €.`}
  ]
 });

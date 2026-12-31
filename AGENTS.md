@@ -94,7 +94,7 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 ### Périodes 1 à 3 (1re année, numération)
 
 Elles sont directement dans `web/index.html` :
-- les niveaux sont dans les tableaux `L` (L1–L5), `L2` (M1–M5) et `L3` (N1–N6) ;
+- les niveaux sont dans les tableaux `L` (L1–L5), `L2` (M1–M5) et `L3` (N1–N6) ; le chapitre Multiples et diviseurs (`y1n4-1`, conservé dans son fichier source pour garder son identifiant) est rattaché à la période 3 après les six chapitres d'opérations. La période 4 est réservée aux problèmes. Les questions de bilan de ce chapitre sont transférées au bilan de période 3, avec des générateurs pour les bilans partiels.
 - les notions sont dans `SKILLS`, `SKILLS2` et `SKILLS3`, et leur rattachement aux niveaux dans `SKMAP` ;
 - les conseils aux parents sont dans `PP` ;
 - leurs bilans sont **générés** : `GEN` contient les générateurs, `PG` les associe à chaque période, et `GL` rattache chaque générateur à un niveau pour les bilans partiels.

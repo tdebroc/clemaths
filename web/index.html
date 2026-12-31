@@ -1365,7 +1365,7 @@ const P=[
  {k:'Période 1',t:'Structure des nombres',boss:BOSS,skills:SKILLS,sk:'sk',tip:'Tracez un tableau de numération sur un brouillon : c\'est le meilleur anti-erreur.'},
  {k:'Période 2',t:'Ordre et repérage',boss:BOSS2,skills:SKILLS2,sk:'p2sk',tip:'Soulignez le premier chiffre différent, et dessinez une droite graduée au brouillon dès qu\'il faut situer un nombre.'}
 ,
- {k:'Période 3',t:'Les quatre opérations',boss:BOSS3,skills:SKILLS3,sk:'p3sk',tip:'Cherchez un ordre de grandeur avant chaque calcul, et posez les opérations sur un brouillon quadrillé.'}
+ {k:'Période 3',t:'Les quatre opérations, multiples et diviseurs',boss:BOSS3,skills:SKILLS3,sk:'p3sk',tip:'Cherchez un ordre de grandeur avant chaque calcul, et posez les opérations sur un brouillon quadrillé.'}
 ];
 L.forEach(l=>{if(l.p==null)l.p=0});L2.forEach(l=>{l.p=1;L.push(l)});L3.forEach(l=>{l.p=2;L.push(l)});
 
@@ -1566,6 +1566,16 @@ GEN.push(
 // exercices générés par thème de période (indices dans GEN) ; niveau minimal pour le bilan expert
 const GL=[{2:'L2',9:'L3',10:'L5',17:'L5',21:'L3',26:'L5',29:'L1',30:'L2',31:'L2',32:'L4',33:'L5',34:'L5'},{3:'M1',4:'M1',6:'M3',8:'M5',9:'M4',10:'M1',11:'M2',17:'M2',18:'M4',35:'M2',36:'M4',37:'M2'},{0:'N2',1:'N1',5:'N6',7:'N1',12:'N1',13:'N3',14:'N5',15:'N6',16:'N6',19:'N6',20:'N4',22:'N2',23:'N3',24:'N6',25:'N2',27:'N3',28:'N5'}];
 const PG=[[2,9,10,17,21,26],[3,4,6,8,9,10,11,17,18],[0,1,5,7,12,13,14,15,16,19,20,22,23,24,25,27,28]],PGMIN=[3,3,4];
+// Générateurs propres au chapitre déplacé et à la division (période 3).
+const MULT_GEN=GEN.length;
+GEN.push(
+ {lv:3,p:[2],f:()=>{const [a,b]=rpick([[8,12],[9,15],[7,11],[6,14],[12,18],[8,14],[9,12],[10,14],[15,20]]);let n=Math.max(a,b);while(n%a||n%b)n++;return Q('Quel est le plus petit multiple commun non nul de '+a+' et de '+b+' ?',n,0,'Le premier multiple positif commun à '+a+' et '+b+' est '+n+'.')}},
+ {lv:4,p:[2],f:()=>{const n=rpick([42,45,54,63,70,90,96,98,105,108,112,120,135,144,150,162,168,180,189,196]);const ds=[];for(let i=1;i<=n;i++)if(n%i===0)ds.push(i);return Q('Combien de diviseurs positifs possède '+n+' ?',ds.length,0,'Diviseurs : '+ds.join(' ; ')+'.')}},
+ {lv:4,p:[2],f:()=>{const n=ri(20000,95000),d=rpick([2,3,4,5,6,9,10]),r=n%d;return{y:'tf',q:fmtN(n)+' est divisible par '+d+'.',a:r===0,x:fmtN(n)+' = '+d+' × '+fmtN(Math.floor(n/d))+(r?' + '+r+'. Le reste est non nul.':'. Le reste est nul.')}}},
+ {lv:3,p:[2],f:()=>{const a=ri(7,24),b=ri(8,19);return rnd()<.5?Q('On répartit '+a*b+' jetons également entre '+a+' élèves. Combien de jetons reçoit chacun ?',b,0,a*b+' : '+a+' = '+b+' jetons (division partition).'):Q('On range '+a*b+' jetons par sachets de '+b+' jetons. Combien de sachets remplit-on ?',a,0,a*b+' : '+b+' = '+a+' sachets (division quotition).')}}
+);
+for(let k=0;k<3;k++)GL[2][MULT_GEN+k]='y1n4-1';
+GL[2][MULT_GEN+3]='N4';
 const BX={2:{n:'Corsé',d:'Plus exigeant que le bilan',q:'15 exercices plus exigeants',bonus:30},3:{n:'Expert',d:'Les exercices les plus difficiles de la période, nouveaux à chaque essai',q:'12 exercices',bonus:60}};
 const isBx=i=>/^b\dx[23]$/.test(String(i));
 const isCons=i=>/^c\d+$/.test(String(i));
@@ -1580,7 +1590,7 @@ const SKMAP=[
  [['M1','M1','M2','M2','M2','M1'],['M3','M3'],['M4','M4','M5','M5']],
  [['N1','N1','N1','N1'],['N2','N2',['N2','N3'],'N3'],['N4','N4','N5','N6','N6']]];
 /* @@PERIODS-START@@ */
-// y1n4 : Multiples, diviseurs et problèmes
+// y1n4 : Les problèmes (le niveau y1n4-1 est rattaché à la période 3 pour conserver son identifiant)
 const y1n4_col=t=>String(t).includes('?')?'#ef4f4f':'#22284a';
 const y1n4_tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Lexend,sans-serif" font-size="${o.s||15}" font-weight="700" fill="${o.c||y1n4_col(t)}">${t}</text>`;
 // accolade horizontale : dir -1 = pointe vers le haut, 1 = pointe vers le bas
@@ -1622,11 +1632,11 @@ const y1n4_parts=(rows,cap)=>{const X=96,u=50;let s='';rows.forEach((r,i)=>{cons
 const y1n4_dots=(r,c,col='#4a5bd4')=>{const g=26,W=c*g+20,H=r*g+20;let s='';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<circle cx="${20+j*g}" cy="${20+i*g}" r="8" fill="${col}"/>`;
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${r} rangées de ${c} points">${s}</svg>`};
 
-PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
+PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Les problèmes',
  tip:'Pour chaque problème, demandez-vous d\'abord : « Qu\'est-ce que je cherche ? », puis faites un petit schéma en barres avant de choisir l\'opération.',
  levels:[
  /* ---------- 1. Multiples et diviseurs ---------- */
- {id:'y1n4-1',t:'Multiples et diviseurs',s:'Tables, multiples communs, règles de divisibilité',c:'#4a5bd4',d:'#3846b0',
+ {id:'y1n4-1',periode:3,t:'Multiples et diviseurs',s:'Tables, multiples communs, règles de divisibilité',c:'#4a5bd4',d:'#3846b0',
   lesson:[
   {h:`Qu'est-ce qu'un multiple ?`,b:`<p>Quand on multiplie un nombre entier par un autre nombre entier, le résultat est un <b>multiple</b> de chacun des deux.</p><div class="vis"><div class="cap">${y1n4_dots(3,5)}<b>3 × 5 = 15</b></div></div><p>15 est un multiple de 3 et un multiple de 5 : on peut ranger 15 points en 3 rangées de 5.</p><div class="key">M est un multiple de n s'il existe un entier k tel que <b>M = n × k</b>.</div>`,
    k:{y:'tf',q:`42 est un multiple de 6.`,a:true,x:`42 = 6 × 7 : 42 est dans la table de 6.`}},
@@ -1890,13 +1900,13 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
   ['Problèmes en plusieurs étapes',[['Trouver les questions intermédiaires','y1n4-6'],['Convertir les unités avant de calculer','y1n4-6']]]
  ],
  bilan:[
-  {l:'y1n4-1',y:'mcq',q:`Parmi 230, 6 785, 952 et 1 107, quel nombre est divisible par 9 ?`,c:['1 107','230','6 785','952'],x:`1 + 1 + 0 + 7 = 9. Les sommes des autres font 5, 26 et 16.`},
-  {l:'y1n4-1',y:'tf',q:`952 est divisible par 4.`,a:true,x:`Les deux derniers chiffres forment 52 = 4 × 13.`},
-  {l:'y1n4-1',y:'tf',q:`3 012 est divisible à la fois par 3 et par 4.`,a:true,x:`3 + 0 + 1 + 2 = 6, divisible par 3 ; 12 = 4 × 3.`},
-  {l:'y1n4-1',y:'sort',q:`Classe chaque nombre : est-il divisible par 3 ou non ?`,cats:['Divisible par 3','Non divisible par 3'],items:[['123',0],['2 253',0],['6 788',1],['442',1]],x:`Sommes des chiffres : 6 et 12 (oui) ; 29 et 10 (non).`},
-  {l:'y1n4-1',y:'in',q:`Quel est le plus petit multiple commun de 6 et de 8, autre que 0 ?`,a:['24'],n:24,x:`Multiples de 8 : 8, 16, 24… 24 = 6 × 4 est le premier aussi multiple de 6.`},
-  {l:'y1n4-1',y:'mcq',q:`Quelle liste donne tous les diviseurs de 100 ?`,c:['1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50 ; 100','1 ; 2 ; 5 ; 10 ; 50 ; 100','2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50','1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 40 ; 50 ; 100'],x:`100 = 1 × 100 = 2 × 50 = 4 × 25 = 5 × 20 = 10 × 10. 40 ne divise pas 100.`},
-  {l:'y1n4-1',y:'in',q:`Je suis un multiple de 9 compris entre 60 et 80, et je suis pair. Qui suis-je ?`,a:['72'],n:72,x:`Multiples de 9 entre 60 et 80 : 63 et 72. Seul 72 est pair.`},
+  {l:'y1n4-1',notion:2,y:'mcq',q:`Parmi 230, 6 785, 952 et 1 107, quel nombre est divisible par 9 ?`,c:['1 107','230','6 785','952'],x:`1 + 1 + 0 + 7 = 9. Les sommes des autres font 5, 26 et 16.`},
+  {l:'y1n4-1',notion:2,y:'tf',q:`952 est divisible par 4.`,a:true,x:`Les deux derniers chiffres forment 52 = 4 × 13.`},
+  {l:'y1n4-1',notion:2,y:'tf',q:`3 012 est divisible à la fois par 3 et par 4.`,a:true,x:`3 + 0 + 1 + 2 = 6, divisible par 3 ; 12 = 4 × 3.`},
+  {l:'y1n4-1',notion:2,y:'sort',q:`Classe chaque nombre : est-il divisible par 3 ou non ?`,cats:['Divisible par 3','Non divisible par 3'],items:[['123',0],['2 253',0],['6 788',1],['442',1]],x:`Sommes des chiffres : 6 et 12 (oui) ; 29 et 10 (non).`},
+  {l:'y1n4-1',notion:0,y:'in',q:`Quel est le plus petit multiple commun de 6 et de 8, autre que 0 ?`,a:['24'],n:24,x:`Multiples de 8 : 8, 16, 24… 24 = 6 × 4 est le premier aussi multiple de 6.`},
+  {l:'y1n4-1',notion:1,y:'mcq',q:`Quelle liste donne tous les diviseurs de 100 ?`,c:['1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50 ; 100','1 ; 2 ; 5 ; 10 ; 50 ; 100','2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 50','1 ; 2 ; 4 ; 5 ; 10 ; 20 ; 25 ; 40 ; 50 ; 100'],x:`100 = 1 × 100 = 2 × 50 = 4 × 25 = 5 × 20 = 10 × 10. 40 ne divise pas 100.`},
+  {l:'y1n4-1',notion:0,y:'in',q:`Je suis un multiple de 9 compris entre 60 et 80, et je suis pair. Qui suis-je ?`,a:['72'],n:72,x:`Multiples de 9 entre 60 et 80 : 63 et 72. Seul 72 est pair.`},
   {l:'y1n4-2',y:'order',q:`Range ces étapes de la démarche dans l'ordre.`,items:['Lire','Analyser','Calculer','Vérifier','Rédiger la réponse'],sep:'→',x:`On comprend avant de calculer, on vérifie avant de rédiger.`},
   {l:'y1n4-2',y:'mcq',q:`Un cinéma vend ses places 8 € l'une. Quelle information manque pour calculer sa recette de samedi ?`,c:['Le nombre de places vendues samedi','Le prix d\'une place','Le titre du film','L\'heure de la séance'],x:`Recette = nombre de places × 8 € : il manque le nombre de places.`},
   {l:'y1n4-3',y:'mcq',q:`« Pierre achète une trousse à 3 € et un cahier. Il dépense 12 € en tout. » Que cherche-t-on pour trouver le prix du cahier, et par quelle opération ?`,c:['Une partie, par une soustraction','Le tout, par une addition','Une partie, par une division','Le tout, par une multiplication'],x:`Le tout (12 €) est connu : cahier = 12 − 3 = 9 €.`},
@@ -1927,7 +1937,10 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Multiples, diviseurs et problèmes',
   {l:'y1n4-3',y:'mcq',q:`Lis ce schéma. Quel calcul donne la transformation ?`,v:()=>y1n4_tr('45','?','62'),c:['62 − 45','62 + 45','45 − 62','45 × 62'],x:`45 + ? = 62, donc ? = 62 − 45 = 17.`},
   {l:'y1n4-4',y:'in',q:`Une boîte contient 8 rangées de 15 chocolats. Combien de chocolats contient-elle ?`,a:['120'],n:120,x:`Parts égales : 8 × 15 = 120 chocolats.`},
   {l:'y1n4-6',y:'in',q:`Un club achète 5 ballons à 18 € l'un et un filet à 35 €. Combien paie-t-il en tout, en euros ?`,a:['125'],n:125,x:`Ballons : 5 × 18 = 90 €. Total : 90 + 35 = 125 €.`},
-  {l:'y1n4-6',y:'in',q:`Une recette demande 0,5 L de lait et 20 cL de crème. Quelle quantité de liquide faut-il en tout, en cL ?`,a:['70'],n:70,x:`On convertit d'abord : 0,5 L = 50 cL. Puis 50 + 20 = 70 cL.`}
+  {l:'y1n4-6',y:'in',q:`Une recette demande 0,5 L de lait et 20 cL de crème. Quelle quantité de liquide faut-il en tout, en cL ?`,a:['70'],n:70,x:`On convertit d'abord : 0,5 L = 50 cL. Puis 50 + 20 = 70 cL.`},
+  {l:'y1n4-1',notion:1,y:'in',q:`Combien de diviseurs le nombre 84 possède-t-il ?`,a:['12'],n:12,x:`Les paires sont 1 × 84, 2 × 42, 3 × 28, 4 × 21, 6 × 14 et 7 × 12 : 12 diviseurs.`},
+  {l:'y1n4-1',notion:1,y:'mcq',q:`Lequel de ces nombres est un diviseur de 126 ?`,c:['18','8','12','16'],x:`126 = 18 × 7. Ni 8, ni 12, ni 16 ne divisent exactement 126.`},
+  {l:'y1n4-6',y:'in',q:`Une association commande 7 cartons de 18 livres à 4 € par livre. Elle bénéficie d’une remise totale de 36 €. Combien paie-t-elle en euros ?`,a:['468'],n:468,x:`7 × 18 = 126 livres ; 126 × 4 = 504 € ; 504 − 36 = 468 €.`}
  ]
 });
 
@@ -6867,7 +6880,16 @@ PERIODS.push({key:'y2g4',y:1,tr:'g',n:4,t:'Solides et volumes',
 /* @@PERIODS-END@@ */
 // niveaux de formation et parcours : y (0 = initiation, 1 = approfondissement), tr ('n' numération, 'g' géométrie et mesures)
 P.forEach((pp,i)=>{pp.y=0;pp.tr='n';pp.n=i+1;pp.gen=i;pp.skills=pp.skills.map(([g,list],gi)=>[g,list.map((t,si)=>[t,SKMAP[i][gi][si]])])});
-PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{const p=P.length;P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills:x.skills,sk:x.key,bank:x.bilan,boss:{id:'B-'+x.key,t:'Bilans de la période '+x.n,s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'}});x.levels.forEach(l=>{l.p=p;L.push(l);if(l.pp)PP[l.id]=l.pp})});
+PERIODS.sort((a,b)=>a.y-b.y||(a.tr>b.tr?-1:a.tr<b.tr?1:0)||a.n-b.n).forEach(x=>{
+ const p=P.length,moved=new Set(x.levels.filter(l=>x.key==='y1n4'&&l.periode===3).map(l=>l.id)),bank=x.bilan.map((q,j)=>({...q,bi:j}));
+ const movedSkill=it=>[].concat(it[1]).every(id=>moved.has(id)),skills=x.skills.map(([g,items])=>[g,items.filter(it=>!movedSkill(it))]).filter(([,items])=>items.length);
+ if(moved.size){
+  P[2].skills.push(...x.skills.map(([g,items])=>[g,items.filter(movedSkill)]).filter(([,items])=>items.length));
+  P[2].extraBank=bank.filter(q=>moved.has(q.l));
+ }
+ P.push({k:'Période '+x.n,t:x.t,tip:x.tip,y:x.y,tr:x.tr,n:x.n,skills,sk:x.key,bank:bank.filter(q=>!moved.has(q.l)),...(moved.size?{legacyBank:bank}:{}),boss:{id:'B-'+x.key,t:'Bilans de la période '+x.n,s:'Bilan partiel ou Bilan final',c:'#ffb703',d:'#e09a00'}});
+ x.levels.forEach(l=>{l.p=moved.has(l.id)?2:p;L.push(l);if(l.pp)PP[l.id]=l.pp});
+});
 const YN=['Initiation','Approfondissement'],YS=['CM1–CM2','6ème–5ème'],TN={n:'Numération',g:'Géométrie et mesures'};
 const pLab=p=>YN[P[p].y]+' · '+TN[P[p].tr]+' · '+P[p].k;
 const prevP=p=>P.findIndex(q=>q.y===P[p].y&&q.tr===P[p].tr&&q.n===P[p].n-1);
@@ -6877,19 +6899,43 @@ const yearOpen=y=>true;
 const YEARS=[...new Set(P.map(q=>q.y))].sort();
 const skLv=(p,gi,si)=>[].concat(P[p].skills[gi][1][si][1]).map(id=>L.find(l=>l.id===id));
 const skDone=(p,gi,si)=>skLv(p,gi,si).every(l=>passed(l.id));
-const pSel=p=>{S.psel=S.psel||{};const a=(S.psel[p]||[]).filter(k=>{const[g,s]=k.split('.').map(Number);return P[p].skills[g]&&P[p].skills[g][1][s]});return S.psel[p]=a};
+// Les sélections anciennes de la période 4 suivent la notion déplacée, sans toucher aux acquis.
+const P4=P.findIndex(q=>q.sk==='y1n4');
+function migrateP4Selection(s){
+ if(s.p4Layout===2)return s;
+ if(s.psel&&Array.isArray(s.psel[P4])){
+  const anciens=s.psel[P4],deplaces=anciens.filter(k=>/^0\.[0-2]$/.test(k)).map(k=>'3.'+k.split('.')[1]);
+  if(deplaces.length)s.psel[2]=[...new Set([...(s.psel[2]||[]),...deplaces])];
+  s.psel[P4]=anciens.filter(k=>/^\d+\.\d+$/.test(k)&&+k.split('.')[0]>0).map(k=>(+k.split('.')[0]-1)+'.'+k.split('.')[1]);
+ }
+ s.p4Layout=2;return s;
+}
+const pSel=p=>{migrateP4Selection(S);S.psel=S.psel||{};const a=(S.psel[p]||[]).filter(k=>{const[g,s]=k.split('.').map(Number);return P[p].skills[g]&&P[p].skills[g][1][s]});return S.psel[p]=a};
 const partIds=p=>new Set(pSel(p).flatMap(k=>{const[g,s]=k.split('.').map(Number);return [].concat(P[p].skills[g][1][s][1])}));
-const partBank=p=>{const ids=partIds(p),all=P[p].bank.map((q,j)=>({...q,bi:j})),f=all.filter(q=>ids.has(q.l));return f.length?f:all};
+const partBank=p=>{const ids=partIds(p),all=P[p].bank,f=all.filter(q=>ids.has(q.l));return f.length?f:all};
 const partN=p=>Math.min(20,Math.max(12,3*pSel(p).length),P[p].bank?partBank(p).length:99);
 const pgoTxt=p=>{const k=pSel(p).length;return k<PART_MIN?'Cochez encore '+(PART_MIN-k)+' notion'+(PART_MIN-k>1?'s':''):'Lancer le bilan partiel ('+partN(p)+' questions)'};
 function partQs(p){
  const n=partN(p);if(P[p].bank)return shuffle(partBank(p)).slice(0,n);
- const g=P[p].gen,ids=partIds(p);let ks=PGi(g).filter(k=>ids.has(GL[g][k]));if(!ks.length)ks=PGi(g);
- const out=[];let deck=[],t=0;while(out.length<n&&t++<400){if(!deck.length)deck=shuffle(ks);const q=GEN[deck.pop()].f();if(q&&!(seenAt().has(q.q)&&!q.v&&!q.items))out.push(q)}return out;
+ const g=P[p].gen,ids=partIds(p),sel=pSel(p);let ks=PGi(g).filter(k=>ids.has(GL[g][k])&&(g!==2||k<MULT_GEN||k>=MULT_GEN+3||sel.includes('3.'+(k-MULT_GEN))));if(!ks.length)ks=PGi(g);
+ return genDistinct(ks,n,g);
 }
 // textes des questions d'atelier et de cours : un bilan ne les reprend jamais
 let AT=null;const seenAt=()=>AT||(AT=new Set(L.flatMap(l=>l.quiz.map(q=>q.q).concat(l.lesson.filter(c=>c.k).map(c=>c.k.q)))));
 const PGi=p=>[...PG[p],...GEN.map((g,k)=>g.p&&g.p.includes(p)?k:-1).filter(k=>k>=0)];
+const bankQ=(p,bi,legacy=false)=>(legacy&&P[p]?.legacyBank||P[p]?.bank||P[p]?.extraBank||[]).find(q=>q.bi===bi)||null;
+function genDistinct(ks,n,p){
+ const out=[],seen=new Set();let deck=[],t=0;
+ while(out.length<n&&t++<400&&ks.length){if(!deck.length)deck=shuffle(ks);const k=deck.pop(),q=GEN[k].f();if(!q)continue;const sig=JSON.stringify([q.q,q.c,q.items,q.a,q.n]);if(seen.has(sig)||seenAt().has(q.q)&&!q.v&&!q.items)continue;seen.add(sig);out.push({...q,l:GL[p][k]});}
+ return out;
+}
+function finalQs(p){
+ if(p!==2)return P[p].gen!=null?genP(P[p].gen,1,BILAN_N,4):shuffle(P[p].bank);
+ // 24 questions sur les six chapitres d'opérations et 6 sur les trois notions du dernier chapitre.
+ const ops=Array.from({length:6},(_,i)=>'N'+(i+1)).flatMap(id=>genDistinct(PGi(2).filter(k=>GL[2][k]===id),4,2));
+ const mult=[0,1,2].flatMap(n=>shuffle(P[2].extraBank.filter(q=>q.notion===n)).slice(0,2));
+ return shuffle([...ops,...mult]);
+}
 // bilan : on passe par chaque type d'exercice (ordre mélangé) pour varier au maximum
 function genP(p,minLv,n,maxLv=6){const pool=PGi(p).map(k=>GEN[k]).filter(g=>g&&g.lv>=minLv&&g.lv<=maxLv),out=[];let deck=[],t=0;while(out.length<n&&t++<400){if(!deck.length)deck=shuffle(pool);const q=deck.pop().f();if(q&&!(seenAt().has(q.q)&&!q.v&&!q.items))out.push(q)}return out}
 function genSet(d,n){const out=[];let last=null,g0=0;while(out.length<n&&g0++<300){const own=GEN.filter(g=>g.lv===d),all=GEN.filter(g=>g.lv<=d),g=(own.length&&rnd()<.55)?rpick(own):rpick(all);if(g===last)continue;const q=g.f();if(!q)continue;last=g;out.push(q)}return out}
@@ -7069,7 +7115,7 @@ function tabsHtml(tr){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.57';
+const APP_VERSION='1.3.58';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');
  $('#app').innerHTML=`<main class="intro-page">
@@ -7354,7 +7400,7 @@ function quiz(i){
   if(isPart(i)&&pSel(+String(i).slice(1)).length<PART_MIN){lockedTip('Cochez au moins '+PART_MIN+' notions pour le bilan partiel.');return}
   if(/^d[1-6]$/.test(String(i))&&beltIdx(S.xp)<+String(i).slice(1)){lockedTip('Ce défi se débloque à la ceinture correspondante.');return}}
  stopT();closeSheet();let qs,title,col,dojo=false;
- if(isBoss(i)){const p=bossP(i);qs=P[p].gen!=null?genP(P[p].gen,1,BILAN_N,4):shuffle(P[p].bank.map((q,j)=>({...q,bi:j})));title='Bilan final · '+P[p].k;col=P[p].boss.d}
+ if(isBoss(i)){const p=bossP(i);qs=finalQs(p);title='Bilan final · '+P[p].k;col=P[p].boss.d}
  else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=k===2?genP(p,[2,2,3][p],15):genP(p,PGMIN[p],12);title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
  else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));
   // approfondissement : questions tirées des bilans des périodes ouvertes
@@ -7367,7 +7413,10 @@ function quiz(i){
  else if(isCons(i)){const p=+String(i).slice(1);qs=shuffle(missing(p));title='Avant le bilan · '+P[p].k;col='#e0661c'}
  else{const l=L[+i];qs=l.quiz.map((q,j)=>qid(l,j));title='Atelier · '+l.t;col=l.d}
  const leit=isBoss(i)||isBx(i);
- if(leit){S.lbox=S.lbox||{};const bk=isBoss(i)?P[bossP(i)].bank:null,old=(S.lbox[i]||[]).slice(0,5).map(q=>q.bi!=null?(bk&&bk[q.bi]?{...bk[q.bi],bi:q.bi}:null):q).filter(Boolean),ob=new Set(old.map(q=>q.bi).filter(x=>x!=null));if(old.length)qs=old.map(q=>({...q,back:1})).concat(qs.filter(q=>q.bi==null||!ob.has(q.bi))).slice(0,Math.max(qs.length,old.length))}
+ if(leit){S.lbox=S.lbox||{};const p=isBoss(i)?bossP(i):null,old=(S.lbox[i]||[]).slice(0,5).map(q=>q.bi!=null?(p!=null?bankQ(p,q.bi):null):q).filter(Boolean),ob=new Set(old.map(q=>q.bi).filter(x=>x!=null));if(p===2){
+  // Remplacer une question de la même notion, sans retirer une autre notion du bilan.
+  const used=new Set();for(const q of old){if(!q.l)continue;let j=qs.findIndex(x=>q.bi!=null?x.bi===q.bi:x.q===q.q);if(j<0)j=qs.findIndex((x,k)=>!used.has(k)&&x.l===q.l&&(q.notion==null||x.notion===q.notion));if(j>=0&&!used.has(j)){qs[j]={...q,back:1};used.add(j)}}
+ }else if(old.length)qs=old.map(q=>({...q,back:1})).concat(qs.filter(q=>q.bi==null||!ob.has(q.bi))).slice(0,Math.max(qs.length,old.length))}
  R={mode:'quiz',i,qs,n0:qs.length,at:0,good:0,combo:0,best:0,gain:0,miss:[],title,col,leit,cons:isCons(i),ppq:i==='review'||isCons(i)||dojo?5:10,...(dojo?{dojoLeft:DOJO_MS,dojoEnd:null}: {})};drawQ();if(dojo)startDojo();
 }
 function drawQ(){
@@ -7634,7 +7683,7 @@ const hasFn=o=>{if(typeof o==='function')return true;if(!o||typeof o!=='object')
 const resP=()=>isBoss(R.i)?bossP(R.i):isPart(R.i)?+String(R.i).slice(1):null;
 const encQ=q=>!q||typeof q!=='object'?q:q.bi!=null&&resP()!=null?{_b:q.bi}:hasFn(q)?{_g:1}:q;
 const encI=x=>x&&typeof x==='object'&&x.rep!=null&&x.q?{...x,q:encQ(x.q)}:encQ(x);
-function decQ(q,p){if(!q||typeof q!=='object')return q;if(q._b!=null)return P[p]&&P[p].bank?{...P[p].bank[q._b],bi:q._b}:null;
+function decQ(q,p){if(!q||typeof q!=='object')return q;if(q._b!=null)return bankQ(p,q._b,true);
  if(q._g)return P[p]&&P[p].gen!=null?genP(P[p].gen,1,1,4)[0]||null:null;return q}
 const decI=(x,p)=>x&&typeof x==='object'&&x.rep!=null&&x.q?(decQ(x.q,p)?{...x,q:decQ(x.q,p)}:null):decQ(x,p);
 function acResSave(){if(!R)return;try{const r={...R,cur:null,qs:R.qs?R.qs.map(encI):undefined,miss:R.miss?R.miss.map(encQ):undefined};localStorage.setItem(RKEY,JSON.stringify({t:Date.now(),R:r}))}catch(e){}}
@@ -7663,7 +7712,7 @@ function acMergeV(x,y){
  if(typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){const o={...x};for(const k in y)o[k]=acMergeV(x[k],y[k]);return o}
  return x;
 }
-const acNorm=s=>{const c=JSON.parse(JSON.stringify(s||{}));c.xpY=c.xpY||{};if(c.yr!=null)c.xpY[c.yr]=Math.max(c.xpY[c.yr]||0,c.xp||0);return c};
+const acNorm=s=>{const c=migrateP4Selection(JSON.parse(JSON.stringify(s||{})));c.xpY=c.xpY||{};if(c.yr!=null)c.xpY[c.yr]=Math.max(c.xpY[c.yr]||0,c.xp||0);return c};
 function mergeS(loc,srv){
  const a=acNorm(loc),b=acNorm(srv),m=acMergeV(a,b);
  if(a.today!==b.today){const w=(a.today||'')>(b.today||'')?a:b;m.today=w.today;m.todayXp=w.todayXp||0}
