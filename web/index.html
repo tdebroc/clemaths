@@ -1627,7 +1627,54 @@ GEN.push(
 );
 for(let k=0;k<3;k++)GL[2][MULT_GEN+k]='y1n4-1';
 GL[2][MULT_GEN+3]='N4';
-const BX={2:{n:'Corsé',d:'Plus exigeant que le bilan',q:'15 exercices plus exigeants',bonus:30},3:{n:'Expert',d:'Les exercices les plus difficiles de la période, nouveaux à chaque essai',q:'12 exercices',bonus:60}};
+const BX_N=15,BX_PASS=.85;
+const BX={2:{n:'Corsé',d:'Calculs et raisonnements plus exigeants',ms:600000,bonus:30},3:{n:'Expert',d:'Données plus complexes, rythme plus rapide',ms:420000,bonus:60}};
+// Générateurs indépendants des bilans ordinaires. e = niveau expert.
+// Exercices entièrement sérialisables pour la reprise après connexion.
+const BX_GEN=[
+ [
+  e=>{const n=ri(e?1800:350,e?3999:2999);return Q('Quel nombre entier représente '+ROM(n)+' en chiffres arabes ?',n,0,ROM(n)+' représente '+fmtN(n)+'.')},
+  e=>{const k=ri(2,e?5:3),u=ri(11,e?999:159),v=ri(1,P10(k)-1),n=u*P10(k)+v;return Q('Combien de paquets complets de '+fmtN(P10(k))+' unités peut-on former avec '+fmtN(n)+' unités ?',u,0,fmtN(n)+' = '+fmtN(u)+' × '+fmtN(P10(k))+' + '+fmtN(v)+'.')},
+  e=>{const k=ri(2,e?6:5),a=ri(1,9),b=ri(1,9),c=ri(11,e?99:29),n=a*P10(k+1)+b*P10(k-1)+c;return Q('Quel nombre obtient-on en réunissant '+a+' paquets de '+fmtN(P10(k+1))+' unités, '+b+' paquets de '+fmtN(P10(k-1))+' unités et '+c+' unités ?',n,0,a+' × '+fmtN(P10(k+1))+' + '+b+' × '+fmtN(P10(k-1))+' + '+c+' = '+fmtN(n)+'.')},
+  e=>{const d=ri(4,e?19:12),u=ri(3,e?25:12),r=ri(1,d-1),n=u*d+r;return Q('On veut représenter '+n+'/'+d+' avec des unités partagées en '+d+' parts égales. Combien d’unités faut-il au minimum ?',u+1,0,n+' = '+d+' × '+u+' + '+r+'. Il faut '+u+' unités entières et une unité supplémentaire.')},
+  e=>{const a=ri(11,e?999:199),b=ri(1,e?99:19),c=ri(1,e?99:19),n=a*1000+b*10+c;return Q('Quel nombre décimal correspond à '+a+' unités, '+b+' centièmes et '+c+' millièmes ?',n,3,a+' + '+b+'/100 + '+c+'/1000 = '+fmtN(n,3)+'.')},
+  e=>{const n=ri(e?100000:10001,e?9999999:999999),d=rpick([10,100]),r=Math.floor(n/(1000/d));return Q('Combien de '+(d===10?'dixièmes':'centièmes')+' entiers contient '+fmtN(n,3)+' ?',r,0,fmtN(n,3)+' contient '+fmtN(r)+' '+(d===10?'dixièmes':'centièmes')+' entiers.')},
+  e=>{const a=ri(12,e?989:199),b=ri(1,9),c=ri(1,9),n=a*1000+100*b+c;return Q('Quel est le numérateur de la fraction de dénominateur 1 000 égale à '+fmtN(n,3)+' ?',n,0,fmtN(n,3)+' = '+fmtN(n)+'/1 000.') }
+ ],
+ [
+  e=>{const n=ri(15000,e?9999999:999999),f=rpick([10,100,1000]),lo=Math.floor(n/f)*f,r=ri(1,9),a=lo+r;return Q('Quelle est la valeur approchée par excès '+(f===10?'à la dizaine':f===100?'à la centaine':'au millier')+' de '+fmtN(a)+' ?',lo+f,0,fmtN(lo)+' < '+fmtN(a)+' < '+fmtN(lo+f)+'.')},
+  e=>{const f=rpick([10,100]),n=ri(e?100000:10000,e?999999:99999),a=n*f+ri(1,f-1),r=Math.floor((a+f/2)/f);return Q('Quel est l’arrondi '+(f===10?'au centième':'au dixième')+' de '+fmtN(a,3)+' ?',r,f===10?2:1,fmtN(a,3)+' s’arrondit à '+fmtN(r,f===10?2:1)+'.')},
+  e=>{const d=ri(5,e?23:14),u=ri(3,e?29:11),r=ri(1,d-1),n=u*d+r;return Q('Quel est le numérateur de la fraction qu’il faut ajouter à '+u+' pour obtenir '+n+'/'+d+', en gardant le dénominateur '+d+' ?',r,0,n+'/'+d+' = '+u+' + '+r+'/'+d+'.')},
+  e=>{const d=ri(3,e?19:12),a=ri(2,d-1),m=ri(3,e?13:8),k=ri(2,e?12:7);return Q('Quel numérateur faut-il écrire pour que '+(a*m)+'/'+(d*m)+' soit égal à une fraction de dénominateur '+(d*k)+' ?',a*k,0,(a*m)+'/'+(d*m)+' = '+a+'/'+d+' = '+(a*k)+'/'+(d*k)+'.')},
+  e=>{const a=ri(15,e?999:199)*10,b=ri(1,3),v=[a-2,a-1,a,a+b,a+b+1,...(e?[a+b+2,a+b+4]:[])],it=v.map((n,j)=>j%2?fmtN(n)+'/1 000':fmtN(n,3));const desc=rnd()<.5;return {y:'order',q:'Range ces '+(e?'sept':'cinq')+' nombres dans l’ordre '+(desc?'décroissant':'croissant')+'.',items:desc?it.slice().reverse():it,sep:desc?'>':'<',x:'En millièmes : '+(desc?v.slice().reverse():v).map(n=>fmtN(n)).join(' ; ')+'.'}},
+  e=>{const a=ri(10,e?999:149),pas=ri(3,e?27:13),b=a+pas*4,c=a+pas*6;return Q('Dans une suite de nombres régulièrement espacés, le premier vaut '+fmtN(a,2)+' et le cinquième vaut '+fmtN(b,2)+'. Quel est le septième ?',c,2,'Le pas vaut ('+fmtN(b,2)+' − '+fmtN(a,2)+') : 4 = '+fmtN(pas,2)+'. Le septième vaut '+fmtN(c,2)+'.')},
+  e=>{const d=ri(5,e?27:15),a=ri(2,d-1),v=Array.from({length:e?7:5},(_,j)=>a+j),it=v.map(n=>d+'/'+n),desc=rnd()<.5;return {y:'order',q:'Range les '+(e?'sept':'cinq')+' fractions dans l’ordre '+(desc?'décroissant':'croissant')+'.',items:desc?it:it.slice().reverse(),sep:desc?'>':'<',x:'Les numérateurs sont identiques : plus le dénominateur est grand, plus la fraction est petite.'}}
+ ],
+ [
+  e=>{const a=ri(1200,e?99999:9999),b=ri(110,e?9999:999),c=ri(101,Math.min(a+b*10-1,e?9999:999)),n=a+b*10-c;return Q('Calcule '+fmtN(a,2)+' + '+fmtN(b,1)+' − '+fmtN(c,2)+'.',n,2,fmtN(a,2)+' + '+fmtN(b,1)+' = '+fmtN(a+b*10,2)+' ; '+fmtN(a+b*10,2)+' − '+fmtN(c,2)+' = '+fmtN(n,2)+'.')},
+  e=>{const a=ri(125,e?999:499),b=ri(12,e?79:39),k=e?3:2;return Q('Quel est le produit de '+fmtN(a,2)+' par '+fmtN(b,k-2)+' ?',a*b,k,fmtN(a)+' × '+fmtN(b)+' = '+fmtN(a*b)+'. On place '+k+' chiffres après la virgule : '+fmtN(a*b,k)+'.')},
+  e=>{const d=rpick(e?[12,15,16,24,25,32]:[6,8,12,15,25]),q=ri(101,e?9999:1999),r=ri(1,d-1);return Q('Dans la division euclidienne de '+fmtN(d*q+r)+' par '+d+', quel est le reste ?',r,0,fmtN(d*q+r)+' = '+d+' × '+fmtN(q)+' + '+r+'.')},
+  e=>{const d=ri(7,e?29:17),q=ri(12,e?149:59),r=ri(1,d-1);return Q('On doit transporter '+fmtN(d*q+r)+' caisses. Chaque trajet permet d’en transporter au maximum '+d+'. Combien de trajets sont nécessaires ?',q+1,0,fmtN(d*q+r)+' = '+d+' × '+q+' + '+r+'. Il faut un trajet supplémentaire pour les '+r+' caisses restantes.')},
+  e=>{const d=rpick(e?[12,16,24,25,32,45]:[4,6,8,12,15,25]),q=ri(105,e?2999:999),k=e?2:1;return Q('Calcule '+fmtN(d*q,k+2)+' : '+fmtN(d,k)+'.',q,2,fmtN(d*q,k+2)+' : '+fmtN(d,k)+' = '+fmtN(q,2)+'. On multiplie le dividende et le diviseur par '+fmtN(P10(k))+'.')},
+  e=>{const a=ri(4,e?17:12),b=ri(4,e?19:14),base=ri(6,e?30:15),n=a*b*base+ri(1,a*b-1);let m=n+1;while(m%a||m%b)m++;return Q('Quel est le plus petit entier strictement supérieur à '+fmtN(n)+' qui soit à la fois un multiple de '+a+' et de '+b+' ?',m,0,fmtN(m)+' = '+a+' × '+fmtN(m/a)+' = '+b+' × '+fmtN(m/b)+'.')},
+  e=>{const a=ri(12,e?89:49),b=ri(2,8),c=ri(3,e?12:8),n=(a+b)*c;return Q('Quel nombre faut-il ajouter à '+a+' avant de multiplier le résultat par '+c+' pour obtenir '+n+' ?',b,0,n+' : '+c+' = '+(a+b)+' ; '+(a+b)+' − '+a+' = '+b+'.') }
+ ]
+];
+// Écarter les exercices de cours/atelier, les doublons et les questions des essais récents.
+const bxSig=q=>q.items?JSON.stringify(q.items.slice().sort()):q.q;
+function genBx(p,k){
+ const pool=BX_GEN[p],out=[];if(!pool)return out;
+ const key='cm-bx-questions-'+p;let old=[];try{old=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(old))old=[]}catch(err){}
+ const seen=new Set(old);let deck=[];
+ for(let t=0;t<2000&&out.length<BX_N;t++){
+  if(!deck.length)deck=shuffle(pool);
+  const g=deck[deck.length-1],q=g(k===3),sig=bxSig(q);
+  if(seen.has(sig)||seenAt().has(q.q))continue;
+  deck.pop();seen.add(sig);out.push(q);
+ }
+ if(out.length===BX_N)try{localStorage.setItem(key,JSON.stringify([...old,...out.map(bxSig)].slice(-90)))}catch(err){}
+ return shuffle(out);
+}
 const isBx=i=>/^b\dx[23]$/.test(String(i));
 const isCons=i=>/^c\d+$/.test(String(i));
 // exercices de l'atelier déjà réussis au moins une fois (une notion est acquise à 100 %)
@@ -7170,7 +7217,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.72';
+const APP_VERSION='1.3.73';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
@@ -7258,7 +7305,7 @@ function sheet(i){
   (bossOpen(p)?'<div class="row">'+I.trophy+'<div><b>'+nb+' questions sur toutes les notions</b><span>Il faut '+Math.round(PASS_B*100)+' % pour valider la période.'+(o.best?' Meilleur score : '+scorePct(o.best,PASS_B)+' %':'')+'</span></div></div><button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan final</button>'
   :'<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Pas encore ouvert</b><span>Terminez tous les cours et réussissez les '+nT+' ateliers de la période, à '+Math.round(PASS_AT*100)+' %, pour l’ouvrir : '+nA+' sur '+nT+' cours et ateliers terminés et réussis pour l’instant.</span></div></div>')+
   (feat('bx')&&P[p].gen!=null&&bossOpen(p)?  '<h3 style="font-size:16px;font-weight:700;margin:18px 0 8px">Envie de plus dur ? Choisissez le niveau</h3>'+
-  [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join(''):'')}
+  [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX_N+' exercices · '+Math.round(BX[k].ms/60000)+' min · '+Math.round(BX_PASS*100)+' % pour réussir. '+BX[k].d+'. Nouveau tirage à chaque essai. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=BX_PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=BX_PASS?'Rejouer':'Go')+'</button></div>'}).join(''):'')}
 
  else if(!open)h+='<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Niveau verrouillé</b><span>'+(boss?'Terminez tous les cours et réussissez les '+inP(p).length+' ateliers de la période à '+Math.round(PASS_AT*100)+' % pour le débloquer.':num===1?(prevP(p)<0?'Choisissez le niveau de formation qui vous convient.':'Validez le bilan de la '+P[prevP(p)].k.toLowerCase()+' pour ouvrir cette période.'):'Réussissez l\'atelier précédent à '+Math.round(PASS_AT*100)+' % pour le débloquer.')+'</span></div></div><button class="btn wide ghost" data-a="close">D\'accord</button>';
  else{const rev=atelierDone(l)&&(o.cours||S.admin);h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
@@ -7498,12 +7545,13 @@ function quiz(i){
  if(!activityOpen(i)){comingSoon();return}
  if(!S.admin){
   if(/^\d+$/.test(String(i))&&!lv(L[+i].id).cours){lockedTip('Faites d\'abord le cours : l\'atelier s\'ouvre juste après.');return}
+  if(isBx(i)&&(!feat('bx')||!bossOpen(+String(i)[1]))){lockedTip('Terminez les cours et réussissez les ateliers de la période, et atteignez la ceinture verte.');return}
   if(isBoss(i)&&!bossOpen(bossP(i))){lockedTip('Terminez tous les cours et réussissez tous les ateliers de la période pour ouvrir le bilan final.');return}
   if(isPart(i)&&pSel(+String(i).slice(1)).length<PART_MIN){lockedTip('Cochez au moins '+PART_MIN+' notions pour le bilan partiel.');return}
   if(/^d[1-6]$/.test(String(i))&&beltIdx(S.xp)<+String(i).slice(1)){lockedTip('Ce défi se débloque à la ceinture correspondante.');return}}
- stopT();closeSheet();let qs,title,col,dojo=false;
+ stopT();closeSheet();let qs,title,col,dojo=false,timedMs=null;
  if(isBoss(i)){const p=bossP(i);qs=finalQs(p);title='Bilan final · '+P[p].k;col=P[p].boss.d}
- else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=k===2?genP(p,[2,2,3][p],15):genP(p,PGMIN[p],12);title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
+ else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=genBx(P[p].gen,k);if(qs.length!==BX_N){lockedTip('Le tirage du bilan a échoué. Réessayez.');return}timedMs=BX[k].ms;title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
  else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));
   // approfondissement : questions tirées des bilans des périodes ouvertes
   const pool=S.yr?P.map((q,p)=>[q,p]).filter(([q,p])=>q.y===S.yr&&q.bank&&unlocked(L.findIndex(l=>l.p===p))).flatMap(([q])=>q.bank):[];
@@ -7514,12 +7562,12 @@ function quiz(i){
  else if(i==='review'){qs=shuffle(S.wrong.filter(id=>questionOpen(id)&&getQ(id))).slice(0,10);if(!qs.length){lockedTip('Aucune question à revoir dans les parcours accessibles.');return}title='Révision';col='#e0661c'}
  else if(isCons(i)){const p=+String(i).slice(1);qs=shuffle(missing(p));title='Avant le bilan · '+P[p].k;col='#e0661c'}
  else{const l=L[+i];qs=l.quiz.map((q,j)=>qid(l,j));title='Atelier · '+l.t;col=l.d}
- const leit=isBoss(i)||isBx(i);
+ const leit=isBoss(i);
  if(leit){S.lbox=S.lbox||{};const p=isBoss(i)?bossP(i):null,old=(S.lbox[i]||[]).slice(0,5).map(q=>q.bi!=null?(p!=null?bankQ(p,q.bi):null):q).filter(Boolean),ob=new Set(old.map(q=>q.bi).filter(x=>x!=null));if(p===2){
   // Remplacer une question de la même notion, sans retirer une autre notion du bilan.
   const used=new Set();for(const q of old){if(!q.l)continue;let j=qs.findIndex(x=>q.bi!=null?x.bi===q.bi:x.q===q.q);if(j<0)j=qs.findIndex((x,k)=>!used.has(k)&&x.l===q.l&&(q.notion==null||x.notion===q.notion));if(j>=0&&!used.has(j)){qs[j]={...q,back:1};used.add(j)}}
  }else if(old.length)qs=old.map(q=>({...q,back:1})).concat(qs.filter(q=>q.bi==null||!ob.has(q.bi))).slice(0,Math.max(qs.length,old.length))}
- R={mode:'quiz',i,qs,n0:qs.length,at:0,good:0,combo:0,best:0,gain:0,miss:[],title,col,leit,cons:isCons(i),ppq:i==='review'||isCons(i)||dojo?5:10,...(dojo?{dojoLeft:DOJO_MS,dojoEnd:null}: {})};drawQ();if(dojo)startDojo();
+ R={mode:'quiz',i,qs,n0:qs.length,at:0,good:0,combo:0,best:0,gain:0,miss:[],title,col,leit,cons:isCons(i),ppq:i==='review'||isCons(i)||dojo?5:10,...((dojo||timedMs)?{dojoLeft:timedMs||DOJO_MS,dojoEnd:null,timedMs:timedMs||DOJO_MS}: {})};drawQ();if(dojo||timedMs)startDojo();
 }
 function drawQ(){
  const e=R.qs[R.at],rp=e&&e.rep!=null,q=rp?e.q:typeof e==='string'?getQ(e):e;R.cur=q;R.isRep=rp;R.pick=null;R.checked=false;
@@ -7633,13 +7681,13 @@ function finish(){
  if(!R||R.mode!=='quiz')return;
  if(R.dojoLeft!=null){pauseDojo();if(R.dojoAnswered==null)R.dojoAnswered=R.at+(R.checked?1:0)}
  const i=R.i,sc=R.good/(R.n0||R.qs.length),boss=isBoss(i),lvl=/^\d+$/.test(String(i)),dojo=/^d\d$/.test(String(i)),daily=i==='daily';
- const id=boss?P[bossP(i)].boss.id:lvl?L[+i].id:null,pass=sc>=((boss||isPart(i))?PASS_B:lvl?PASS_AT:PASS);
+ const id=boss?P[bossP(i)].boss.id:lvl?L[+i].id:null,pass=sc>=((boss||isPart(i))?PASS_B:isBx(i)?BX_PASS:lvl?PASS_AT:PASS);
  let before=id?lv(id).best:dojo?(S.dojo[i]||0):0,bonus=0,keys=0,first=false;
  if(id){const o=lv(id);if(lvl)o.atelierTermine=true;if(pass&&o.failed&&before<thr(id))S.perse=true;if(!pass)o.failed=true;if(sc>o.best)o.best=sc;
   if(pass&&before<thr(id)){first=true;bonus+=20;if(boss){const np=nextP(bossP(i)),n=np>=0?L.findIndex(l=>l.p===np):-1;S.unlock=n>=0?n:null}else{const k=+i,n=k+1;S.unlock=(L[n]&&L[n].p===L[k].p)?n:(bossOpen(L[k].p)?'b'+L[k].p:null)}}
   if(sc===1&&before<1){bonus+=10;keys++}}
  if(dojo){S.dojo[i]=Math.max(before,sc);if(pass&&before<PASS){first=true;bonus+=40;keys++}}
- if(isBx(i)){const b0=S.bx[i]||0;before=b0;S.bx[i]=Math.max(b0,sc);if(pass&&b0<PASS){first=true;bonus+=BX[+String(i)[3]].bonus;keys++}}
+ if(isBx(i)){const b0=S.bx[i]||0;before=b0;S.bx[i]=Math.max(b0,sc);if(pass&&b0<BX_PASS){first=true;bonus+=BX[+String(i)[3]].bonus;keys++}}
  if(R.leit){S.lbox=S.lbox||{};S.lbox[i]=R.miss.map(q=>{if(q.bi!=null)return{bi:q.bi};const{back,...r}=q;return r}).slice(0,5)}
  if(daily&&S.daily!==day()){S.daily=day();S.dailyN=(S.dailyN||0)+1;bonus+=20;first=true;if(sc===1)keys++}
  if(pass&&(id||dojo)&&new Date().getHours()>=22)S.night=true;
@@ -7663,8 +7711,8 @@ function result(o){
   h+='<div class="hero">'+mascot(ok?'wow':'sad')+'</div>'+
   '<h1>'+(part?(o.pass?'Bilan partiel réussi !':'Bilan partiel terminé'):cons?(left?'Encore un effort':'Toutes les notions sont cochées !'):review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':bx?'Bilan '+BX[+String(R.i)[3]].n.toLowerCase()+' réussi !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
   (!review&&!daily&&!part?'<div class="rstars">'+[1,2,3].map(k=>I.star(st>=k).replace('<svg','<svg style="animation-delay:'+(.3+k*.35)+'s"')).join('')+'</div>':'')+
-  '<p>'+(part?(o.pass?'Bravo : les notions choisies sont bien acquises. Le bilan final s’ouvre lorsque tous les cours et ateliers de la période sont réussis.':'Il faut au moins '+Math.round(PASS_B*100)+' % de bonnes réponses pour réussir le bilan partiel. Revoyez les cours des notions ratées (détail ci-dessous), puis retentez.'):cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(nextP(bossP(R.i))>=0?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite vous attend : '+P[nextP(bossP(R.i))].k.toLowerCase()+', « '+P[nextP(bossP(R.i))].t.toLowerCase()+' ».':P[bossP(R.i)].y===0&&yearDone(0)?'Bravo, l’Initiation est terminée : place à l’Approfondissement !':'Bravo, ce parcours est validé.'):'Niveau réussi. On continue !'):'Encore mieux maîtrisé !'):'Il faut '+Math.round((isBoss(R.i)?PASS_B:PASS_AT)*100)+' % pour réussir. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
-  (dojo&&R.dojoLeft!=null?'<p>'+ (R.dojoTimedOut?'Temps écoulé ! ':'')+R.dojoAnswered+' question'+(R.dojoAnswered>1?'s':'')+' répondue'+(R.dojoAnswered>1?'s':'')+' sur '+DOJO_N+'. '+(R.dojoTimedOut?'Les questions non répondues comptent comme des erreurs.':'Temps utilisé : '+dojoTime(DOJO_MS-R.dojoLeft)+'.')+'</p>':'')+
+  '<p>'+(part?(o.pass?'Bravo : les notions choisies sont bien acquises. Le bilan final s’ouvre lorsque tous les cours et ateliers de la période sont réussis.':'Il faut au moins '+Math.round(PASS_B*100)+' % de bonnes réponses pour réussir le bilan partiel. Revoyez les cours des notions ratées (détail ci-dessous), puis retentez.'):cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut '+Math.round(BX_PASS*100)+' % (13 bonnes réponses sur 15). Les exercices changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(nextP(bossP(R.i))>=0?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite vous attend : '+P[nextP(bossP(R.i))].k.toLowerCase()+', « '+P[nextP(bossP(R.i))].t.toLowerCase()+' ».':P[bossP(R.i)].y===0&&yearDone(0)?'Bravo, l’Initiation est terminée : place à l’Approfondissement !':'Bravo, ce parcours est validé.'):'Niveau réussi. On continue !'):'Encore mieux maîtrisé !'):'Il faut '+Math.round((isBoss(R.i)?PASS_B:PASS_AT)*100)+' % pour réussir. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
+  ((dojo||bx)&&R.dojoLeft!=null?'<p>'+ (R.dojoTimedOut?'Temps écoulé ! ':'')+R.dojoAnswered+' question'+(R.dojoAnswered>1?'s':'')+' répondue'+(R.dojoAnswered>1?'s':'')+' sur '+R.n0+'. '+(R.dojoTimedOut?'Les questions non répondues comptent comme des erreurs.':'Temps utilisé : '+dojoTime((R.timedMs||DOJO_MS)-R.dojoLeft)+'.')+'</p>':'')+
   (R.keys&&feat('chest')?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
   (R.miss.length&&!cons?'<div class="miss"><h3>'+(R.leit?'Ratées du premier coup (elles reviendront au prochain essai)':'À retravailler')+'</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
   '<div class="acts">'+(o.kind==='level'?'<button class="btn ghost wide" data-a="atelierreview" data-i="'+R.i+'">Revoir les questions</button>':'')+(part?'<button class="btn ok wide" data-a="open" data-i="b'+pq+'">Choisir d\'autres notions</button><button class="btn ghost wide" data-a="home">Retour au parcours</button>':cons?(left?'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Refaire les '+left+' restants</button>':'<button class="btn gold wide" data-a="open" data-i="b'+cp+'">Ouvrir le bilan</button>')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>':ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
