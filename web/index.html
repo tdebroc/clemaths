@@ -59,6 +59,11 @@ body.intro-active .brand span{display:inline}
 .intro-slogan{font-size:clamp(28px,5vw,39px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:10px 0 14px}
 .intro-hero p{margin:0 0 18px;font-size:16px}
 .intro-hero .btn{width:auto;max-width:100%;text-align:center;padding:12px 20px}
+.zero-mascot .zero-body{fill:var(--zero-body,#ff8a3d)}
+.zero-mascot .zero-outline{stroke:var(--zero-outline,#e0661c)}
+.zero-mascot .zero-glint{fill:var(--zero-glint,#ffb27a)}
+body[data-level="1"]{--zero-body:#2bb673;--zero-outline:#188653;--zero-glint:#86dcb0}
+body.intro-active{--zero-body:#5265e1;--zero-outline:#3846b0;--zero-glint:#a0afff}
 .intro-mascot{display:grid;place-items:center}
 .intro-mascot svg{width:116px;height:auto}
 .intro-block{margin-top:28px}
@@ -80,7 +85,7 @@ body.intro-active .brand span{display:inline}
 .intro-school{display:block;color:var(--soft);font-size:13px;font-weight:500;line-height:1.4;margin-top:5px}
 @media(max-width:480px){.yrs button{flex-wrap:wrap;gap:2px 6px;padding:8px 4px;line-height:1.3;font-size:clamp(12px,3.7vw,15.5px);overflow-wrap:anywhere}}
 .intro-end{text-align:center;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
-@media(max-width:520px){.intro-hero{grid-template-columns:minmax(0,1fr);gap:10px}.intro-mascot{grid-row:1;justify-self:start}.intro-mascot svg{width:76px}.intro-hero .btn{width:100%}.intro-steps{grid-template-columns:1fr}.intro-step{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}.intro-step svg{grid-row:span 2;margin:0}.intro-step h3{margin:0 0 5px}}
+@media(max-width:520px){.intro-hero{grid-template-columns:minmax(0,1fr);gap:10px}.intro-mascot{grid-row:1;justify-self:start}.intro-mascot svg{width:76px}.intro-steps{grid-template-columns:1fr}.intro-step{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}.intro-step svg{grid-row:span 2;margin:0}.intro-step h3{margin:0 0 5px}}
 
 /* accueil */
 .hello{display:flex;gap:14px;align-items:center;margin:22px 0 4px}
@@ -609,9 +614,9 @@ const mascot=(mood)=>{
  const mouth=mood==='sad'?'<path d="M40 70q10-7 20 0" stroke="#22284a" stroke-width="4" fill="none" stroke-linecap="round"/>'
   :mood==='wow'?'<ellipse cx="50" cy="69" rx="7" ry="8" fill="#22284a"/><ellipse cx="50" cy="72" rx="4" ry="3" fill="#ff7a9a"/>'
   :'<path d="M38 64q12 12 24 0" stroke="#22284a" stroke-width="4" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>';
- return '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="26" ry="4" fill="#22284a" opacity=".12"/>'+
- '<ellipse cx="50" cy="50" rx="34" ry="42" fill="#ff8a3d"/><ellipse cx="50" cy="50" rx="34" ry="42" fill="none" stroke="#e0661c" stroke-width="3"/>'+
- '<ellipse cx="44" cy="30" rx="12" ry="7" fill="#ffb27a" transform="rotate(-20 44 30)"/>'+
+ return '<svg class="zero-mascot" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="26" ry="4" fill="#22284a" opacity=".12"/>'+
+ '<ellipse class="zero-body" cx="50" cy="50" rx="34" ry="42" fill="#ff8a3d"/><ellipse class="zero-outline" cx="50" cy="50" rx="34" ry="42" fill="none" stroke="#e0661c" stroke-width="3"/>'+
+ '<ellipse class="zero-glint" cx="44" cy="30" rx="12" ry="7" fill="#ffb27a" transform="rotate(-20 44 30)"/>'+
  '<ellipse cx="50" cy="56" rx="17" ry="24" fill="#fff4ea"/>'+
  '<g class="eyes"><circle cx="42" cy="49" r="6" fill="#22284a"/><circle cx="58" cy="49" r="6" fill="#22284a"/><circle cx="44" cy="47" r="2" fill="#fff"/><circle cx="60" cy="47" r="2" fill="#fff"/></g>'+
  (MB?'<rect x="25" y="77" width="50" height="7" rx="2" fill="'+MB.c+'" stroke="'+MB.k+'" stroke-width="1.6"/><path d="M48 84l-4 9h4l2-5 2 5h4l-4-9z" fill="'+MB.c+'" stroke="'+MB.k+'" stroke-width="1.4"/><rect x="45" y="75" width="10" height="11" rx="3" fill="'+MB.c+'" stroke="'+MB.k+'" stroke-width="1.6"/>':'')+'<circle cx="34" cy="60" r="4" fill="#ff9fb5" opacity=".8"/><circle cx="66" cy="60" r="4" fill="#ff9fb5" opacity=".8"/>'+mouth+
@@ -7095,6 +7100,7 @@ function legalSheet(){
 const levelColor=y=>y===0?'#ac4c12':y===1?'#147348':'#4a5bd4';
 const levelLogo=y=>I.logo.replace('fill="#4a5bd4"','fill="'+levelColor(y)+'"');
 function drawTop(prevXp){
+ document.body.dataset.level=String(S.yr);
  MB=BELTS[beltIdx(S.xp)];
  const p=Math.min(1,(S.today===day()?S.todayXp:0)/S.goal),C=2*Math.PI*10,d=streakNow();
  const logoLevel=document.body.classList.contains('intro-active')?null:S.yr;
@@ -7122,16 +7128,17 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.60';
+const APP_VERSION='1.3.61';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
   <section class="intro-hero">
    <div><h1>Bienvenue sur Clemaths</h1><div class="intro-slogan">Mieux comprendre pour mieux accompagner</div>
-    <p>Des ressources en mathématiques pour les parents et les enseignants qui souhaitent accompagner leurs enfants ou leurs élèves dans leurs apprentissages.</p>
-    <button class="btn" data-a="chooseyear">Accéder au parcours</button></div>
+    <p>Des ressources en mathématiques pour les parents et les enseignants qui souhaitent accompagner leurs enfants ou leurs élèves dans leurs apprentissages.</p></div>
    <div class="intro-mascot" aria-hidden="true">${mascot('')}</div>
   </section>
+  <section class="intro-block" id="intro-levels"><h2>Choisissez votre niveau</h2><div class="intro-levels">${YEARS.map(y=>`<button class="intro-level" data-a="introyear" data-y="${y}">${levelLogo(y)}${YN[y]}<span class="intro-school">Notions enseignées en ${YS[y]}</span><span class="intro-progress" data-intro-progress="${y}">${yearPct(y)} % du parcours</span></button>`).join('')}</div>
+  <p>Les notions sont regroupées par thème : numération, géométrie et mesures. Vous pouvez choisir librement votre parcours et avancer à votre rythme.</p></section>
   <section class="intro-block"><h2>Comprendre pour mieux expliquer</h2>
    <p>Clemaths vous aide à comprendre en profondeur les concepts fondamentaux des mathématiques enseignés à l'école primaire et au collège, pour mieux les transmettre.</p>
   </section>
@@ -7141,8 +7148,6 @@ function intro(){
    <article class="intro-step">${I.list}<h3>3. Les bilans</h3><p>${bilanInfo()}</p></article>
    <article class="intro-step">${I.logo.replace('viewBox="0 0 48 48"','viewBox="-8 -8 64 64"')}<h3>4. Avec votre enfant</h3><p>Chaque cours se termine par les phrases qui l’aident, les pièges à surveiller et des idées de jeux pour la maison.</p></article>
   </div></section>
-  <section class="intro-block" id="intro-levels"><h2>Choisissez votre niveau</h2><div class="intro-levels">${YEARS.map(y=>`<button class="intro-level" data-a="introyear" data-y="${y}">${levelLogo(y)}${YN[y]}<span class="intro-school">Notions enseignées en ${YS[y]}</span><span class="intro-progress" data-intro-progress="${y}">${yearPct(y)} % du parcours</span></button>`).join('')}</div>
-  <p>Les notions sont regroupées par thème : numération, géométrie et mesures. Vous pouvez choisir librement votre parcours et avancer à votre rythme.</p></section>
   <div class="intro-end"><p>Découvrez Clemaths sans créer de compte.</p>
    <div class="foot-links"><button data-a="compte">${acOn()?'Mon compte':'Se connecter'}</button><button data-a="legal">Mentions légales</button></div><p class="app-version">Version ${APP_VERSION}</p></div>
  </main>`;
@@ -7176,11 +7181,11 @@ function home(){
   const boss='<button class="lvl boss'+(bps?' pass':'')+(bc?' cur':'')+(nu===k?' new':'')+'" data-a="open" data-i="'+k+'" style="--c:'+pp.boss.c+';--d:'+pp.boss.d+';--n:'+(n++)+'" aria-label="'+esc(pp.boss.t)+(bop?'':' (verrouillé)')+'"><span class="gr"><i>★</i></span><span class="ic">'+I.trophy+'</span><span class="tx"><b>'+esc(pp.boss.t)+'</b><small>'+esc(pp.boss.s)+'</small></span><span class="st">'+(bps?stx(bo.best):bc?'<em>Go !</em>':'')+'</span></button>';
   return '<section class="unit'+(open?'':' off')+'" style="animation-delay:'+(pp.n*.1)+'s"><div style="flex:1"><small>'+YN[pp.y]+' · '+pp.k+'</small><h2>'+esc(pp.t)+'</h2><div class="pbar"><i data-w="'+(done/tot)+'" style="width:0"></i></div></div><div class="big">'+done+'<small>/'+tot+'</small></div></section><div class="track">'+rows+boss+'</div>'}).join('');
  const wr=S.wrong.filter(getQ).length;
- $('#app').innerHTML='<main>'+
+ $('#app').innerHTML='<main>'+tabsHtml()+
  (S.admin?'<div class="admin"><b>Mode test actif</b><span>Tout est déverrouillé. Un bouton « Bonne réponse » remplit chaque exercice.</span><button class="btn sm ghost" data-a="admin">Désactiver</button><div class="adq"><small>Tester le plus dur :</small>'+P.filter(pp=>pp.gen!=null).map((pp,k)=>'<button class="btn sm" data-a="quiz" data-i="b'+k+'x3">Expert P'+(k+1)+'</button>').join('')+'<button class="btn sm" data-a="quiz" data-i="d6">Dojo noir</button><button class="btn sm" data-a="chrono">Chrono</button><button class="btn sm ghost" data-a="quiz" data-i="daily">Défi du jour</button></div></div>':'')+
  '<div class="hello"><div class="mascot-bob">'+mascot(anyDone?'wow':'')+'</div><div class="bubble">'+esc(hello())+'</div></div>'+gamiHtml()+(!acOn()&&!S.admin&&nPassed()>=1?'<div class="acnudge home">'+I_USER+'<div class="in"><b>'+(mustSign()?'Créez votre compte pour continuer':'Sauvegardez votre progression')+'</b><span>'+(mustSign()?'Gratuit : votre progression est sauvegardée et le parcours continue.':'Compte gratuit, pour tout retrouver sur vos autres appareils. Encore '+(FREE-nPassed())+' niveau'+(FREE-nPassed()>1?'x':'')+' sans compte.')+'</span></div><button class="btn sm" data-a="compte">'+'Créer'+'</button></div>':'')+installHtml()+
  (wr?'<button class="revise" data-a="review">'+I.redo+'<div>Réviser mes erreurs<span>'+wr+' question'+(wr>1?'s':'')+' à retravailler · +5 points par bonne réponse</span></div></button>':'')+
- tabsHtml()+secs+
+ secs+
  '<section class="how"><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links"><button data-a="compte">'+(acOn()?'Mon compte':'Se connecter')+'</button>'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="intro">Présentation de Clemaths</button><button data-a="legal">Mentions légales</button></div><p class="app-version">Version '+APP_VERSION+'</p></section></main>';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.unit .pbar i,.beltcard .pbar i').forEach(b=>b.style.width=(+b.dataset.w*100)+'%')));
  if(nu!=null){S.unlock=null;save();setTimeout(()=>sfx('unlock'),700);setTimeout(()=>{const x=document.querySelector('.lvl.new');x&&x.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},300)}
@@ -7605,7 +7610,6 @@ document.addEventListener('click',e=>{
  else if(a==='install')installFlow();
  else if(a==='installhide'){S.installHide=true;save();$('.instcard')?.remove();sfx('tap')}
  else if(a==='intro'){sfx('tap');try{speechSynthesis.cancel()}catch(e){}closeSheet();intro()}
- else if(a==='chooseyear'){sfx('tap');$('#intro-levels')?.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});$('#intro-levels [data-y="'+S.yr+'"]')?.focus({preventScroll:true})}
  else if(a==='introyear'){const y=+t.dataset.y;if(y!==S.yr)setYear(y);sfx('tap');home()}
  else if(a==='legal'){sfx('tap');legalSheet()}
  else if(a==='track'){S.tr=t.dataset.t;save();sfx('tap');home()}
