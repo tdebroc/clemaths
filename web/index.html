@@ -1809,7 +1809,7 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Les problèmes',
   {y:'in',q:`Dans une classe de 20 élèves, on forme des équipes de 5 joueurs. Combien d'équipes y aura-t-il ?`,a:['4'],n:4,x:`Division quotition : 20 = 5 × 4, soit 4 équipes.`},
   {y:'sort',q:`Classe chaque situation selon l'opération à faire.`,cats:['Multiplication','Division partition','Division quotition'],items:[['Prix de 8 bouquets à 12 € l\'un',0],['18 gaufrettes pour 3 enfants : part de chacun',1],['20 élèves en équipes de 5 : nombre d\'équipes',2],['5 amis se partagent 75 € : part de chacun',1],['300 œufs en boîtes de 6 : nombre de boîtes',2]],x:`Partition : on connaît le nombre de parts. Quotition : on connaît la valeur d'une part.`},
   {y:'mcq',q:`Quelle écriture donne le résultat de la division euclidienne de 378 par 12 ?`,c:['378 = 12 × 31 + 6','378 = 12 × 30 + 18','378 : 12 = 31,5','378 = 18 × 21'],x:`Les quatre égalités sont vraies, mais seule la première donne la division euclidienne de 378 par 12 : le quotient est 31 et le reste est 6, inférieur à 12. Dans la deuxième, 18 est supérieur à 12. La troisième est une division décimale et la dernière ne fait pas intervenir le diviseur 12.`},
-  {y:'tf',q:`Si toutes les parts ont la même valeur, on utilise plutôt la multiplication ou la division.`,a:true,x:`C'est ce qui distingue les problèmes multiplicatifs des problèmes additifs.`},
+  {y:'mcq',q:`Si toutes les parts ont la même valeur et que l’on cherche le tout, utilise-t-on plutôt l’addition ou la multiplication ?`,c:['Multiplication','Addition'],x:`On utilise plutôt la multiplication : elle permet de remplacer une addition répétée de parts de même valeur.`},
   {y:'mcq',q:`Que cherche-t-on sur ce schéma ?`,v:()=>y1n4_eq('?','6','300 œufs','? boîtes de 6'),c:['Le nombre de parts','La valeur d\'une part','Le tout','Un écart'],x:`Le tout (300) et la valeur d'une part (6) sont connus : on cherche le nombre de boîtes.`},
   {y:'in',q:`50 personnes doivent voyager dans des voitures de 4 places. Combien de voitures faut-il au minimum ?`,a:['13'],n:13,x:`50 = 4 × 12 + 2 : 12 voitures pleines, et une 13e pour les 2 dernières personnes.`},
   {y:'tf',q:`Dans une division euclidienne, le reste peut être plus grand que le diviseur.`,a:false,x:`Le reste est toujours plus petit que le diviseur ; sinon, on pourrait faire une part de plus.`},
@@ -7128,7 +7128,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.63';
+const APP_VERSION='1.3.64';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">

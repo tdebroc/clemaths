@@ -21,7 +21,7 @@ function chkQ(q,where){
  if(!q.x)E(where+' : explication x manquante');
  if(q.v){if(typeof q.v!=='function')E(where+' : v doit être une fonction ()=>html');else{try{bal(String(q.v()),where+' v()')}catch(e){E(where+' : v() plante '+e.message)}}}
  const y=q.y;
- if(y==='mcq'){if(!Array.isArray(q.c)||q.c.length<3)E(where+' : mcq avec au moins 3 choix (c[0] = bonne réponse)');else{if(new Set(q.c.map(norm)).size!==q.c.length)E(where+' : choix en double');if(q.fixed&&!(q.o||[]).includes(q.c[0]))E(where+' : fixed sans o contenant c[0]')}}
+ if(y==='mcq'){if(!Array.isArray(q.c)||q.c.length<2)E(where+' : mcq avec au moins 2 choix (c[0] = bonne réponse)');else{if(new Set(q.c.map(norm)).size!==q.c.length)E(where+' : choix en double');if(q.fixed&&!(q.o||[]).includes(q.c[0]))E(where+' : fixed sans o contenant c[0]')}}
  else if(y==='tf'){if(typeof q.a!=='boolean')E(where+' : tf a doit être true/false')}
  else if(y==='in'){if(!Array.isArray(q.a)||!q.a.length)E(where+' : in : a = tableau de réponses acceptées');else{if(q.n!=null){const v=Number(q.a[0].replace(/[\s\u202f]/g,'').replace(',','.'));if(Math.abs(v-q.n)>1e-9)E(where+' : n ≠ a[0]')}if(!q.a.every(a=>isNum(a)||/^\d+\/\d+$/.test(a)))W(where+' : réponse texte libre ('+q.a.join(' | ')+') : préférer un QCM sauf mot très court')}}
  else if(y==='order'){if(!Array.isArray(q.items)||q.items.length<3)E(where+' : order : items ≥ 3 (dans le bon ordre)');if(!q.sep)E(where+' : order : sep manquant (ex. "<")')}
