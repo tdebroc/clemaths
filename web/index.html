@@ -265,6 +265,23 @@ body.intro-active{--zero-body:#5265e1;--zero-outline:#3846b0;--zero-glint:#a0aff
 .card{animation:slidein .4s cubic-bezier(.2,.9,.3,1.1) backwards}
 @keyframes slidein{from{opacity:0;transform:translateX(50px)}}
 .card h2{font-size:clamp(24px,4.2vw,31px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+.atelier-revision{padding-bottom:32px}
+.atelier-revision .review-intro{color:var(--soft);margin:0 0 16px}
+.atelier-revision .review-back{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.atelier-revision .review-back .btn{min-height:44px}
+.review-list{display:grid;gap:10px;margin-top:16px}
+.review-list .ch{width:100%;overflow-wrap:anywhere}
+.review-list .ch span{min-width:0;flex:1}
+.review-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.review-nav .btn{min-width:0;padding:8px 10px;font-size:14px;line-height:1.35}
+.review-nav .btn[data-a="atelierlist"]{grid-column:1/-1}
+.review-actions{display:grid;gap:10px;margin-top:18px}
+.atelier-revision .inlgo{display:none}
+.review-correction:not(:empty){border-radius:14px;border:1.5px solid var(--line);background:var(--tint);padding:14px;margin-top:16px;overflow-wrap:anywhere}
+.review-correction h3{margin:0 0 8px;font-size:17px}
+.review-correction p{margin:8px 0}
+.review-correction.right{background:var(--okT);border-color:var(--ok)}
+.review-correction.wrong{background:var(--badT);border-color:var(--bad)}
 .card .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .lesson-context{font-size:14px;font-weight:600;line-height:1.5;color:var(--soft);margin-bottom:10px;overflow-wrap:anywhere}
 .lesson-head .tag{min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -1394,6 +1411,8 @@ const lv=id=>S.lv[id]||(S.lv[id]={cours:false,best:0});
 const qid=(l,i)=>l.id+':'+i;
 const getQ=id=>{const[a,b]=id.split(':');const l=L.find(x=>x.id===a);return l&&l.quiz[+b]?{...l.quiz[+b],id,lid:a}:null};
 const passed=id=>lv(id).best>=thr(id);
+// Un atelier terminé, même avec 0 % (failed), reste consultable.
+const atelierDone=l=>{const o=lv(l.id);return !!(o.atelierTermine||o.failed||o.best>0)};
 const inP=p=>L.filter(l=>l.p===p);
 const isBoss=k=>/^b\d+$/.test(String(k));
 const bossP=k=>+String(k).slice(1);
@@ -7128,7 +7147,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.64';
+const APP_VERSION='1.3.65';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
@@ -7208,8 +7227,8 @@ function sheet(i){
   [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join(''):'')}
 
  else if(!open)h+='<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Niveau verrouillé</b><span>'+(boss?'Terminez tous les cours et réussissez les '+inP(p).length+' ateliers de la période à '+Math.round(PASS_AT*100)+' % pour le débloquer.':num===1?(prevP(p)<0?'Choisissez le niveau de formation qui vous convient.':'Validez le bilan de la '+P[prevP(p)].k.toLowerCase()+' pour ouvrir cette période.'):'Réussissez l\'atelier précédent à '+Math.round(PASS_AT*100)+' % pour le débloquer.')+'</span></div></div><button class="btn wide ghost" data-a="close">D\'accord</button>';
- else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
-  '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · '+Math.round(PASS_AT*100)+' % pour réussir'+(o.best?' · Meilleur : '+scorePct(o.best,PASS_AT)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(o.best?'Refaire':'Go')+'</button></div>'+
+ else{const rev=atelierDone(l)&&(o.cours||S.admin);h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
+  '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · '+Math.round(PASS_AT*100)+' % pour réussir'+(o.best?' · Meilleur : '+scorePct(o.best,PASS_AT)+' %':'')+'</span></div><button class="btn sm ok" data-a="'+(rev?'atelierreview':'quiz')+'" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(rev?'Revoir':'Commencer')+'</button></div>'+ (rev?'<button class="btn ghost wide" data-a="quiz" data-i="'+i+'">Refaire tout l’atelier</button>':'')+
   (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Faites d\'abord le cours : l\'atelier s\'ouvre juste après.</p>')}
  $('#layer').innerHTML=h+'</div></div>';
  $('#layer .btn:not([disabled])')?.focus();
@@ -7404,6 +7423,41 @@ function drawLesson(){
  if(!done&&k&&(consolidation||R.tried[R.step]))$('#kq').scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 
+/* ---------- révision libre d'un atelier déjà terminé ---------- */
+// Une consultation ou un nouvel essai isolé ne touche jamais au score, aux points,
+// aux erreurs enregistrées, à la validation du niveau ni à l'historique des tentatives.
+function reviewAtelier(i){
+ const l=L[i];if(!l||!atelierDone(l)||(!lv(l.id).cours&&!S.admin))return;
+ stopT();closeSheet();$('#foot')?.remove();R={mode:'atelierReview',i,at:null,cur:null,checked:true};drawAtelierList();
+}
+function reviewHeader(l){
+ return '<div class="review-back"><button class="x" data-a="quit" aria-label="Retour au parcours">'+I.close+'</button><span class="tag" style="--c:'+l.d+'">Révision de l’atelier</span></div><div class="lesson-context">'+esc(pLab(l.p)+' : '+P[l.p].t)+'</div><h2>'+esc(l.t)+'</h2>';
+}
+function drawAtelierList(){
+ if(R?.mode!=='atelierReview')return;
+ const l=L[R.i];R.at=null;R.cur=null;R.checked=true;$('#foot')?.remove();
+ $('#app').innerHTML='<div class="play atelier-revision"><article class="card">'+reviewHeader(l)+'<p class="review-intro">Choisissez une question à revoir. Votre score et votre progression restent inchangés.</p><div class="review-list">'+l.quiz.map((q,j)=>'<button class="ch" data-a="atelierquestion" data-j="'+j+'"><kbd>'+(j+1)+'</kbd><span>'+fq(q.q)+'</span></button>').join('')+'</div><div class="review-actions"><button class="btn ghost wide" data-a="home">Retour au parcours</button></div></article></div>';window.scrollTo(0,0);
+}
+function reviewQuestion(j,reveal=false){
+ if(R?.mode!=='atelierReview'||!Number.isInteger(j)||j<0||j>=L[R.i].quiz.length)return;
+ const l=L[R.i],q=getQ(qid(l,j)),n=l.quiz.length;R.at=j;R.cur=q;R.checked=reveal;R.pick=null;
+ $('#app').innerHTML='<div class="play atelier-revision"><article class="card">'+reviewHeader(l)+'<span class="tag" style="--c:'+l.d+'">Question '+(j+1)+' sur '+n+'</span>'+
+ '<div class="review-nav"><button class="btn ghost" data-a="atelierlist">Toutes les questions</button><button class="btn ghost" data-a="atelierquestion" data-j="'+(j-1)+'"'+(j===0?' disabled':'')+'>← Précédente</button><button class="btn ghost" data-a="atelierquestion" data-j="'+(j+1)+'"'+(j===n-1?' disabled':'')+'>Suivante →</button></div>'+
+ (reveal?'<p class="q">'+fq(q.q)+'</p>'+(q.v?'<div class="vis">'+q.v()+'</div>':''):qhtml(q))+
+ '<div id="review-correction" class="review-correction" aria-live="polite"></div><div class="review-actions" id="review-actions">'+(reveal?'':'<button class="btn ok wide" id="go" data-a="go" disabled>Vérifier</button><button class="btn ghost wide" data-a="atelieranswer">Voir le corrigé</button>')+'</div></article></div>';
+ if(reveal)showReviewCorrection(null);window.scrollTo(0,0);
+}
+function showReviewCorrection(ok){
+ const q=R.cur,c=$('#review-correction'),a=$('#review-actions');if(!q||!c||!a)return;
+ const answer=q.y==='pairs'?q.p.map(p=>fq(p[0])+' : '+fq(p[1])).join('<br>'):fq(answerText(q));
+ c.className='review-correction'+(ok==null?'':ok?' right':' wrong');c.innerHTML='<h3>'+(ok==null?'Corrigé':ok?'Bonne réponse !':'Pas tout à fait…')+'</h3><p><b>Réponse :</b> '+answer+'</p><p>'+fq(q.x)+'</p>';
+ a.innerHTML='<button class="btn ghost wide" data-a="atelierquestion" data-j="'+R.at+'">Refaire cette question</button>'+(R.at<L[R.i].quiz.length-1?'<button class="btn ok wide" data-a="atelierquestion" data-j="'+(R.at+1)+'">Question suivante →</button>':'<button class="btn ok wide" data-a="atelierlist">Toutes les questions</button>');
+}
+function checkReviewQuestion(){
+ if(!R.cur||R.checked||!$('#go')||$('#go').disabled)return;
+ const ok=verdict(R.cur);R.checked=true;mark(R.cur,ok);showReviewCorrection(ok);
+}
+
 /* ---------- atelier / bilan / révision ---------- */
 function quiz(i){
  if(!S.admin){
@@ -7490,6 +7544,7 @@ function mark(q,ok,reveal=true){
 }
 function go(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT')ae.blur();go0();if(R&&R.checked)document.querySelectorAll('.inlgo').forEach(b=>b.remove())}
 function go0(){
+ if(R?.mode==='atelierReview'){checkReviewQuestion();return}
  if(!R||!['lesson','quiz'].includes(R.mode))return;
  if(R.dojoEnd&&Date.now()>=R.dojoEnd){endDojo();return}
  const g=$('#go');
@@ -7544,7 +7599,7 @@ function finish(){
  const i=R.i,sc=R.good/(R.n0||R.qs.length),boss=isBoss(i),lvl=/^\d+$/.test(String(i)),dojo=/^d\d$/.test(String(i)),daily=i==='daily';
  const id=boss?P[bossP(i)].boss.id:lvl?L[+i].id:null,pass=sc>=((boss||isPart(i))?PASS_B:lvl?PASS_AT:PASS);
  let before=id?lv(id).best:dojo?(S.dojo[i]||0):0,bonus=0,keys=0,first=false;
- if(id){const o=lv(id);if(pass&&o.failed&&before<thr(id))S.perse=true;if(!pass)o.failed=true;if(sc>o.best)o.best=sc;
+ if(id){const o=lv(id);if(lvl)o.atelierTermine=true;if(pass&&o.failed&&before<thr(id))S.perse=true;if(!pass)o.failed=true;if(sc>o.best)o.best=sc;
   if(pass&&before<thr(id)){first=true;bonus+=20;if(boss){const np=nextP(bossP(i)),n=np>=0?L.findIndex(l=>l.p===np):-1;S.unlock=n>=0?n:null}else{const k=+i,n=k+1;S.unlock=(L[n]&&L[n].p===L[k].p)?n:(bossOpen(L[k].p)?'b'+L[k].p:null)}}
   if(sc===1&&before<1){bonus+=10;keys++}}
  if(dojo){S.dojo[i]=Math.max(before,sc);if(pass&&before<PASS){first=true;bonus+=40;keys++}}
@@ -7576,7 +7631,7 @@ function result(o){
   (dojo&&R.dojoLeft!=null?'<p>'+ (R.dojoTimedOut?'Temps écoulé ! ':'')+R.dojoAnswered+' question'+(R.dojoAnswered>1?'s':'')+' répondue'+(R.dojoAnswered>1?'s':'')+' sur '+DOJO_N+'. '+(R.dojoTimedOut?'Les questions non répondues comptent comme des erreurs.':'Temps utilisé : '+dojoTime(DOJO_MS-R.dojoLeft)+'.')+'</p>':'')+
   (R.keys&&feat('chest')?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
   (R.miss.length&&!cons?'<div class="miss"><h3>'+(R.leit?'Ratées du premier coup (elles reviendront au prochain essai)':'À retravailler')+'</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
-  '<div class="acts">'+(part?'<button class="btn ok wide" data-a="open" data-i="b'+pq+'">Choisir d\'autres notions</button><button class="btn ghost wide" data-a="home">Retour au parcours</button>':cons?(left?'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Refaire les '+left+' restants</button>':'<button class="btn gold wide" data-a="open" data-i="b'+cp+'">Ouvrir le bilan</button>')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>':ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
+  '<div class="acts">'+(o.kind==='level'?'<button class="btn ghost wide" data-a="atelierreview" data-i="'+R.i+'">Revoir les questions</button>':'')+(part?'<button class="btn ok wide" data-a="open" data-i="b'+pq+'">Choisir d\'autres notions</button><button class="btn ghost wide" data-a="home">Retour au parcours</button>':cons?(left?'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Refaire les '+left+' restants</button>':'<button class="btn gold wide" data-a="open" data-i="b'+cp+'">Ouvrir le bilan</button>')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>':ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
   if(ok){sfx('win');if(!review&&!daily)[1,2,3].forEach(k=>{if(st>=k)setTimeout(()=>sfx('star',k),(300+k*350))});confetti(o.first?140:60)}else sfx('fail');
   const gn=R.gain;setTimeout(()=>{countUp($('#rxp'),0,gn,900);countUp($('#rsc'),0,part?scorePct(o.sc,PASS_B):o.id?scorePct(o.sc,thr(o.id)):Math.round(o.sc*100),900)},300);
  }
@@ -7588,7 +7643,7 @@ function result(o){
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
  if(a==='close'){if(e.target===t||t.tagName==='BUTTON'){sfx('tap');closeSheet()}return}
- if(['lesson','quiz','review','daily','chrono'].includes(a)&&mustSign()){sfx('bad');GATE=null;try{localStorage.removeItem(RKEY)}catch(e){}signSheet('gate');return}
+ if(['lesson','quiz','review','atelierreview','daily','chrono'].includes(a)&&mustSign()){sfx('bad');GATE=null;try{localStorage.removeItem(RKEY)}catch(e){}signSheet('gate');return}
  if(a==='compte'){sfx('tap');acSheet();return}
  if(a==='psel'){const p=+t.dataset.p,k=t.dataset.k,sel=pSel(p),j=sel.indexOf(k),on=j<0;if(on)sel.push(k);else sel.splice(j,1);save();sfx('sel');t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);t.querySelector('i').textContent=on?'✓':'';const g=$('#pgo');if(g){g.disabled=sel.length<PART_MIN;g.textContent=pgoTxt(p)}return}
  if(a==='acgoogle'){acGoogle();return}
@@ -7601,6 +7656,10 @@ document.addEventListener('click',e=>{
  else if(a==='open'){sfx(t.classList.contains('lock')?'bad':'tap');if(t.classList.contains('lock')){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}sheet(t.dataset.i)}
  else if(a==='lesson'){sfx('page');lesson(+t.dataset.i)}
  else if(a==='quiz'){sfx('page');quiz(t.dataset.i)}
+ else if(a==='atelierreview'){sfx('page');reviewAtelier(+t.dataset.i)}
+ else if(a==='atelierlist')drawAtelierList();
+ else if(a==='atelierquestion'){sfx('page');reviewQuestion(+t.dataset.j)}
+ else if(a==='atelieranswer'&&R?.mode==='atelierReview'&&R.at!=null)reviewQuestion(R.at,true);
  else if(a==='review'){sfx('page');quiz('review')}
  else if(a==='quit'){stopT();sfx('tap');try{speechSynthesis.cancel()}catch(e){}home()}
  else if(a==='lessonprev')lessonPrev();
@@ -7653,7 +7712,7 @@ function resetAsk(){
 // croix de fermeture toujours visible en haut de chaque fenêtre
 new MutationObserver(()=>{const sh=$('#layer .sheet');if(sh&&!sh.querySelector('.sxw'))sh.insertAdjacentHTML('afterbegin','<div class="sxw"><button class="sx" data-a="close" aria-label="Fermer">'+I.close+'</button></div>')}).observe($('#layer'),{childList:true});
 document.addEventListener('submit',e=>{if(e.target.id==='cform'){e.preventDefault();checkC()}});
-document.addEventListener('input',e=>{if(e.target.id==='ans'){const v=!!e.target.value.trim();v?ready():($('#go').disabled=true);document.querySelectorAll('.inlgo').forEach(b=>b.disabled=!v)}});
+document.addEventListener('input',e=>{if(e.target.id==='ans'){const v=!!e.target.value.trim();v?ready():($('#go')&&($('#go').disabled=true));document.querySelectorAll('.inlgo').forEach(b=>b.disabled=!v)}});
 // clavier mobile : le bandeau du bas remonte au-dessus du clavier (iPhone) et le champ reste visible
 function kb(){const v=window.visualViewport;if(!v)return;const off=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));const f=$('#foot');if(f)f.style.transform=off>0?'translateY(-'+off+'px)':'';document.body.classList.toggle('kb',off>80||(document.activeElement?.tagName==='INPUT'&&!matchMedia('(pointer:fine)').matches))}
 if(window.visualViewport){visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}
@@ -7667,7 +7726,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nbText))).observe(do
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#layer').innerHTML){closeSheet();return}
  if(!R||R.mode==='done')return;
- if(e.key==='Enter'){if(e.target.closest?.('[data-a="lessonprev"]'))return;const g=$('#go');if(g&&!g.disabled){e.preventDefault();go()}return}
+ if(e.key==='Enter'){if(e.target.closest?.('[data-a="lessonprev"]')||(R.mode==='atelierReview'&&e.target.closest?.('button:not([data-a="go"])')))return;const g=$('#go');if(g&&!g.disabled){e.preventDefault();go()}return}
  if(/^[1-4]$/.test(e.key)&&e.target.tagName!=='INPUT'){const b=document.querySelector('.ch[data-a=pick][data-v="'+(+e.key-1)+'"]');if(b&&!b.disabled)b.click()}
 });
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
