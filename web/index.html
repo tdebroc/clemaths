@@ -1785,7 +1785,7 @@ PERIODS.push({key:'y1n4',y:0,tr:'n',n:4,t:'Les problèmes',
    k:{y:'mcq',q:`Quel calcul correspond à ce schéma ?`,v:()=>y1n4_eq(4,'25 €','?','4 places'),c:['4 × 25','4 + 25','25 − 4','25 : 4'],x:`4 parts égales de 25 € : le tout vaut 4 × 25 = 100 €.`}},
   {h:`Le schéma : beaucoup de parts`,b:`<p>« Un stade a 30 000 places, toutes vendues 17 €. Quelle est la recette ? » On ne peut pas dessiner 30 000 cases !</p><div class="vis">${y1n4_eq(30000,'17 €','? €','30 000 places')}</div><p>On dessine quelques cases, des <b>pointillés</b>, et une <b>accolade</b> avec le nombre de parts.</p><p>Recette : 30 000 × 17 € = 510 000 €.</p>`,
    k:{y:'in',q:`Une salle de cinéma compte 36 rangées de 24 places. Combien y a-t-il de places en tout ?`,a:['864'],n:864,x:`36 × 24 = 864 places.`}},
-  {h:`Réussir son schéma`,b:`<ul><li>Convaincre l'enfant que le schéma <b>l'aide</b> : ce n'est pas une corvée.</li><li>Ce que l'on cherche en <b>rouge</b>, ce que l'on connaît en <b>noir</b>.</li><li>Ne pas surcharger : quelques cases suffisent.</li></ul><p>« Une classe de 28 élèves va au cinéma. La place coûte 6,75 €, gratuite pour les accompagnateurs. Combien coûte la sortie ? »</p><div class="vis">${pose(['6,75','× 28','5 400','+13 500','189,00'],[2,4],[[0,'',['1','1','']],[0,'',['6','4','']]],true)}</div><p>On calcule sans virgule dans les produits intermédiaires, puis on place la virgule au résultat : 189,00 €.</p><p>Prix de la sortie : 28 × 6,75 € = 189 €. Les accompagnateurs sont une information inutile.</p>`,
+  {h:`Réussir son schéma`,b:`<ul><li>Convaincre l'enfant que le schéma <b>l'aide</b> : ce n'est pas une corvée.</li><li>Ce que l'on cherche en <b>rouge</b>, ce que l'on connaît en <b>noir</b>.</li><li>Ne pas surcharger : quelques cases suffisent.</li></ul><p>« Une classe de 28 élèves va au cinéma. La place coûte 6,75 € et l’entrée est gratuite pour les accompagnateurs. Combien coûte la sortie ? »</p><div class="vis">${y1n4_eq(28,'6,75 €','Prix total : ? €','28 places')}</div><p>Chaque case représente le prix d’une place. On connaît le nombre de places et le prix d’une place. On cherche le prix total de la sortie. Les accompagnateurs ne paient pas.</p>`,
    k:{y:'in',q:`Une salle de concert de 2 500 places vend toutes ses places à 32 €. Quelle est la recette en euros ?`,a:['80 000','80000'],n:80000,x:`2 500 × 32 € = 80 000 €.`}},
   {h:`Trouver la valeur d'une part`,b:`<p>On connaît le tout et le <b>nombre de parts</b> ; on cherche ce que vaut <b>une part</b>. C'est une division <b>partition</b> (on partage).</p><div class="vis">${y1n4_eq(5,'?','75 billes','5 amis')}</div><p>75 = 5 × 15 : <b>chaque ami aura 15 billes.</b></p>`,
    k:{y:'in',q:`25 pirates se partagent à parts égales un trésor de 975 pièces d'or. Combien de pièces chaque pirate reçoit-il ?`,a:['39'],n:39,x:`Division partition : 975 = 25 × 39. Chaque pirate reçoit 39 pièces.`}},
@@ -7128,7 +7128,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.61';
+const APP_VERSION='1.3.62';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
