@@ -50,6 +50,8 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 - Ce sont toujours des **phrases complètes avec un verbe**, terminées par « ? », « . » ou « : ».
 - Un exemple d'opération montre toujours son résultat.
 - Une question de bilan n'est **jamais identique** à une question de cours ou d'atelier.
+- Aucun exemple résolu du cours ne doit être repris tel quel dans une question de fiche, un atelier ou un bilan, y compris les éléments à classer, à associer, à ordonner et les figures. Changer les données ou le contexte et recalculer la réponse.
+- Un signe égal doit toujours avoir un membre de gauche et un membre de droite, y compris après un retour à la ligne : ne jamais commencer une ligne par « = ».
 - Pas de virgule juste après un nombre décimal dans une phrase : ça crée une confusion.
 
 **Points, ceintures et fonctions**
