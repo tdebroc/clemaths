@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": "web",
+    "ignore": ["**/.*", "**/node_modules/**", "index.avant-*.html"],
     "cleanUrls": true,
     "trailingSlash": false,
     "rewrites": [

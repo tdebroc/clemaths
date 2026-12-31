@@ -8,12 +8,21 @@ export const EMPREINTES_ADMINS: ReadonlySet<string> = new Set([
   '226079fb26e9d0f5dcbb69a31acd294f8c6c9c0e2aeacf2bc29a138b44510996',
   '68046879c3b42b658530c31e541db46f5cc49e1d78d0bce6aab714260b0543d7',
 ]);
+// Droit de relecture du contenu uniquement, sans accès au tableau des comptes.
+export const EMPREINTES_RELECTEURS: ReadonlySet<string> = new Set([
+  'c42f7469146231dd4e87a157e91767dec73e06fa4cc82c0a8d103943cc17736d',
+]);
 export const empreinteEmail = (email: string): string =>
   createHash('sha256').update(email.trim().toLowerCase(), 'utf8').digest('hex');
 
 export function estAdmin(id: Identite, empreintes: ReadonlySet<string> = EMPREINTES_ADMINS): boolean {
   return id.fournisseur !== 'anonymous' && id.emailVerifie === true &&
     typeof id.email === 'string' && empreintes.has(empreinteEmail(id.email));
+}
+
+export function peutRelire(id: Identite, admins: ReadonlySet<string> = EMPREINTES_ADMINS,
+  relecteurs: ReadonlySet<string> = EMPREINTES_RELECTEURS): boolean {
+  return estAdmin(id, admins) || estAdmin(id, relecteurs);
 }
 
 type Avancement = { cours: number; ateliers: number; bilans: number };

@@ -5,7 +5,7 @@ import type pg from 'pg';
 import { z } from 'zod';
 import type { Authentification, Identite } from './auth.js';
 import { enTransaction } from './db.js';
-import { estAdmin, progression } from './admin.js';
+import { estAdmin, peutRelire, progression } from './admin.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -19,6 +19,7 @@ export interface Dependances {
   originesAutorisees: string[];
   niveauLog?: string;
   empreintesAdmins?: ReadonlySet<string>;
+  empreintesRelecteurs?: ReadonlySet<string>;
 }
 
 const TAILLE_MAX_CORPS = 256 * 1024;
@@ -154,6 +155,15 @@ export async function construireApp(d: Dependances): Promise<FastifyInstance> {
   });
 
   app.get('/api/healthz', async () => ({ ok: true }));
+
+  // Vérification du droit de relecture, sans divulguer aucune donnée de compte.
+  app.get('/api/v1/admin/relecture', async (req, rep) => {
+    rep.header('Cache-Control', 'private, no-store');
+    if (!peutRelire(identite(req), d.empreintesAdmins, d.empreintesRelecteurs)) {
+      throw new ErreurHttp(403, 'relecture_interdite', 'Accès réservé à la relecture');
+    }
+    return { autorise: true };
+  });
 
   // Administration en lecture seule : contrôle des droits avant toute requête de données.
   app.get('/api/v1/admin/tableau', async (req, rep) => {

@@ -21,7 +21,7 @@ Identité :
 Ces règles ont été décidées par l'équipe, en partie par le conseil d'administration.
 
 **Accès au contenu**
-- Tout est ouvert : on peut commencer par n'importe quelle période, par la géométrie ou par la 2e année.
+- Diffusion progressive validée : seul Initiation – Numération est ouvert au public ; les autres parcours présentent uniquement les thèmes avec le message de relecture. La constante `PUBLIC_TRACKS` permet d’ouvrir un parcours après validation. Les comptes autorisés par l’API de relecture accèdent à tous les parcours. Dans un parcours ouvert, toutes les périodes restent accessibles.
 
 **Cours**
 - Le cours est fait de fiches courtes. Presque chaque fiche porte une question de vérification.
@@ -62,7 +62,7 @@ Ces règles ont été décidées par l'équipe, en partie par le conseil d'admin
 **Comptes**
 - On découvre l'appli sans compte.
 - Après **2 questions répondues** (`SIGNQ`, cours ou exercices), un compte gratuit est obligatoire pour passer à la suivante. L'e-mail (lien de connexion, sans mot de passe) est proposé en premier, Google ensuite. Après la connexion, on reprend **à la question suivante** de la même activité, même si le lien e-mail s'ouvre dans un autre onglet (`acGate`, `acResume`, clé locale `cm-reprise`).
-- Le mode `#admin` dans l'URL lève tous les blocages, pour tester.
+- Le mode test (`#admin` ou bouton d’activation) est réservé aux comptes dont le serveur confirme le droit de relecture ; sur localhost uniquement, `#admin` reste un raccourci de développement. Une valeur sauvegardée dans le navigateur ne suffit pas pour obtenir cet accès. Le tableau d’administration garde ses propres autorisations. Le contenu est assemblé dans une application statique publique : cette restriction concerne l’interface et ne constitue pas un système de confidentialité du code source.
 
 **Erreurs dans les supports d'origine**
 - Toute erreur trouvée dans les supports d'origine (calcul faux, corrigé incohérent…) est corrigée dans le contenu.

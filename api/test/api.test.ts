@@ -67,7 +67,7 @@ before(async () => {
   await proprio.query('drop schema if exists app cascade; drop table if exists public.migrations_clemaths');
   await migrer(URL_PROPRIO, () => {});
   poolApp = new pg.Pool({ connectionString: URL_APP, max: 3 });
-  app = await construireApp({ pool: poolApp, auth: authSimulee, originesAutorisees: ['https://clemaths.fr'], niveauLog: 'silent', empreintesAdmins: new Set([empreinteEmail('admin@exemple.fr'), empreinteEmail('admin2@exemple.fr')]) });
+  app = await construireApp({ pool: poolApp, auth: authSimulee, originesAutorisees: ['https://clemaths.fr'], niveauLog: 'silent', empreintesAdmins: new Set([empreinteEmail('admin@exemple.fr'), empreinteEmail('admin2@exemple.fr')]), empreintesRelecteurs: new Set([empreinteEmail('relecteur@exemple.fr')]) });
 });
 
 after(async () => {
@@ -268,6 +268,20 @@ describe('RGPD', () => {
 });
 
 describe('administration', () => {
+  test('la relecture requiert un compte autorisé et vérifié, sans accès aux comptes pour un relecteur', async () => {
+    const url = '/api/v1/admin/relecture';
+    for (const [uid, statut] of [[undefined, 401], ['alice', 403], ['nonverifie:relecteur', 403],
+      ['anon:relecteur', 403], ['revoque:relecteur', 401], ['relecteur', 200], ['admin', 200], ['admin2', 200]] as const) {
+      const r = await appel('GET', url, uid);
+      assert.equal(r.statusCode, statut);
+      assert.ok(r.headers['cache-control']?.includes('no-store'));
+      if (statut === 200) assert.deepEqual(r.json(), { autorise: true });
+    }
+    assert.equal((await appel('GET', '/api/v1/admin/tableau', 'relecteur')).statusCode, 403);
+    const n = await proprio.query('select count(*)::int n from app.parents');
+    assert.equal(n.rows[0].n, 0);
+  });
+
   test('accès refusé sans jeton, pour un parent ordinaire, une adresse non vérifiée ou un jeton révoqué', async () => {
     const url = '/api/v1/admin/tableau';
     for (const [uid, statut] of [[undefined, 401], ['alice', 403], ['nonverifie:admin', 403],
