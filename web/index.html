@@ -4247,46 +4247,105 @@ La fraction irréductible est donc 14/15.`}},
  /* ---------------- 3 ---------------- */
  {id:'y2n2-3',t:'Comparer des fractions',s:'Même dénominateur, PPCM, ranger',c:'#2bb673',d:'#1f9a5e',
   lesson:[
-  {h:`Réduire au même dénominateur`,b:`<p><b>Réduire</b> deux fractions au même dénominateur, c'est les réécrire avec un dénominateur commun, en le choisissant <b>le plus petit possible</b>.</p><div class="key">On réduit au même dénominateur pour <b>comparer</b>, <b>additionner</b> ou <b>soustraire</b> des fractions.</div><p>Pourquoi ? Parce que des quarts et des sixièmes ne se comparent pas directement : il faut d'abord découper l'unité de la même façon. Il y a trois cas, selon les dénominateurs.</p>`,
-   k:{y:'tf',q:`On réduit au même dénominateur pour comparer, additionner ou soustraire des fractions.`,a:true,x:`Ce sont les trois usages de la réduction au même dénominateur.`}},
+  {h:`Réduire au même dénominateur`,b:`<p>Pour comparer deux fractions, on cherche laquelle est la plus grande, la plus petite, ou si elles sont égales.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p><b>Comparons les fractions ${fx('[4/11]')} et ${fx('[7/11]')}.</b></p><p>Les dénominateurs sont identiques : on compare directement les numérateurs.</p><p>4 est inférieur à 7.</p><p><b>Donc ${fx('[4/11]')} &lt; ${fx('[7/11]')}.</b></p><p>Lorsque les dénominateurs sont différents, on peut réécrire les fractions avec un dénominateur commun, si possible le plus petit. Nous allons étudier trois cas.</p>`,
+   k:{y:'mcq',q:`Compare les fractions 9/13 et 6/13.`,c:["9/13 > 6/13","9/13 < 6/13","9/13 = 6/13","On ne peut pas les comparer"],x:`Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+9 > 6, donc 9/13 > 6/13.`}},
   {h:`Cas 1 : l'un est multiple de l'autre`,b:`<p><b>Comparons les fractions ${fx('[2/4]')} et ${fx('[3/8]')}.</b></p><p>Comme 8 est un multiple de 4 (8 = 4 × 2), on écrit ${fx('[2/4]')} avec le dénominateur 8 :</p><div class="vis" style="font-size:24px;font-weight:800">${fx('[2/4]')} = ${y2n2_fr('2 × 2','4 × 2')} = ${fx('[4/8]')}</div><p>${fx('[4/8]')} et ${fx('[3/8]')} ont maintenant le même dénominateur.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[4/8]')} &gt; ${fx('[3/8]')}</p><p><b>Donc ${fx('[2/4]')} &gt; ${fx('[3/8]')}.</b></p>`,
    k:{y:'mcq',q:`Compare les fractions 5/6 et 7/24.`,c:['5/6 > 7/24','5/6 < 7/24','5/6 = 7/24','On ne peut pas les comparer'],x:`24 est un multiple de 6 (24 = 6 × 4). On multiplie le numérateur et le dénominateur de 5/6 par 4 : 5/6 = 20/24.
 Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
 20/24 > 7/24.
 Donc 5/6 > 7/24.`}},
-  {h:`Cas 2 : aucun facteur commun`,b:`<p><b>Comparons les fractions ${fx('[2/3]')} et ${fx('[3/5]')}.</b></p><p>On liste les multiples des dénominateurs :</p><div class="key">Multiples de 3 : 3, 6, 9, 12, <b>15</b>, 18…<br>Multiples de 5 : 5, 10, <b>15</b>, 20…</div><p>3 et 5 sont premiers entre eux : leur plus petit multiple commun est leur produit, 15. On multiplie le numérateur et le dénominateur de chaque fraction par le dénominateur de l'autre :</p><div class="vis" style="font-size:22px;font-weight:800">${fx('[2/3]')} = ${y2n2_fr('2 × 5','3 × 5')} = ${fx('[10/15]')}<br>${fx('[3/5]')} = ${y2n2_fr('3 × 3','5 × 3')} = ${fx('[9/15]')}</div><p>${fx('[10/15]')} et ${fx('[9/15]')} ont maintenant le même dénominateur.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[10/15]')} &gt; ${fx('[9/15]')}</p><p><b>Donc ${fx('[2/3]')} &gt; ${fx('[3/5]')}.</b></p>`,
-   k:{y:'mcq',q:`Quel est le plus petit dénominateur commun à 3/4 et 2/7 ?`,c:['28','11','14','56'],x:`4 et 7 n'ont aucun facteur commun : 4 × 7 = 28.`}},
-  {h:`Le PPCM`,b:`<p>Le <b>PPCM</b> (plus petit commun multiple) de deux nombres est le plus petit nombre non nul qui est à la fois multiple de l'un et de l'autre.</p><div class="key">Multiples de 9 : 9, 18, 27, <b>36</b>, 45… · Multiples de 12 : 12, 24, <b>36</b>, 48… · PPCM (9 ; 12) = 36</div><p>Le PPCM des dénominateurs est le meilleur dénominateur commun. Prendre le produit des deux (ici 108) marche aussi, mais donne des nombres plus grands à simplifier ensuite.</p>`,
-   k:{y:'in',q:`Quel est le PPCM de 6 et 8 ?`,a:['24'],n:24,x:`Multiples de 8 : 8, 16, 24. 24 est aussi dans la table de 6.`}},
-  {h:`Cas 3 : un facteur commun`,b:`<p>Réduisons 2/9 et 5/12. On décompose : 9 = 3 × 3 = 3² et 12 = 2 × 2 × 3 = 2² × 3.</p><div class="key">PPCM : on prend chaque facteur premier <b>une seule fois</b>, avec sa plus grande puissance. PPCM (9 ; 12) = 3² × 2² = 36.</div><p>36 = 9 × 4 et 36 = 12 × 3, donc :</p><div class="vis" style="font-size:22px;font-weight:800">${y2n2_fr('2 × 4','9 × 4')} = ${fx('[8/36]')} &nbsp; ${y2n2_fr('5 × 3','12 × 3')} = ${fx('[15/36]')}</div>`,
-   k:{y:'mcq',q:`Quel est le PPCM de 10 et 15 ?`,c:['30','150','5','25'],x:`10 = 2 × 5 et 15 = 3 × 5 : PPCM = 2 × 3 × 5 = 30.`}},
-  {h:`Comparer sans réduire : même dénominateur ou même numérateur`,b:`<div class="trio"><div><small>Même dénominateur</small><b>La plus petite fraction a le plus petit numérateur : 3/4 &lt; 5/4.</b></div><div><small>Même numérateur</small><b>La plus petite fraction a le plus grand dénominateur : 3/8 &lt; 3/4.</b></div><div><small>Pourquoi ?</small><b>Des huitièmes sont plus petits que des quarts.</b></div></div><div class="warn">L'enfant pense souvent que 3/8 &gt; 3/4 « parce que 8 &gt; 4 ». Faites-lui dessiner les deux parts.</div>`,
-   k:{y:'mcq',q:`Quelle affirmation est vraie ?`,c:['3/10 < 3/7','3/10 > 3/7','3/10 = 3/7','On ne peut pas comparer'],x:`Même numérateur : la plus petite fraction a le plus grand dénominateur.`}},
-  {h:`Comparer grâce à 1`,b:`<p>Troisième cas où l'on n'a pas besoin de réduire : une fraction est plus petite que 1, l'autre plus grande.</p><ol><li>On compare chaque fraction à 1 : 54/49 &gt; 1 et 49/54 &lt; 1.</li><li>On conclut : donc 54/49 &gt; 49/54.</li></ol><div class="tip">${mascot()}<div>Exigez les deux étapes par écrit : c'est la justification qui compte.</div></div>`,
-   k:{y:'tf',q:`5/8 < 7/6, car 5/8 est plus petite que 1 et 7/6 est plus grande que 1.`,a:true,x:`Comparer à 1 suffit ici, inutile de réduire.`}},
-  {h:`Comparer en 3 étapes`,b:`<p>Dans les autres cas, on suit trois étapes. Exemple : comparer 3/5 et 2/7.</p><ol><li><b>Analyse</b> : 5 et 7 sont premiers, PPCM = 35. On réduit : 3/5 = 21/35 et 2/7 = 10/35.</li><li><b>Comparaison</b> : 21/35 &gt; 10/35.</li><li><b>Conclusion</b> : donc 3/5 &gt; 2/7.</li></ol><p>Autre exemple : 4/3 et 5/12. 12 est multiple de 3 : 4/3 = 16/12 &gt; 5/12, donc 4/3 &gt; 5/12.</p>`,
-   k:{y:'mcq',q:`On compare 5/13 et 4/25 avec le dénominateur 325. Quelle conclusion est juste ?`,c:['5/13 > 4/25','5/13 < 4/25','5/13 = 4/25','On ne peut pas conclure'],x:`5/13 = 125/325 et 4/25 = 52/325. 125 > 52, donc 5/13 > 4/25.`}},
-  {h:`Simplifier d'abord`,b:`<p>Comparons 63/35 et 45/60. Les nombres sont grands : on <b>simplifie d'abord</b>.</p><div class="key">63/35 = 9/5 (÷ 7) · 45/60 = 3/4 (÷ 15)</div><p>Puis on réduit 9/5 et 3/4 au dénominateur PPCM (5 ; 4) = 20 : 36/20 &gt; 15/20. Donc 63/35 &gt; 45/60.</p><p>Ici, on pouvait aussi comparer à 1 : 63/35 &gt; 1 et 45/60 &lt; 1. Toujours regarder avant de calculer !</p>`,
-   k:{y:'in',q:`Simplifie 63/35 au maximum.`,a:['9/5'],h:`Écris par exemple 2/7`,x:`63 = 7 × 9 et 35 = 7 × 5 : 9/5.`}},
-  {h:`Ranger une liste de fractions`,b:`<p>Rangeons 4/6, 1/3, 25/15, 28/21 et 11/9 dans l'ordre croissant.</p><ol><li>On simplifie : 2/3, 1/3, 5/3, 4/3 et 11/9.</li><li>On réduit au dénominateur 9 : 6/9, 3/9, 15/9, 12/9 et 11/9.</li><li>On range les numérateurs.</li></ol><div class="key">1/3 &lt; 4/6 &lt; 11/9 &lt; 28/21 &lt; 25/15</div><p>On écrit la réponse avec les fractions <b>de départ</b>.</p>`,
-   k:{y:'order',q:`Range ces fractions du plus petit au plus grand.`,items:['1/4','1/3','5/12','1/2'],sep:'<',x:`Au dénominateur 12 : 3/12, 4/12, 5/12, 6/12.`}},
+  {h:`Cas 2 : aucun facteur commun autre que 1`,b:`<p><b>Comparons les fractions ${fx('[2/3]')} et ${fx('[3/5]')}.</b></p><p>On liste les multiples des dénominateurs :</p><div class="key">Multiples de 3 : 3, 6, 9, 12, <b>15</b>, 18…<br>Multiples de 5 : 5, 10, <b>15</b>, 20…</div><p>3 et 5 sont premiers entre eux : leur plus petit multiple commun est leur produit, 15. On multiplie le numérateur et le dénominateur de chaque fraction par le dénominateur de l'autre.</p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[2/3]')} = ${y2n2_fr('2 × 5','3 × 5')} = ${fx('[10/15]')}</div><div style="width:100%;text-align:center">${fx('[3/5]')} = ${y2n2_fr('3 × 3','5 × 3')} = ${fx('[9/15]')}</div></div><p>${fx('[10/15]')} et ${fx('[9/15]')} ont maintenant le même dénominateur.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[10/15]')} &gt; ${fx('[9/15]')}</p><p><b>Donc ${fx('[2/3]')} &gt; ${fx('[3/5]')}.</b></p>`,
+   k:{y:'mcq',q:`Compare les fractions 3/4 et 2/7.`,c:["3/4 > 2/7","3/4 < 2/7","3/4 = 2/7","On ne peut pas les comparer"],x:`4 et 7 sont premiers entre eux : 4 × 7 = 28.
+On réduit au dénominateur 28 : 3/4 = 21/28 et 2/7 = 8/28.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+21/28 > 8/28.
+Donc 3/4 > 2/7.`}},
+  {h:`Utiliser le PPCM pour comparer`,b:`<p><b>Comparons les fractions ${fx('[5/8]')} et ${fx('[7/12]')}.</b></p><p>Le <b>PPCM</b> (plus petit commun multiple) de deux nombres est le plus petit nombre non nul qui est à la fois multiple de l'un et de l'autre.</p><div class="key">Multiples de 8 : 8, 16, <b>24</b>, 32…<br>Multiples de 12 : 12, <b>24</b>, 36…<br>PPCM (8 ; 12) = 24</div><p>24 est le plus petit dénominateur commun. On utilise 24 plutôt que le produit 8 × 12 = 96.</p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[5/8]')} = ${y2n2_fr('5 × 3','8 × 3')} = ${fx('[15/24]')}</div><div style="width:100%;text-align:center">${fx('[7/12]')} = ${y2n2_fr('7 × 2','12 × 2')} = ${fx('[14/24]')}</div></div><p>${fx('[15/24]')} et ${fx('[14/24]')} ont maintenant le même dénominateur.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[15/24]')} &gt; ${fx('[14/24]')}</p><p><b>Donc ${fx('[5/8]')} &gt; ${fx('[7/12]')}.</b></p>`,
+   k:{y:'mcq',q:`Compare les fractions 7/6 et 9/8.`,c:["7/6 > 9/8","7/6 < 9/8","7/6 = 9/8","On ne peut pas les comparer"],x:`PPCM (6 ; 8) = 24.
+On réduit au dénominateur 24 : 7/6 = 28/24 et 9/8 = 27/24.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+28/24 > 27/24.
+Donc 7/6 > 9/8.`}},
+  {h:`Cas 3 : un facteur commun autre que 1`,b:`<p><b>Comparons les fractions ${fx('[2/9]')} et ${fx('[5/12]')}.</b></p><p>On décompose les dénominateurs : 9 = 3 × 3 = 3² et 12 = 2 × 2 × 3 = 2² × 3.</p><div class="key">Pour calculer le PPCM, on prend chaque facteur premier <b>une seule fois</b>, avec sa plus grande puissance.<br>PPCM (9 ; 12) = 3² × 2² = 36.</div><p>36 = 9 × 4 et 36 = 12 × 3.</p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[2/9]')} = ${y2n2_fr('2 × 4','9 × 4')} = ${fx('[8/36]')}</div><div style="width:100%;text-align:center">${fx('[5/12]')} = ${y2n2_fr('5 × 3','12 × 3')} = ${fx('[15/36]')}</div></div><p>${fx('[8/36]')} et ${fx('[15/36]')} ont maintenant le même dénominateur.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[8/36]')} &lt; ${fx('[15/36]')}</p><p><b>Donc ${fx('[2/9]')} &lt; ${fx('[5/12]')}.</b></p>`,
+   k:{y:'mcq',q:`Compare les fractions 7/10 et 11/15.`,c:["7/10 < 11/15","7/10 > 11/15","7/10 = 11/15","On ne peut pas les comparer"],x:`10 = 2 × 5 et 15 = 3 × 5, donc PPCM (10 ; 15) = 30.
+On réduit au dénominateur 30 : 7/10 = 21/30 et 11/15 = 22/30.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+21/30 < 22/30.
+Donc 7/10 < 11/15.`}},
+  {h:`Comparer sans réduire : même dénominateur ou même numérateur`,b:`<p><b>Comparons les fractions ${fx('[3/4]')} et ${fx('[5/4]')}.</b></p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>3 est inférieur à 5.</p><p><b>Donc ${fx('[3/4]')} &lt; ${fx('[5/4]')}.</b></p><p><b>Comparons les fractions ${fx('[3/8]')} et ${fx('[3/4]')}.</b></p><div class="key">Si deux fractions positives ont le même numérateur, la plus grande est celle qui a le plus petit dénominateur.</div><p>Des huitièmes sont plus petits que des quarts. On prend trois parts dans les deux cas.</p><p><b>Donc ${fx('[3/8]')} &lt; ${fx('[3/4]')}.</b></p><div class="warn">L'enfant pense souvent que ${fx('[3/8]')} &gt; ${fx('[3/4]')} « parce que 8 &gt; 4 ». Faites-lui dessiner les deux parts.</div>`,
+   k:{y:'mcq',q:`Compare les fractions 3/10 et 3/7. Quelle affirmation est juste ?`,c:["3/10 < 3/7","3/10 > 3/7","3/10 = 3/7","On ne peut pas les comparer"],x:`Même numérateur : le plus petit dénominateur correspond aux plus grandes parts. 7 < 10.
+Donc 3/10 < 3/7.`}},
+  {h:`Comparer grâce à 1`,b:`<p><b>Comparons les fractions ${fx('[54/49]')} et ${fx('[49/54]')}.</b></p><div class="key">Une fraction est supérieure à 1 si son numérateur est supérieur à son dénominateur. Elle est inférieure à 1 si son numérateur est inférieur à son dénominateur.</div><p>54 &gt; 49, donc ${fx('[54/49]')} &gt; 1.</p><p>49 &lt; 54, donc ${fx('[49/54]')} &lt; 1.</p><p><b>Donc ${fx('[54/49]')} &gt; ${fx('[49/54]')}.</b></p><div class="tip">${mascot()}<div>Faites écrire les deux comparaisons à 1, puis la conclusion.</div></div>`,
+   k:{y:'mcq',q:`Compare les fractions 5/8 et 7/6.`,c:["5/8 < 7/6","5/8 > 7/6","5/8 = 7/6","On ne peut pas les comparer"],x:`5 < 8, donc 5/8 < 1.
+7 > 6, donc 7/6 > 1.
+Donc 5/8 < 7/6.`}},
+  {h:`Comparer en 3 étapes`,b:`<p><b>Comparons les fractions ${fx('[3/5]')} et ${fx('[2/7]')}.</b></p><p><b>1. Réduction au même dénominateur.</b> 5 et 7 sont premiers entre eux : leur PPCM est 35.</p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[3/5]')} = ${y2n2_fr('3 × 7','5 × 7')} = ${fx('[21/35]')}</div><div style="width:100%;text-align:center">${fx('[2/7]')} = ${y2n2_fr('2 × 5','7 × 5')} = ${fx('[10/35]')}</div></div><p><b>2. Comparaison.</b> Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</p><p>${fx('[21/35]')} &gt; ${fx('[10/35]')}</p><p><b>3. Conclusion.</b> Donc ${fx('[3/5]')} &gt; ${fx('[2/7]')}.</p>`,
+   k:{y:'mcq',q:`Compare les fractions 5/13 et 4/25.`,c:["5/13 > 4/25","5/13 < 4/25","5/13 = 4/25","On ne peut pas les comparer"],x:`13 et 25 sont premiers entre eux, donc leur PPCM est 325.
+On réduit au dénominateur 325 : 5/13 = 125/325 et 4/25 = 52/325.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+125/325 > 52/325.
+Donc 5/13 > 4/25.`}},
+  {h:`Simplifier d'abord pour comparer`,b:`<p><b>Comparons les fractions ${fx('[63/84]')} et ${fx('[100/140]')}.</b></p><p>Les nombres sont grands : on simplifie d'abord les deux fractions.</p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[63/84]')} = ${y2n2_fr('63 : 21','84 : 21')} = ${fx('[3/4]')}</div><div style="width:100%;text-align:center">${fx('[100/140]')} = ${y2n2_fr('100 : 20','140 : 20')} = ${fx('[5/7]')}</div></div><p>4 et 7 sont premiers entre eux. Le dénominateur commun est 28.</p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[3/4]')} = ${y2n2_fr('3 × 7','4 × 7')} = ${fx('[21/28]')}</div><div style="width:100%;text-align:center">${fx('[5/7]')} = ${y2n2_fr('5 × 4','7 × 4')} = ${fx('[20/28]')}</div></div><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[21/28]')} &gt; ${fx('[20/28]')}</p><p><b>Donc ${fx('[63/84]')} &gt; ${fx('[100/140]')}.</b></p>`,
+   k:{y:'mcq',q:`Compare les fractions 36/60 et 42/70.`,c:["36/60 = 42/70","36/60 > 42/70","36/60 < 42/70","On ne peut pas les comparer"],x:`On simplifie : 36/60 = 3/5 (division par 12) et 42/70 = 3/5 (division par 14).
+Les deux fractions ont la même valeur.
+Donc 36/60 = 42/70.`}},
+  {h:`Ranger une liste de fractions`,b:`<p><b>Rangeons les fractions ${fx('[4/6]')} ; ${fx('[1/3]')} ; ${fx('[25/15]')} ; ${fx('[28/21]')} ; ${fx('[11/9]')} dans l'ordre croissant.</b></p><p><b>1. On simplifie les fractions quand c'est possible.</b></p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[4/6]')} = ${fx('[2/3]')}</div><div style="width:100%;text-align:center">${fx('[25/15]')} = ${fx('[5/3]')}</div><div style="width:100%;text-align:center">${fx('[28/21]')} = ${fx('[4/3]')}</div></div><p><b>2. On réduit au dénominateur commun 9.</b></p><div class="vis" style="font-size:22px;font-weight:800"><div style="width:100%;text-align:center">${fx('[2/3]')} = ${fx('[6/9]')}</div><div style="width:100%;text-align:center">${fx('[1/3]')} = ${fx('[3/9]')}</div><div style="width:100%;text-align:center">${fx('[5/3]')} = ${fx('[15/9]')}</div><div style="width:100%;text-align:center">${fx('[4/3]')} = ${fx('[12/9]')}</div><div style="width:100%;text-align:center">${fx('[11/9]')} (inchangée)</div></div><p><b>3. On compare les numérateurs.</b></p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[3/9]')} &lt; ${fx('[6/9]')} &lt; ${fx('[11/9]')} &lt; ${fx('[12/9]')} &lt; ${fx('[15/9]')}</p><p><b>4. On conclut avec les fractions de départ.</b></p><div class="key">${fx('[1/3]')} &lt; ${fx('[4/6]')} &lt; ${fx('[11/9]')} &lt; ${fx('[28/21]')} &lt; ${fx('[25/15]')}</div>`,
+   k:{y:'order',q:`Range ces fractions du plus petit au plus grand.`,items:['1/4','1/3','5/12','1/2'],sep:'<',x:`On réduit au dénominateur commun 12 : 1/4 = 3/12 ; 1/3 = 4/12 ; 5/12 reste inchangée ; 1/2 = 6/12.
+On compare les numérateurs : 3/12 < 4/12 < 5/12 < 6/12.
+Donc 1/4 < 1/3 < 5/12 < 1/2.`}},
   {h:`Avec votre enfant`,tip:true,b:`<ul><li>Coupez deux bandes de papier identiques, l'une en 4, l'autre en 8 : comparez 3/4 et 3/8 en les superposant.</li><li>Récitez ensemble les multiples de deux nombres pour trouver le premier commun (6 et 8 : 24).</li><li>Avant tout calcul, posez la question : « Est-ce que l'une est plus grande que 1 ? »</li><li>Faites écrire les trois étapes : analyse, comparaison, conclusion.</li></ul>`}
   ],
   quiz:[
-  {y:'mcq',q:`Compare 4/3 et 23/18 : quelle affirmation est vraie ?`,c:['4/3 > 23/18','4/3 < 23/18','4/3 = 23/18','On ne peut pas comparer'],x:`18 = 3 × 6 : 4/3 = 24/18 et 24/18 > 23/18.`},
-  {y:'mcq',q:`Compare 5/63 et 1/9 : quelle affirmation est vraie ?`,c:['5/63 < 1/9','5/63 > 1/9','5/63 = 1/9','On ne peut pas comparer'],x:`1/9 = 7/63 et 5/63 < 7/63.`},
-  {y:'mcq',q:`Compare 21/4 et 5 : quelle affirmation est vraie ?`,c:['21/4 > 5','21/4 < 5','21/4 = 5','On ne peut pas comparer'],x:`5 = 20/4 et 21/4 > 20/4.`},
-  {y:'in',q:`Écris 2 sous la forme d'une fraction de dénominateur 20.`,a:['40/20'],h:`Écris par exemple 2/7`,x:`2 = 2/1 = (2 × 20)/(1 × 20) = 40/20.`},
-  {y:'mcq',q:`Quel est le PPCM de 8 et 12 ?`,c:['24','96','4','20'],x:`8 = 2³ et 12 = 2² × 3 : PPCM = 2³ × 3 = 24.`},
-  {y:'in',q:`Quel est le PPCM de 13 et 25 ?`,a:['325'],n:325,x:`13 est premier et ne divise pas 25 : PPCM = 13 × 25 = 325.`},
-  {y:'in',q:`On réduit 5/8 et 7/6 au dénominateur 24. Quel numérateur obtient-on pour 7/6 ?`,a:['28'],n:28,x:`24 = 6 × 4, donc 7 × 4 = 28 : 7/6 = 28/24.`},
-  {y:'mcq',q:`Quel est le plus petit dénominateur commun à 5/6 et 4/9 ?`,c:['18','54','15','3'],x:`6 = 2 × 3 et 9 = 3² : PPCM = 2 × 3² = 18.`},
-  {y:'sort',q:`Classe chaque comparaison : est-elle vraie ou fausse ?`,cats:['Vraie','Fausse'],items:[['5/13 > 4/25',0],['2/7 > 3/5',1],['9/10 > 9/11',0],['7/12 > 11/12',1],['13/12 < 12/13',1]],x:`5/13 = 125/325 > 52/325 ; 3/5 = 21/35 > 10/35 ; même numérateur pour 9/10 et 9/11 ; même dénominateur pour 7/12 et 11/12 ; 13/12 > 1 > 12/13.`},
-  {y:'tf',q:`Si deux fractions ont le même numérateur, la plus grande est celle qui a le plus grand dénominateur.`,a:false,x:`C'est l'inverse : plus le dénominateur est grand, plus les parts sont petites.`},
-  {y:'tf',q:`4/6 et 6/9 sont égales.`,a:true,x:`Les deux se simplifient en 2/3.`},
-  {y:'order',q:`Range ces fractions du plus petit au plus grand.`,items:['5/12','1/2','7/12','2/3','3/4'],sep:'<',x:`Au dénominateur 12 : 5/12, 6/12, 7/12, 8/12, 9/12.`},
-  {y:'order',q:`Range ces fractions du plus petit au plus grand.`,items:['2/9','1/3','5/12','4/9'],sep:'<',x:`Au dénominateur 36 : 8/36, 12/36, 15/36, 16/36.`},
-  {y:'mcq',q:`Quelle est la plus grande de ces fractions ?`,c:['3/4','7/10','2/3','5/8'],x:`Au dénominateur 120 : 90/120, 84/120, 80/120 et 75/120.`}
+  {y:'mcq',q:`Compare les fractions 4/3 et 23/18.`,c:["4/3 > 23/18","4/3 < 23/18","4/3 = 23/18","On ne peut pas les comparer"],x:`18 = 3 × 6.
+On réduit au dénominateur 18 : 4/3 = 24/18 ; 23/18 reste inchangée.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+24/18 > 23/18.
+Donc 4/3 > 23/18.`},
+  {y:'mcq',q:`Compare les fractions 5/63 et 1/9.`,c:["5/63 < 1/9","5/63 > 1/9","5/63 = 1/9","On ne peut pas les comparer"],x:`63 = 9 × 7.
+On réduit au dénominateur 63 : 5/63 reste inchangée ; 1/9 = 7/63.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+5/63 < 7/63.
+Donc 5/63 < 1/9.`},
+  {y:'mcq',q:`Compare la fraction 21/4 et le nombre 5.`,c:["21/4 > 5","21/4 < 5","21/4 = 5","On ne peut pas les comparer"],x:`On écrit l'entier 5 sous forme de fraction : 5 = 20/4.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+21/4 > 20/4.
+Donc 21/4 > 5.`},
+  {y:'mcq',q:`Compare la fraction 39/20 et le nombre 2.`,c:["39/20 < 2","39/20 > 2","39/20 = 2","On ne peut pas les comparer"],x:`2 = 40/20.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+39/20 < 40/20.
+Donc 39/20 < 2.`},
+  {y:'mcq',q:`Compare les fractions 7/8 et 11/12.`,c:["7/8 < 11/12","7/8 > 11/12","7/8 = 11/12","On ne peut pas les comparer"],x:`8 = 2³ et 12 = 2² × 3, donc PPCM (8 ; 12) = 24.
+On réduit au dénominateur 24 : 7/8 = 21/24 et 11/12 = 22/24.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+21/24 < 22/24.
+Donc 7/8 < 11/12.`},
+  {y:'mcq',q:`Compare les fractions 6/13 et 12/25.`,c:["6/13 < 12/25","6/13 > 12/25","6/13 = 12/25","On ne peut pas les comparer"],x:`13 et 25 sont premiers entre eux, donc PPCM (13 ; 25) = 325.
+On réduit au dénominateur 325 : 6/13 = 150/325 et 12/25 = 156/325.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+150/325 < 156/325.
+Donc 6/13 < 12/25.`},
+  {y:'mcq',q:`Compare les fractions 5/8 et 11/6.`,c:["5/8 < 11/6","5/8 > 11/6","5/8 = 11/6","On ne peut pas les comparer"],x:`5 < 8, donc 5/8 < 1.
+11 > 6, donc 11/6 > 1.
+Donc 5/8 < 11/6.`},
+  {y:'mcq',q:`Compare les fractions 5/6 et 4/9.`,c:["5/6 > 4/9","5/6 < 4/9","5/6 = 4/9","On ne peut pas les comparer"],x:`6 = 2 × 3 et 9 = 3², donc PPCM (6 ; 9) = 18.
+On réduit au dénominateur 18 : 5/6 = 15/18 et 4/9 = 8/18.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+15/18 > 8/18.
+Donc 5/6 > 4/9.`},
+  {y:'sort',q:`Classe chaque comparaison : est-elle vraie ou fausse ?`,cats:['Vraie','Fausse'],items:[["8/13 > 15/26",0],["2/7 > 4/5",1],["9/10 > 9/11",0],["7/12 > 11/12",1],["13/12 < 12/13",1]],x:`8/13 = 16/26 et 16/26 > 15/26 : vrai.
+2/7 = 10/35 et 4/5 = 28/35, donc 2/7 < 4/5 : faux.
+Même numérateur : 9/10 > 9/11, car les dixièmes sont plus grands que les onzièmes : vrai.
+Même dénominateur : 7/12 < 11/12 : faux.
+13/12 > 1 et 12/13 < 1, donc 13/12 > 12/13 : faux.`},
+  {y:'tf',q:`Si deux fractions positives ont le même numérateur, la plus grande est celle qui a le plus grand dénominateur.`,a:false,x:`C'est l'inverse : plus le dénominateur est grand, plus les parts sont petites.`},
+  {y:'tf',q:`Les fractions 8/12 et 10/15 sont égales.`,a:true,x:`On simplifie 8/12 par 4 et 10/15 par 5 : les deux se simplifient en 2/3. Donc 8/12 = 10/15.`},
+  {y:'order',q:`Range ces fractions du plus petit au plus grand.`,items:['5/12','1/2','7/12','2/3','3/4'],sep:'<',x:`Au dénominateur 12 : 5/12 < 6/12 < 7/12 < 8/12 < 9/12.
+Donc 5/12 < 1/2 < 7/12 < 2/3 < 3/4.`},
+  {y:'order',q:`Range ces fractions du plus petit au plus grand.`,items:['2/9','1/3','5/12','4/9'],sep:'<',x:`Au dénominateur 36 : 8/36 < 12/36 < 15/36 < 16/36.
+Donc 2/9 < 1/3 < 5/12 < 4/9.`},
+  {y:'mcq',q:`Quelle est la plus grande de ces fractions ?`,c:['3/4','7/10','2/3','5/8'],x:`Au dénominateur 120 : 3/4 = 90/120 ; 7/10 = 84/120 ; 2/3 = 80/120 ; 5/8 = 75/120.
+Le numérateur le plus grand est 90. Donc 3/4 est la plus grande fraction.`}
   ],
   pp:{d:['« Cherche le plus petit nombre qui est à la fois dans les deux tables. »','« Compare d\'abord à 1 : souvent, c\'est déjà gagné. »'],p:['Croire que 3/8 > 3/4 parce que 8 > 4.','Multiplier seulement le dénominateur sans multiplier aussi le numérateur.']}},
 
@@ -4434,10 +4493,19 @@ Donc 5/6 > 7/24.`}},
   {l:'y2n2-1',y:'in',q:`Calcule 9,36 ÷ 0,3.`,a:['31,2'],n:31.2,x:`On multiplie par 10 : 93,6 ÷ 3 = 31,2.`},
   {l:'y2n2-2',y:'in',q:`Simplifie 180/252 au maximum.`,a:['5/7'],h:`Écris par exemple 2/7`,x:`180 = 2² × 3² × 5 et 252 = 2² × 3² × 7 : on divise par le PGCD 36, il reste 5/7.`},
   {l:'y2n2-2',y:'mcq',q:`Quel est le PGCD de 180 et 252 ?`,c:['36','1 260','72','5'],x:`Facteurs communs : 2² × 3² = 36.`},
-  {l:'y2n2-3',y:'mcq',q:`Quel est le PPCM de 180 et 252 ?`,c:['1 260','36','45 360','432'],x:`On prend chaque facteur une fois, à la plus grande puissance : 2² × 3² × 5 × 7 = 1 260.`},
+  {l:'y2n2-3',y:'mcq',q:`Compare les fractions 11/180 et 15/252.`,c:["11/180 > 15/252","11/180 < 15/252","11/180 = 15/252","On ne peut pas les comparer"],x:`180 = 2² × 3² × 5 et 252 = 2² × 3² × 7, donc PPCM (180 ; 252) = 1 260.
+On réduit au dénominateur 1260 : 11/180 = 77/1260 et 15/252 = 75/1260.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+77/1260 > 75/1260.
+Donc 11/180 > 15/252.`},
   {l:'y2n2-2',y:'sort',q:`Trie ces fractions : lesquelles sont déjà irréductibles, lesquelles peut-on simplifier ?`,cats:['Irréductible','Simplifiable'],items:[['27/64',0],['39/52',1],['17/30',0],['35/49',1]],x:`39/52 = 3/4 (÷ 13) et 35/49 = 5/7 (÷ 7). 27/64 et 17/30 n'ont aucun facteur commun.`},
-  {l:'y2n2-3',y:'mcq',q:`Compare 7/8 et 5/6 : quelle affirmation est vraie ?`,c:['7/8 > 5/6','7/8 < 5/6','7/8 = 5/6','On ne peut pas comparer'],x:`Au dénominateur 24 : 21/24 > 20/24.`},
-  {l:'y2n2-3',y:'order',q:`Range ces quatre fractions dans l'ordre croissant.`,items:['3/10','2/5','9/20','1/2'],sep:'<',x:`Au dénominateur 20 : 6/20, 8/20, 9/20, 10/20.`},
+  {l:'y2n2-3',y:'mcq',q:`Compare 7/8 et 5/6 : quelle affirmation est vraie ?`,c:['7/8 > 5/6','7/8 < 5/6','7/8 = 5/6','On ne peut pas comparer'],x:`PPCM (8 ; 6) = 24.
+7/8 = 21/24 et 5/6 = 20/24.
+21/24 > 20/24.
+Donc 7/8 > 5/6.`},
+  {l:'y2n2-3',y:'order',q:`Range ces quatre fractions dans l'ordre croissant.`,items:['3/10','2/5','9/20','1/2'],sep:'<',x:`Au dénominateur 20 : 3/10 = 6/20 ; 2/5 = 8/20 ; 9/20 reste inchangée ; 1/2 = 10/20.
+6/20 < 8/20 < 9/20 < 10/20.
+Donc 3/10 < 2/5 < 9/20 < 1/2.`},
   {l:'y2n2-3',y:'tf',q:`15/14 est plus petite que 14/15.`,a:false,x:`15/14 > 1 et 14/15 < 1, donc 15/14 > 14/15.`},
   {l:'y2n2-4',y:'in',q:`Calcule 5/12 + 1/8.`,a:['13/24'],h:`Écris par exemple 2/7`,x:`PPCM (12 ; 8) = 24 : 10/24 + 3/24 = 13/24.`},
   {l:'y2n2-4',y:'in',q:`Calcule 7/9 − 1/6.`,a:['11/18'],h:`Écris par exemple 2/7`,x:`PPCM (9 ; 6) = 18 : 14/18 − 3/18 = 11/18.`},
@@ -4457,7 +4525,11 @@ Donc 5/6 > 7/24.`}},
   {l:'y2n2-2',y:'in',q:`Simplifie 48/72 au maximum.`,a:['2/3'],h:`Écris par exemple 2/7`,x:`Le PGCD de 48 et 72 est 24 : 48 : 24 = 2 et 72 : 24 = 3, donc 2/3.`},
   {l:'y2n2-2',y:'mcq',q:`Quelle est la décomposition de 84 en facteurs premiers ?`,c:['2 × 2 × 3 × 7','2 × 3 × 7','2 × 2 × 21','4 × 3 × 7'],x:`84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7. Dans 2 × 2 × 21 et 4 × 3 × 7, 21 et 4 ne sont pas premiers ; 2 × 3 × 7 vaut 42.`},
   {l:'y2n2-2',y:'in',q:`Calcule puis simplifie cette fraction : quelle est sa forme irréductible ?`,v:()=>y2n2_big('14 + 21','30 + 19'),a:['5/7'],h:`Écris par exemple 2/7`,x:`On calcule d'abord : 35/49, puis on simplifie par 7 : 5/7.`},
-  {l:'y2n2-3',y:'in',q:`Quel est le PPCM de 12 et 18 ?`,a:['36'],n:36,x:`12 = 2² × 3 et 18 = 2 × 3² : PPCM = 2² × 3² = 36.`},
+  {l:'y2n2-3',y:'mcq',q:`Compare les fractions 7/12 et 11/18.`,c:["7/12 < 11/18","7/12 > 11/18","7/12 = 11/18","On ne peut pas les comparer"],x:`12 = 2² × 3 et 18 = 2 × 3², donc PPCM (12 ; 18) = 36.
+On réduit au dénominateur 36 : 7/12 = 21/36 et 11/18 = 22/36.
+Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
+21/36 < 22/36.
+Donc 7/12 < 11/18.`},
   {l:'y2n2-3',y:'mcq',q:`Compare 5/9 et 5/7 : quelle affirmation est vraie ?`,c:['5/9 < 5/7','5/9 > 5/7','5/9 = 5/7','On ne peut pas comparer'],x:`Même numérateur : des neuvièmes sont plus petits que des septièmes, donc 5/9 < 5/7.`},
   {l:'y2n2-4',y:'in',q:`Calcule 5/13 + 6/13.`,a:['11/13'],h:`Écris par exemple 2/7`,x:`On garde 13 et on additionne les numérateurs : 5 + 6 = 11.`},
   {l:'y2n2-4',y:'in',q:`Calcule 5/8 + 1/6.`,a:['19/24'],h:`Écris par exemple 2/7`,x:`PPCM (8 ; 6) = 24 : 15/24 + 4/24 = 19/24.`},
@@ -7227,7 +7299,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.89';
+const APP_VERSION='1.3.90';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
