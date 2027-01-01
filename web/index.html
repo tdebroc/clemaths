@@ -4254,7 +4254,7 @@ La fraction irréductible est donc 14/15.`}},
 Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
 20/24 > 7/24.
 Donc 5/6 > 7/24.`}},
-  {h:`Cas 2 : aucun facteur commun`,b:`<p>Réduisons 2/3 et 3/5. On liste les multiples :</p><div class="key">Multiples de 3 : 3, 6, 9, 12, <b>15</b>, 18… · Multiples de 5 : 5, 10, <b>15</b>, 20…</div><p>3 et 5 sont premiers : le plus petit multiple commun est leur produit, 15. On multiplie chaque fraction par le dénominateur de l'autre :</p><div class="vis" style="font-size:22px;font-weight:800">${y2n2_fr('2 × 5','3 × 5')} = ${fx('[10/15]')} &nbsp; ${y2n2_fr('3 × 3','5 × 3')} = ${fx('[9/15]')}</div>`,
+  {h:`Cas 2 : aucun facteur commun`,b:`<p><b>Comparons les fractions ${fx('[2/3]')} et ${fx('[3/5]')}.</b></p><p>On liste les multiples des dénominateurs :</p><div class="key">Multiples de 3 : 3, 6, 9, 12, <b>15</b>, 18…<br>Multiples de 5 : 5, 10, <b>15</b>, 20…</div><p>3 et 5 sont premiers entre eux : leur plus petit multiple commun est leur produit, 15. On multiplie le numérateur et le dénominateur de chaque fraction par le dénominateur de l'autre :</p><div class="vis" style="font-size:22px;font-weight:800">${fx('[2/3]')} = ${y2n2_fr('2 × 5','3 × 5')} = ${fx('[10/15]')}<br>${fx('[3/5]')} = ${y2n2_fr('3 × 3','5 × 3')} = ${fx('[9/15]')}</div><p>${fx('[10/15]')} et ${fx('[9/15]')} ont maintenant le même dénominateur.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p>${fx('[10/15]')} &gt; ${fx('[9/15]')}</p><p><b>Donc ${fx('[2/3]')} &gt; ${fx('[3/5]')}.</b></p>`,
    k:{y:'mcq',q:`Quel est le plus petit dénominateur commun à 3/4 et 2/7 ?`,c:['28','11','14','56'],x:`4 et 7 n'ont aucun facteur commun : 4 × 7 = 28.`}},
   {h:`Le PPCM`,b:`<p>Le <b>PPCM</b> (plus petit commun multiple) de deux nombres est le plus petit nombre non nul qui est à la fois multiple de l'un et de l'autre.</p><div class="key">Multiples de 9 : 9, 18, 27, <b>36</b>, 45… · Multiples de 12 : 12, 24, <b>36</b>, 48… · PPCM (9 ; 12) = 36</div><p>Le PPCM des dénominateurs est le meilleur dénominateur commun. Prendre le produit des deux (ici 108) marche aussi, mais donne des nombres plus grands à simplifier ensuite.</p>`,
    k:{y:'in',q:`Quel est le PPCM de 6 et 8 ?`,a:['24'],n:24,x:`Multiples de 8 : 8, 16, 24. 24 est aussi dans la table de 6.`}},
@@ -7227,7 +7227,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.88';
+const APP_VERSION='1.3.89';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
