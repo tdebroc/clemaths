@@ -4048,7 +4048,7 @@ PERIODS.push({key:'y2n1',y:1,tr:'n',n:1,t:'Calculs, relatifs et nombres premiers
   lesson:[
   {h:`Fraction ou écriture fractionnaire ?`,b:`<p>Une <b>fraction</b> s'écrit avec un numérateur et un dénominateur <b>entiers</b> : ${fx('[7/3]')}.</p><p>Si l'un des deux n'est pas entier, on parle d'<b>écriture fractionnaire</b> : ${fx('[2,5/4]')}.</p><div class="key">On transforme une écriture fractionnaire en fraction en multipliant le numérateur et le dénominateur par 10, 100… : ${fx('[2,5/4]')} = ${fx('[25/40]')}.</div><p>Rappel : le dénominateur n'est jamais égal à 0.</p>`,
    k:{y:'mcq',q:`Laquelle de ces écritures est une fraction ?`,c:['7/3','2,5/4','1,5/7','0,3/2'],x:`Seule 7/3 a un numérateur et un dénominateur entiers.`}},
-  {h:`Fraction-partage et fraction-nombre`,b:`<div class="trio"><div><small>Fraction-partage (Initiation)</small><b>une partie d'un tout partagé en parts égales ; toujours positive</b></div><div><small>Fraction-nombre</small><b>le quotient exact de a par b ; positive ou négative</b></div><div><small>Exemple</small><b>3 gauchers sur 18 élèves : ${fx('[3/18]')}</b></div></div><p>La fraction-nombre est le <b>quotient exact</b> de la division de a par b, avec a et b entiers relatifs et b ≠ 0. Elle peut être négative : une route qui descend de 15 m sur 100 m a une pente de −${fx('[15/100]')}.</p>`,
+  {h:`Fraction-partage et fraction-nombre`,b:`<div class="trio"><div><small>Fraction-partage (Initiation)</small><b>une partie d'un tout partagé en parts égales ; toujours positive</b></div><div><small>Fraction-nombre</small><b>le quotient exact de a par b ; positive ou négative</b></div><div><small>Proportion : exemple</small><b>3 gauchers sur 18 élèves : ${fx('[3/18]')}</b></div></div><p>La fraction-nombre est le <b>quotient exact</b> de la division de a par b, avec a et b entiers relatifs et b ≠ 0. Elle peut être négative : une route qui descend de 15 m sur 100 m a une pente de −${fx('[15/100]')}.</p>`,
    k:{y:'tf',q:`Une fraction-nombre peut être négative.`,a:true,x:`C'est le quotient de deux entiers relatifs, par exemple −15/100.`}},
   {h:`Le quotient exact`,b:`<p>Dans une division, dividende ÷ diviseur = quotient. La fraction <span class="fr"><b>a</b><b>b</b></span> est le <b>quotient exact</b> de a par b.</p><ul><li>18 ÷ 3 = 6 : le quotient exact s'écrit ${fx('[18/3]')} ou 6.</li><li>7 ÷ 4 = 1,75 : il s'écrit ${fx('[7/4]')} ou 1,75.</li><li>2 ÷ 3 = 0,666… ne s'arrête jamais : le quotient exact ne peut s'écrire que ${fx('[2/3]')}.</li></ul><div class="warn">0,67 n'est qu'une <b>valeur approchée</b> de ${fx('[2/3]')}.</div>`,
    k:{y:'mcq',q:`Quelle est la valeur exacte du quotient de 2 par 3 ?`,c:['2/3','0,66','0,67','3/2'],x:`2 ÷ 3 = 0,666… sans fin : seule la fraction 2/3 est exacte.`}},
@@ -7220,7 +7220,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.79';
+const APP_VERSION='1.3.80';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
