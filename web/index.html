@@ -4247,7 +4247,8 @@ La fraction irréductible est donc 14/15.`}},
  /* ---------------- 3 ---------------- */
  {id:'y2n2-3',t:'Comparer des fractions',s:'Même dénominateur, PPCM, ranger',c:'#2bb673',d:'#1f9a5e',
   lesson:[
-  {h:`Fractions de même dénominateur`,b:`<p>Pour comparer deux fractions, on cherche laquelle est la plus grande, la plus petite, ou si elles sont égales.</p><div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p><b>Comparons les fractions ${fx('[4/11]')} et ${fx('[7/11]')}.</b></p><p>Les dénominateurs sont identiques : on compare directement les numérateurs.</p><p>4 est inférieur à 7.</p><p><b>Donc ${fx('[4/11]')} &lt; ${fx('[7/11]')}.</b></p>`,
+  {h:`Introduction : comparer des fractions`,b:`<p>Pour comparer deux fractions, on cherche laquelle est la plus grande, la plus petite, ou si elles sont égales.</p><p><b>Nous étudierons quatre cas :</b></p><ol><li>Fractions de même dénominateur.</li><li>Fractions de même numérateur.</li><li>Comparaison par rapport à 1.</li><li>Fractions de dénominateurs différents.</li></ol>`},
+  {h:`Fractions de même dénominateur`,b:`<div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p><b>Comparons les fractions ${fx('[4/11]')} et ${fx('[7/11]')}.</b></p><p>Les dénominateurs sont identiques : on compare directement les numérateurs.</p><p>4 est inférieur à 7.</p><p><b>Donc ${fx('[4/11]')} &lt; ${fx('[7/11]')}.</b></p>`,
    k:{y:'mcq',q:`Compare les fractions 9/13 et 6/13.`,c:["9/13 > 6/13","9/13 < 6/13","9/13 = 6/13","On ne peut pas les comparer"],x:`Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
 9 > 6, donc 9/13 > 6/13.`}},
   {h:`Fractions de même numérateur`,b:`<p><b>Comparons les fractions ${fx('[3/8]')} et ${fx('[3/4]')}.</b></p><div class="key">Si deux fractions positives ont le même numérateur, la plus grande est celle qui a le plus petit dénominateur.</div><p>Des huitièmes sont plus petits que des quarts. On prend trois parts dans les deux cas.</p><p><b>Donc ${fx('[3/8]')} &lt; ${fx('[3/4]')}.</b></p><div class="warn">L'enfant pense souvent que ${fx('[3/8]')} &gt; ${fx('[3/4]')} « parce que 8 &gt; 4 ». Faites-lui dessiner les deux parts.</div>`,
@@ -7305,7 +7306,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.91';
+const APP_VERSION='1.3.92';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
@@ -7409,7 +7410,8 @@ const closeSheet=()=>{$('#layer').innerHTML=''};
 // Un cours terminé avant cette fonctionnalité a nécessairement déjà validé ses questions.
 // L2 : les fiches ajoutées 3 et 4 ont des clés inédites ; les anciennes gardent leurs clés de validation.
 // Comparaison de fractions : conserver les anciennes clés malgré le nouvel ordre et la fiche ajoutée.
-const FRACTION_LESSON_KEYS=[0,5,6,11,1,2,4,3,7,8,9,10];
+const FRACTION_LESSON_KEYS_V4=[0,5,6,11,1,2,4,3,7,8,9,10];
+const FRACTION_LESSON_KEYS=[12,...FRACTION_LESSON_KEYS_V4];
 const lessonKey=(l,step)=>l.id==='L2'?(step===2?14:step===3?15:step>3?step-2:step):l.id==='y2n2-3'?FRACTION_LESSON_KEYS[step]:step;
 const lessonValidated=(l,step)=>{const o=lv(l.id);return !!(o.cours||(Array.isArray(o.coursOk)&&o.coursOk.includes(lessonKey(l,step))))};
 function rememberLesson(l,step){const o=lv(l.id),key=lessonKey(l,step);if(!Array.isArray(o.coursOk))o.coursOk=[];if(!o.coursOk.includes(key))o.coursOk.push(key);save()}
@@ -7581,7 +7583,7 @@ function consSave(l,step,field){const o=lv(l.id),key=lessonKey(l,step);if(!Array
 const consPending=(l,step)=>consHas(lv(l.id),'coursAConsolider',lessonKey(l,step));
 const consActive=(l,step)=>!lessonValidated(l,step)&&consPending(l,step)&&consHas(lv(l.id),'coursPremierEssaiOk',lessonKey(l,step));
 function lessonPrev(){if(!R||R.mode!=='lesson'||R.step<=0)return;R.step--;sfx('page');drawLesson()}
-function lesson(i){if(!activityOpen(i)){comingSoon();return}stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{},lessonLayout:L[i].id==='y2n2-3'?4:3};drawLesson()}
+function lesson(i){if(!activityOpen(i)){comingSoon();return}stopT();closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{},lessonLayout:L[i].id==='y2n2-3'?5:3};drawLesson()}
 function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
  const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,done=!!c.k&&lessonValidated(l,R.step),consolidation=!!c.k&&consActive(l,R.step),k=consolidation?consolidationQuestion(l,R.step):c.k;R.consolidationShown=consolidation;R.pick=null;R.checked=done;R.redo=false;R.cur=done?null:k;
@@ -7960,7 +7962,7 @@ function acResume(){
   // Reprise d'un ancien lien de connexion après les deux insertions de fiches L2.
   if(r.mode==='lesson'&&L[r.i]?.id==='L2'&&r.lessonLayout!==3){const seuil=r.lessonLayout===2?3:2,decalage=r.lessonLayout===2?1:2;const translate=j=>j>=seuil?j+decalage:j;if(r.step!=null)r.step=translate(r.step);if(r.gateStep!=null)r.gateStep=translate(r.gateStep);for(const field of ['tried','consTried'])if(r[field])r[field]=Object.fromEntries(Object.entries(r[field]).map(([k,v])=>[translate(+k),v]));r.lessonLayout=3}
   // Reprendre à la première fiche non validée après le nouvel ordre de comparaison.
-  if(r.mode==='lesson'&&L[r.i]?.id==='y2n2-3'&&r.lessonLayout!==4){const l=L[r.i],o=lv(l.id);if(!Array.isArray(o.coursOk)&&!o.cours&&!r.gateConsolidation){o.coursOk=Array.from({length:Math.min(10,(r.gateStep??r.step)+1)},(_,i)=>i);save()}for(const field of ['tried','consTried'])if(r[field])r[field]=Object.fromEntries(Object.entries(r[field]).map(([k,v])=>[FRACTION_LESSON_KEYS.indexOf(+k),v]).filter(([k])=>k>=0));r.lessonLayout=4;delete r.gateStep;delete r.gateConsolidation;const next=l.lesson.findIndex((f,i)=>f.k&&!lessonValidated(l,i));r.step=next<0?l.lesson.length-1:next;quitterIntro();drawLesson();return true}
+  if(r.mode==='lesson'&&L[r.i]?.id==='y2n2-3'&&r.lessonLayout!==5){const l=L[r.i],o=lv(l.id),oldKeys=r.lessonLayout===4?FRACTION_LESSON_KEYS_V4:Array.from({length:11},(_,i)=>i);if(!Array.isArray(o.coursOk)&&!o.cours&&!r.gateConsolidation){o.coursOk=oldKeys.slice(0,(r.gateStep??r.step)+1).filter(k=>k!==10);save()}for(const field of ['tried','consTried'])if(r[field])r[field]=Object.fromEntries(Object.entries(r[field]).map(([k,v])=>[FRACTION_LESSON_KEYS.indexOf(oldKeys[+k]),v]).filter(([k])=>k>=0));r.lessonLayout=5;delete r.gateStep;delete r.gateConsolidation;const next=l.lesson.findIndex((f,i)=>f.k&&!lessonValidated(l,i));r.step=next<0?l.lesson.length-1:next;quitterIntro();drawLesson();return true}
   const p=resP();if(r.qs)r.qs=r.qs.map(x=>decI(x,p)).filter(Boolean);if(r.miss)r.miss=r.miss.map(x=>decQ(x,p)).filter(Boolean);
   if(r.mode==='lesson'?(!r.gateConsolidation&&r.step>=L[r.i].lesson.length-1):r.at>=r.qs.length-1){R=null;return false}
   quitterIntro();acNext();return true}catch(e){R=null;return false}
