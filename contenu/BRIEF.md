@@ -28,6 +28,7 @@ Dossier de travail : `contenu/` (à la racine du dépôt).
 ## Règles d'écriture des questions
 - Chaque question est une **phrase complète avec un verbe**, qui finit par `?`, `:` ou `.` : « Quelle est la mesure de l'angle ? » plutôt que « Mesure : ? ».
 - Tout exemple d'opération montre son **résultat**.
+- Sépare les exemples ou les étapes de calcul distincts par un point-virgule précédé d’une espace insécable, puis un retour à la ligne dans les fiches (`&nbsp;;<br>`). Ne les sépare pas par un point médian (`·`), qui peut être confondu avec la multiplication.
 - Nombres : espace pour les milliers (`12 500`), virgule décimale (`3,25`), unités espacées (`12 cm`, `45°`). Guillemets « ». Ne mets pas de virgule juste après un nombre décimal dans une phrase (« Dans 3,25, quel… » est confus) : reformule.
 - Pas de double réponse possible : une seule réponse juste dans un QCM, et les leurres doivent être nettement faux.
 - `fx('[3/4]')` affiche une fraction dans les fiches. Dans le texte d'une question, écrire `3/4` suffit : la mise en forme est automatique.
