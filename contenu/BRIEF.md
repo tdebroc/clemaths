@@ -38,7 +38,7 @@ Dossier de travail : `contenu/` (à la racine du dépôt).
 - `{y:'tf',q:'Affirmation.',a:true,x:'…'}` : vrai ou faux.
 - `{y:'in',q:'…?',a:['42'],n:42,x:'…'}` : réponse saisie, **seulement pour un nombre** (`n` = sa valeur ; `a:['3,5'],n:3.5`) ou une fraction (`a:['3/4']`, sans `n`). Ajoute `h:'Écris par exemple 2/7'` si le format attendu n'est pas évident. Un nombre négatif s'écrit `a:['-7'],n:-7`. Jamais de mot à taper : utilise un QCM à la place.
 - `{y:'order',q:'Range … du plus petit au plus grand.',items:['a','b','c'],sep:'<',x:'…'}` : `items` dans le **bon** ordre.
-- `{y:'sort',q:'Classe chaque … : …',cats:['Cat A','Cat B'],items:[['élément',0],['élément',1]],x:'…'}`.
+- `{y:'sort',q:'Classe chaque … : …',cats:['Cat A','Cat B'],items:[['élément',0],['élément',1]],x:'…'}`. Ajoute `why:['explication de l’élément 1',…]` ou `whyCat:['justification de la catégorie 1',…]`, dans le même ordre, pour expliquer uniquement les éléments mal classés.
 - `{y:'pairs',q:'Associe chaque … à son ….',p:[['gauche','droite'],…],x:'…'}` : 3 à 5 paires.
 - Ajoute `v:()=>html` à n'importe quelle question pour afficher une figure au-dessus des choix, par exemple `v:()=>y1g2_angle(60)` (fonction de dessin de ton fichier).
 

@@ -56,7 +56,7 @@ PERIODS.push({key:'y2n2',y:1,tr:'n',n:2,t:'Calculer avec les fractions',
   {y:'tf',q:`Cette écriture est une fraction.`,v:()=>y2n2_big('26','7,8'),a:false,x:`Son dénominateur 7,8 n'est pas entier.`},
   {y:'tf',q:`25,6/10 est une fraction décimale.`,a:false,x:`Son numérateur 25,6 n'est pas entier.`},
   {y:'mcq',q:`Quelle fraction décimale est égale à 13/20 ?`,c:['65/100','13/100','26/10','65/10'],x:`20 × 5 = 100, donc 13 × 5 = 65 : 13/20 = 65/100.`},
-  {y:'sort',q:`Classe chaque fraction : peut-elle s'écrire avec un dénominateur 10, 100 ou 1 000 ?`,cats:['Oui','Non'],items:[['3/5',0],['7/4',0],['9/3',0],['2/3',1],['5/6',1],['4/7',1]],x:`3/5 = 6/10, 7/4 = 175/100 et 9/3 = 3 = 30/10. Pour 2/3, 5/6 et 4/7, c'est impossible.`},
+  {y:'sort',q:`Classe chaque fraction : peut-elle s'écrire avec un dénominateur 10, 100 ou 1 000 ?`,cats:['Oui','Non'],items:[['3/5',0],['7/4',0],['9/3',0],['2/3',1],['5/6',1],['4/7',1]],why:["3/5 = 6/10.","7/4 = 175/100.","9/3 = 3 = 30/10.","Le dénominateur irréductible 3 ne divise aucune puissance de 10.","Le dénominateur irréductible 6 contient le facteur 3.","Le dénominateur irréductible 7 ne divise aucune puissance de 10."],x:`3/5 = 6/10, 7/4 = 175/100 et 9/3 = 3 = 30/10. Pour 2/3, 5/6 et 4/7, c'est impossible.`},
   {y:'pairs',q:`Associe chaque nombre à un nombre qui lui est égal.`,p:[['14/8','7/4'],['15/10','1,5'],['45/105','3/7'],['33/100','0,33']],x:`14/8 = 7/4 (÷ 2), 15/10 = 1,5, 45/105 = 3/7 (÷ 15), 33/100 = 0,33.`},
   {y:'in',q:`Sur une droite graduée en sixièmes, le point A est à 14 graduations de 0. Quelle fraction repère le point A ?`,v:()=>nline({a:0,b:3,n:18,lab:6,pts:[['A',14]]}),a:['14/6','7/3'],h:`Écris par exemple 2/7`,x:`14 sixièmes : 14/6, que l'on peut simplifier en 7/3.`},
   {y:'in',q:`Calcule 360,45 ÷ 4,5.`,a:['80,1'],n:80.1,x:`On multiplie par 10 : 3 604,5 ÷ 45 = 80,1.`},
@@ -89,7 +89,7 @@ La fraction irréductible est donc 14/15.`}},
   {h:`Un produit ? On simplifie d'abord`,b:`<p>Si la fraction contient des <b>produits</b>, on ne les effectue pas : on décompose chaque facteur et on barre.</p><div class="vis" style="font-size:20px;font-weight:800">${y2n2_fr('8 × 15','12 × 25')} = ${y2n2_fr('2 × <s>2 × 2</s> × <s>3 × 5</s>','<s>2 × 2 × 3</s> × 5 × <s>5</s>')} = ${fx('[2/5]')}</div><p>Ce réflexe évite de calculer 120/300 puis de chercher comment le simplifier.</p>`,
    k:{y:'in',q:`Sans effectuer les produits, donne la valeur de cette fraction.`,v:()=>y2n2_big('9 × 14','21 × 6'),a:['1','1/1'],h:`Simplifie les facteurs communs.`,x:`9 × 14 = 3 × 3 × 2 × 7 et 21 × 6 = 3 × 7 × 2 × 3 : tous les facteurs communs se simplifient. On obtient 1/1 = 1.`}},
   {h:`Irréductible ou pas ?`,b:`<p>Avant de rendre un résultat, on vérifie que la fraction est irréductible :</p><ul><li>Les deux nombres sont pairs ? On peut encore diviser par 2.</li><li>Les sommes des chiffres sont toutes deux dans la table de 3 ? On peut diviser par 3.</li><li>Les deux se terminent par 0 ou 5 ? On peut diviser par 5.</li></ul><p>Exemple : 13/39 semble irréductible, mais 39 = 3 × 13, donc 13/39 = 1/3.</p>`,
-   k:{y:'sort',q:`Classe chaque fraction : est-elle irréductible ou simplifiable ?`,cats:['Irréductible','Simplifiable'],items:[['7/12',0],['9/15',1],['11/13',0],['14/21',1]],x:`9/15 = 3/5 et 14/21 = 2/3. 7/12 et 11/13 n'ont aucun facteur commun.`}},
+   k:{y:'sort',q:`Classe chaque fraction : est-elle irréductible ou simplifiable ?`,cats:['Irréductible','Simplifiable'],items:[['7/12',0],['9/15',1],['11/13',0],['14/21',1]],why:["7 et 12 n'ont aucun diviseur commun autre que 1.","9/15 = 3/5 en divisant par 3.","11 et 13 n'ont aucun diviseur commun autre que 1.","14/21 = 2/3 en divisant par 7."],x:`9/15 = 3/5 et 14/21 = 2/3. 7/12 et 11/13 n'ont aucun facteur commun.`}},
   {h:`Avec votre enfant`,tip:true,b:`<ul><li>Révisez les tables de multiplication par petits défis : c'est la clé pour voir les facteurs communs.</li><li>Faites décomposer des nombres en « arbre » : 60, puis 30 et 2, puis 15 et 2…</li><li>Demandez toujours : « Peux-tu encore simplifier ? » avant de valider une réponse.</li><li>Montrez le piège de la somme avec un exemple chiffré : 7 + 8 sur 12 + 8, ce n'est pas 7/12.</li></ul>`}
   ],
   quiz:[
@@ -105,7 +105,7 @@ La fraction irréductible est donc 14/15.`}},
   {y:'in',q:`Simplifie cette fraction au maximum.`,v:()=>y2n2_big('12 + 18','20 + 30'),a:['3/5'],h:`Écris par exemple 2/7`,x:`On calcule d'abord : 30/50, puis on simplifie par 10 : 3/5.`},
   {y:'in',q:`Simplifie cette fraction au maximum, sans effectuer les produits.`,v:()=>y2n2_big('6 × 25','10 × 9'),a:['5/3'],h:`Écris par exemple 2/7`,x:`(2 × 3 × 5 × 5)/(2 × 5 × 3 × 3) : on barre 2 × 3 × 5, il reste 5/3.`},
   {y:'tf',q:`On peut barrer les deux 8 : cette fraction est égale à 7/12.`,v:()=>y2n2_big('7 + 8','12 + 8'),a:false,x:`On ne barre jamais dans une somme. La fraction vaut 15/20 = 3/4.`},
-  {y:'sort',q:`Classe chaque fraction : est-elle irréductible ou simplifiable ?`,cats:['Irréductible','Simplifiable'],items:[['8/15',0],['21/35',1],['9/20',0],['33/44',1],['13/39',1],['25/36',0]],x:`21/35 = 3/5, 33/44 = 3/4, 13/39 = 1/3. Les autres n'ont aucun facteur commun.`},
+  {y:'sort',q:`Classe chaque fraction : est-elle irréductible ou simplifiable ?`,cats:['Irréductible','Simplifiable'],items:[['8/15',0],['21/35',1],['9/20',0],['33/44',1],['13/39',1],['25/36',0]],why:["8 et 15 n'ont aucun diviseur commun autre que 1.","21/35 = 3/5 en divisant par 7.","9 et 20 n'ont aucun diviseur commun autre que 1.","33/44 = 3/4 en divisant par 11.","13/39 = 1/3 en divisant par 13.","25 et 36 n'ont aucun diviseur commun autre que 1."],x:`21/35 = 3/5, 33/44 = 3/4, 13/39 = 1/3. Les autres n'ont aucun facteur commun.`},
   {y:'pairs',q:`Associe chaque fraction à sa forme irréductible.`,p:[['18/27','2/3'],['35/50','7/10'],['40/64','5/8'],['22/55','2/5']],x:`On divise par 9, par 5, par 8 et par 11.`}
   ],
   pp:{d:['« Décompose d\'abord, puis barre ce qui est commun en haut et en bas. »','« Peux-tu encore diviser les deux nombres par 2, par 3 ou par 5 ? »'],p:['Barrer des nombres dans une somme : 7 + 8 sur 12 + 8 ne vaut pas 7/12.','S\'arrêter trop tôt : 12/18 = 6/9 n\'est pas encore irréductible.']}},
@@ -206,7 +206,7 @@ On réduit au dénominateur 18 : 5/6 = 15/18 et 4/9 = 8/18.
 Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
 15/18 > 8/18.
 Donc 5/6 > 4/9.`},
-  {y:'sort',q:`Classe chaque comparaison : est-elle vraie ou fausse ?`,cats:['Vraie','Fausse'],items:[["8/13 > 15/26",0],["2/7 > 4/5",1],["9/10 > 9/11",0],["7/12 > 11/12",1],["13/12 < 12/13",1]],x:`8/13 = 16/26 et 16/26 > 15/26 : vrai.
+  {y:'sort',q:`Classe chaque comparaison : est-elle vraie ou fausse ?`,cats:['Vraie','Fausse'],items:[["8/13 > 15/26",0],["2/7 > 4/5",1],["9/10 > 9/11",0],["7/12 > 11/12",1],["13/12 < 12/13",1]],why:["8/13 = 16/26 et 16/26 > 15/26.","2/7 = 10/35 et 4/5 = 28/35, donc 2/7 < 4/5.","Même numérateur : les dixièmes sont plus grands que les onzièmes, donc 9/10 > 9/11.","Même dénominateur : 7 < 11, donc 7/12 < 11/12.","13/12 > 1 et 12/13 < 1, donc 13/12 > 12/13."],x:`8/13 = 16/26 et 16/26 > 15/26 : vrai.
 2/7 = 10/35 et 4/5 = 28/35, donc 2/7 < 4/5 : faux.
 Même numérateur : 9/10 > 9/11, car les dixièmes sont plus grands que les onzièmes : vrai.
 Même dénominateur : 7/12 < 11/12 : faux.
@@ -371,7 +371,7 @@ On réduit au dénominateur 1260 : 11/180 = 77/1260 et 15/252 = 75/1260.
 Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.
 77/1260 > 75/1260.
 Donc 11/180 > 15/252.`},
-  {l:'y2n2-2',y:'sort',q:`Trie ces fractions : lesquelles sont déjà irréductibles, lesquelles peut-on simplifier ?`,cats:['Irréductible','Simplifiable'],items:[['27/64',0],['39/52',1],['17/30',0],['35/49',1]],x:`39/52 = 3/4 (÷ 13) et 35/49 = 5/7 (÷ 7). 27/64 et 17/30 n'ont aucun facteur commun.`},
+  {l:'y2n2-2',y:'sort',q:`Trie ces fractions : lesquelles sont déjà irréductibles, lesquelles peut-on simplifier ?`,cats:['Irréductible','Simplifiable'],items:[['27/64',0],['39/52',1],['17/30',0],['35/49',1]],why:["27 et 64 n'ont aucun diviseur commun autre que 1.","39/52 = 3/4 en divisant par 13.","17 et 30 n'ont aucun diviseur commun autre que 1.","35/49 = 5/7 en divisant par 7."],x:`39/52 = 3/4 (÷ 13) et 35/49 = 5/7 (÷ 7). 27/64 et 17/30 n'ont aucun facteur commun.`},
   {l:'y2n2-3',y:'mcq',q:`Compare 7/8 et 5/6 : quelle affirmation est vraie ?`,c:['7/8 > 5/6','7/8 < 5/6','7/8 = 5/6','On ne peut pas comparer'],x:`PPCM (8 ; 6) = 24.
 7/8 = 21/24 et 5/6 = 20/24.
 21/24 > 20/24.
