@@ -4245,7 +4245,7 @@ La fraction irréductible est donc 14/15.`}},
   pp:{d:['« Décompose d\'abord, puis barre ce qui est commun en haut et en bas. »','« Peux-tu encore diviser les deux nombres par 2, par 3 ou par 5 ? »'],p:['Barrer des nombres dans une somme : 7 + 8 sur 12 + 8 ne vaut pas 7/12.','S\'arrêter trop tôt : 12/18 = 6/9 n\'est pas encore irréductible.']}},
 
  /* ---------------- 3 ---------------- */
- {id:'y2n2-3',t:'Comparer des fractions',s:'Même dénominateur, PPCM, ranger',c:'#2bb673',d:'#1f9a5e',
+ {id:'y2n2-3',t:'Comparer des fractions',s:'Comparer, réduire, ranger',c:'#2bb673',d:'#1f9a5e',
   lesson:[
   {h:`Introduction : comparer des fractions`,b:`<p>Pour comparer deux fractions, on cherche laquelle est la plus grande, la plus petite, ou si elles sont égales.</p><p><b>Nous étudierons quatre cas :</b></p><ol><li>Fractions de même dénominateur.</li><li>Fractions de même numérateur.</li><li>Comparaison par rapport à 1.</li><li>Fractions de dénominateurs différents.</li></ol>`},
   {h:`Fractions de même dénominateur`,b:`<div class="key">Si deux fractions ont le même dénominateur, la plus grande est celle qui a le plus grand numérateur.</div><p><b>Comparons les fractions ${fx('[4/11]')} et ${fx('[7/11]')}.</b></p><p>Les dénominateurs sont identiques : on compare directement les numérateurs.</p><p>4 est inférieur à 7.</p><p><b>Donc ${fx('[4/11]')} &lt; ${fx('[7/11]')}.</b></p>`,
@@ -7306,7 +7306,7 @@ function tabsHtml(){
 }
 
 /* ---------- présentation ---------- */
-const APP_VERSION='1.3.92';
+const APP_VERSION='1.3.93';
 function intro(){
  stopT();R=null;$('#foot')?.remove();document.body.classList.add('intro-active');drawTop();
  $('#app').innerHTML=`<main class="intro-page">
